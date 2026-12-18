@@ -1,0 +1,478 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Burek Promo – strony i automatyzacje dla małych firm</title>
+<meta name="description" content="Strony internetowe, formularze, kalkulatory cen, obsługa leadów z Facebooka i Instagrama, mailing i automatyzacja biura dla małych firm.">
+<style>
+  /* ====== USTAWIENIA KOLORÓW – zmień tutaj ====== */
+  :root{
+    --ink:#111;
+    --paper:#f7f1e6;      /* tło – kremowe */
+    --brand:#161616;      /* kolor napisu BUREK */
+    --brand2:#1f5c42;     /* kolor napisu PROMO – butelkowa zieleń */
+    --accent:#1f5c42;     /* zielony blok z Burkiem */
+    --olive:#a9b86a;      /* jasna oliwka – drobne akcenty */
+    --accent2:var(--olive);
+    --link:#1f5c42;
+    --line:1.5px solid var(--ink);
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;background:var(--paper);color:var(--ink);
+    font-family:"Times New Roman",Times,Georgia,serif;font-size:18px;line-height:1.35}
+  a{color:var(--link);text-decoration:none;border-bottom:1.5px dotted currentColor}
+  a:hover{border-bottom-style:solid}
+  .sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+  .wrap{max-width:1100px;margin:0 auto;border-left:var(--line);border-right:var(--line)}
+  .row{border-bottom:var(--line)}
+
+  /* ====== NAGŁÓWEK PIKSELOWY ====== */
+  .title{padding:14px 12px 12px;border-bottom:var(--line)}
+  .title canvas+canvas{margin-top:10px}
+  .tagline{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:10px 16px;border-bottom:var(--line);
+    font-family:"Courier New",Courier,monospace;font-size:15px;text-transform:uppercase;letter-spacing:.08em}
+  .tagline b{color:var(--olive)}
+  .title canvas{display:block;width:100%;height:auto;image-rendering:pixelated;image-rendering:crisp-edges}
+
+  /* ====== PASEK LINKÓW ====== */
+  .links{display:grid;grid-template-columns:repeat(4,1fr);border-bottom:var(--line)}
+  .links a{display:flex;align-items:center;justify-content:center;gap:12px;padding:20px 8px;
+    color:var(--ink);border:0;border-right:var(--line);font-size:20px;transition:background .15s}
+  .links a:last-child{border-right:0}
+  .links a:hover{background:#f4efe9}
+  .links svg{width:26px;height:26px;flex:none}
+
+  /* ====== PRZEWIJANE PASKI ====== */
+  .marquee{overflow:hidden;white-space:nowrap;border-bottom:var(--line)}
+  .marquee .track{display:inline-block;animation:scroll 40s linear infinite;padding:10px 0}
+  .marquee.big{background:var(--ink);color:var(--paper)}
+  .marquee.big a{color:var(--olive)}
+  .marquee.big .track{font-size:26px;font-style:italic;text-transform:uppercase;animation-duration:30s}
+  .marquee.small .track{font-size:18px;animation-duration:70s;animation-direction:reverse}
+  .marquee:hover .track{animation-play-state:paused}
+  @keyframes scroll{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+
+  /* ====== O MNIE ====== */
+  .bio{padding:16px 16px 18px;font-size:20px;text-transform:uppercase;letter-spacing:.01em}
+  .bio .avatar{float:left;width:96px;height:96px;margin:0 16px 6px 0;border:var(--line);border-radius:50%;overflow:hidden;background:#fbf6ef}
+  .bio::after{content:"";display:block;clear:both}
+
+  /* ====== ZMIENIAJĄCE SIĘ SŁOWA ====== */
+  .roller{height:72px;overflow:hidden;text-align:center;border-bottom:var(--line);font-size:34px;letter-spacing:.06em}
+  .roller ul{list-style:none;margin:0;padding:0;animation:roll 12s steps(1) infinite}
+  .roller li{height:72px;line-height:72px}
+  @keyframes roll{
+    0%{transform:translateY(0)} 16.66%{transform:translateY(-72px)} 33.33%{transform:translateY(-144px)}
+    50%{transform:translateY(-216px)} 66.66%{transform:translateY(-288px)} 83.33%{transform:translateY(-360px)}
+  }
+
+  /* ====== SIATKA 2 KOLUMNY ====== */
+  .grid2{display:grid;grid-template-columns:1fr 1fr;border-bottom:var(--line)}
+  .grid2>*{min-width:0}
+  .grid2>*:first-child{border-right:var(--line)}
+  .cell-foot{border-top:var(--line);text-align:center;padding:10px;font-size:16px}
+  button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;padding:0}
+  .linkbtn{border-bottom:1.5px dotted var(--ink)}
+
+  /* maskotka */
+  .mascot-cell{display:flex;flex-direction:column}
+  .mascot-cell .stage{flex:1;display:flex;align-items:center;justify-content:center;padding:24px;min-height:320px}
+  .mascot-cell svg{width:min(300px,80%);height:auto}
+
+  /* zegar */
+  .clock-cell{display:flex;flex-direction:column}
+  .clock-cell .stage{flex:1;display:flex;align-items:center;justify-content:center;padding:18px}
+  .clock{width:min(320px,90%);height:auto}
+  .clock text{font-family:inherit}
+
+  /* usługi */
+  .services{padding:16px 16px 0}
+  .services h2{font-size:18px;font-weight:normal;margin:0 0 12px;padding-bottom:12px;border-bottom:var(--line);text-transform:uppercase}
+  .services details{padding:9px 0;border-bottom:1px dotted #999}
+  .services details:last-of-type{border-bottom:0}
+  .services summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:flex-start;gap:12px}
+  .services summary::-webkit-details-marker{display:none}
+  .services summary .t{color:var(--link);border-bottom:1.5px dotted var(--link)}
+  .services summary small{display:block;font-size:16px;color:var(--ink)}
+  .services summary .arr{transition:transform .2s;font-size:20px}
+  .services details[open] .arr{transform:rotate(90deg)}
+  .services details p{margin:8px 0 4px;font-size:16px}
+  .bigbtn{display:block;width:calc(100% - 32px);margin:16px;padding:16px;border:var(--line);text-align:center;font-size:18px;transition:background .15s}
+  .bigbtn:hover{background:#f4efe9}
+  .orange{background:var(--accent);display:flex;align-items:center;justify-content:center;padding:24px;min-height:420px}
+  .orange svg{width:min(340px,90%);height:auto}
+
+  /* kalkulator */
+  .calc{display:none;padding:0 16px 16px}
+  .calc.open{display:block}
+  .calc label{display:flex;gap:10px;align-items:center;padding:6px 0;font-size:16px;cursor:pointer}
+  .calc input{accent-color:var(--ink);width:18px;height:18px}
+  .calc .sum{margin-top:10px;padding-top:10px;border-top:var(--line);font-size:22px}
+  .calc .note{font-size:14px;color:#555}
+
+  /* ====== FORMULARZ ====== */
+  .form-wrap{padding:16px;border-bottom:var(--line)}
+  .tag{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--ink);padding:2px 8px;font-size:15px;margin-bottom:14px}
+  .tag i{width:10px;height:10px;background:var(--olive);border:1px solid var(--ink);display:inline-block}
+  .form-wrap h2{font-size:34px;font-weight:normal;margin:0 0 6px;text-transform:uppercase}
+  .form-wrap>p{margin:0 0 18px}
+  form{display:grid;grid-template-columns:1fr 1fr;border:var(--line)}
+  .f{border-bottom:var(--line);padding:10px 12px;display:flex;flex-direction:column;gap:4px}
+  .f:nth-child(odd){border-right:var(--line)}
+  .f.full{grid-column:1/-1;border-right:0}
+  .f label,.f legend{font-size:14px;text-transform:uppercase;letter-spacing:.04em}
+  .f input,.f textarea{font:inherit;border:0;outline:0;padding:4px 0;background:transparent;width:100%}
+  .f textarea{min-height:120px;resize:vertical}
+  .f:focus-within{background:#fbf6ef}
+  fieldset.f{margin:0;min-width:0;border:0;border-bottom:var(--line)}
+  fieldset.f legend{float:left;width:100%;padding:0}
+  .checks{display:grid;grid-template-columns:repeat(3,1fr);gap:4px 16px;padding-top:4px}
+  .checks label{text-transform:none;letter-spacing:0;font-size:17px;display:flex;gap:8px;align-items:center;cursor:pointer}
+  .checks input{width:18px;height:18px;accent-color:var(--ink)}
+  .drop{border:1.5px dashed var(--ink);padding:18px;text-align:center;cursor:pointer;margin-top:4px}
+  .drop.over{background:#f4efe9}
+  .drop input{display:none}
+  .thumbs{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+  .thumbs img{width:72px;height:72px;object-fit:cover;border:var(--line)}
+  .submit{grid-column:1/-1;padding:18px;font-size:22px;text-transform:uppercase;letter-spacing:.06em;background:var(--ink);color:var(--paper)}
+  .submit:hover{background:var(--brand)}
+  .msg{grid-column:1/-1;padding:14px;display:none;text-align:center}
+  .msg.show{display:block}
+
+  /* ====== STOPKA Z IKONAMI ====== */
+  .icons{display:grid;grid-template-columns:repeat(9,1fr);border-bottom:var(--line)}
+  .icons span,.icons a{display:flex;align-items:center;justify-content:center;height:64px;font-size:28px;border:0;color:var(--ink);transition:transform .2s}
+  .icons span:hover,.icons a:hover{transform:scale(1.25) rotate(-8deg)}
+  .foot{padding:14px 16px;font-size:15px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px}
+
+  /* ====== TELEFON ====== */
+  @media (max-width:700px){
+    body{font-size:17px}
+    .links{grid-template-columns:1fr 1fr}
+    .links a:nth-child(2){border-right:0}
+    .links a:nth-child(-n+2){border-bottom:var(--line)}
+    .links a{font-size:17px;padding:16px 6px}
+    .bio{font-size:17px}
+    .bio .avatar{width:72px;height:72px}
+    .roller{font-size:26px}
+    .grid2{grid-template-columns:1fr}
+    .grid2>*:first-child{border-right:0;border-bottom:var(--line)}
+    .orange{min-height:320px}
+    form{grid-template-columns:1fr}
+    .f:nth-child(odd){border-right:0}
+    .checks{grid-template-columns:1fr 1fr}
+    .icons{grid-template-columns:repeat(6,1fr)}
+    .icons>*:nth-child(n+7){display:none}
+    .form-wrap h2{font-size:26px}
+  }
+  @media (prefers-reduced-motion:reduce){
+    .marquee .track,.roller ul{animation:none}
+  }
+</style>
+</head>
+<body>
+<div class="wrap" id="top">
+
+  <!-- DUŻY NAPIS (rysowany pikselami w skrypcie na dole) -->
+  <header class="title">
+    <h1 class="sr-only">Burek Promo</h1>
+    <canvas data-word="BUREK" data-color="--brand" aria-hidden="true"></canvas>
+    <canvas data-word="PROMO" data-color="--brand2" aria-hidden="true"></canvas>
+  </header>
+  <div class="tagline"><span>Strony <b>·</b> formularze <b>·</b> automatyzacje</span><span>dla małych firm <b>●</b> cała Polska</span></div>
+
+  <!-- LINKI – podmień numer, maila i profile -->
+  <nav class="links" aria-label="Kontakt">
+    <a href="tel:+48000000000">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 3h4l2 5-2.5 1.5a11 11 0 0 0 6 6L16 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 5a2 2 0 0 1 2-2"/></svg>
+      zadzwoń
+    </a>
+    <a href="mailto:burekb2b@gmail.com">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>
+      e-mail
+    </a>
+    <a href="https://facebook.com/" target="_blank" rel="noopener">
+      <svg viewBox="0 0 24 24" fill="currentColor"><path d="M14 8V6.5c0-.8.2-1.5 1.5-1.5H17V2h-2.6C11.6 2 11 3.8 11 6v2H9v3h2v11h3V11h2.6l.4-3z"/></svg>
+      facebook
+    </a>
+    <a href="https://instagram.com/" target="_blank" rel="noopener">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg>
+      instagram
+    </a>
+  </nav>
+
+  <div class="marquee big" aria-hidden="true"><div class="track" id="m1"></div></div>
+  <div class="marquee small" aria-hidden="true"><div class="track" id="m2"></div></div>
+
+  <!-- O MNIE -->
+  <section class="row bio">
+    <div class="avatar" id="avatar"></div>
+    Cześć, tu Marcin Burek – robię strony i automatyzacje dla małych firm. Takie, żeby telefon dzwonił częściej,
+    zapytania same wpadały na maila, a papiery w biurze robiły się w tle, zamiast zjadać Ci wieczory.
+    Bez korporacyjnej gadki, bez abonamentu za powietrze. Mówisz, czego potrzebujesz – ja to ustawiam i tłumaczę po ludzku.
+  </section>
+
+  <div class="roller" aria-hidden="true">
+    <ul><li>STRONY</li><li>FORMULARZE</li><li>KALKULATORY</li><li>LEADY</li><li>MAILING</li><li>AUTOMATY</li></ul>
+  </div>
+
+  <!-- MASKOTKA + ZEGAR -->
+  <section class="grid2">
+    <div class="mascot-cell">
+      <div class="stage" id="mascot" aria-label="Burek, maskotka"></div>
+      <div class="cell-foot"><button class="linkbtn" id="newDog">Pokaż innego Burka ▲</button></div>
+    </div>
+    <div class="clock-cell">
+      <div class="stage">
+        <svg class="clock" viewBox="0 0 200 200" aria-hidden="true">
+          <circle cx="100" cy="100" r="96" fill="none" stroke="#111" stroke-width="1.2"/>
+          <text x="100" y="26" text-anchor="middle" font-size="11">12</text>
+          <line id="hh" x1="100" y1="100" x2="100" y2="58" stroke="#111" stroke-width="2"/>
+          <line id="mm" x1="100" y1="100" x2="100" y2="34" stroke="#111" stroke-width="1.5"/>
+          <circle cx="100" cy="100" r="5" fill="#111"/>
+          <text x="100" y="150" text-anchor="middle" font-size="11">Polska</text>
+          <text id="tlabel" x="100" y="165" text-anchor="middle" font-size="11"></text>
+        </svg>
+      </div>
+      <div class="cell-foot" id="status">…</div>
+    </div>
+  </section>
+
+  <!-- USŁUGI + POMARAŃCZOWY BLOK -->
+  <section class="grid2" id="uslugi">
+    <div>
+      <div class="services">
+        <h2>Co robię</h2>
+        <details><summary><span><span class="t">Strona internetowa od zera</span><small>telefon + komputer</small></span><span class="arr">⇸</span></summary>
+          <p>Szybka, czytelna strona, która dobrze wygląda na telefonie i mówi klientowi w 5 sekund, czym się zajmujesz i jak się z Tobą skontaktować.</p></details>
+        <details><summary><span><span class="t">Formularz zapytań ze zdjęciami</span><small>klient wysyła, Ty dostajesz komplet</small></span><span class="arr">⇸</span></summary>
+          <p>Klient opisuje sprawę i dorzuca zdjęcia z telefonu. Do Ciebie trafia gotowe zapytanie – bez dopytywania przez trzy dni.</p></details>
+        <details><summary><span><span class="t">Konfigurator / kalkulator ceny</span><small>wycena na stronie, od ręki</small></span><span class="arr">⇸</span></summary>
+          <p>Klient sam wybiera opcje i widzi orientacyjną cenę. Mniej pytań „ile to kosztuje”, więcej konkretnych zleceń. Taki jak ten niżej.</p></details>
+        <details><summary><span><span class="t">Leady z Facebooka i Instagrama</span><small>automatyczny mail i SMS</small></span><span class="arr">⇸</span></summary>
+          <p>Ktoś zostawia kontakt w reklamie – od razu dostaje maila i SMS-a, a Ty powiadomienie. Nikt nie czeka i nikt nie ucieka do konkurencji.</p></details>
+        <details><summary><span><span class="t">Mailing do firm</span><small>przygotowanie i wysyłka</small></span><span class="arr">⇸</span></summary>
+          <p>Lista odbiorców, treść, która nie brzmi jak spam, i wysyłka, po której wiesz, kto otworzył i kto kliknął.</p></details>
+        <details><summary><span><span class="t">Automatyzacja maili i papierów</span><small>biuro robi się samo</small></span><span class="arr">⇸</span></summary>
+          <p>Powtarzalne maile, oferty, potwierdzenia i dokumenty generowane automatycznie. Ty klikasz raz, reszta dzieje się sama.</p></details>
+      </div>
+      <button class="bigbtn" id="calcBtn" aria-expanded="false">Policz orientacyjną cenę ↓</button>
+      <div class="calc" id="calc">
+        <div id="calcList"></div>
+        <div class="sum">Razem: od <strong id="calcSum">0</strong> zł</div>
+        <div class="note">Ceny orientacyjne – dokładną wycenę dostajesz po krótkiej rozmowie.</div>
+      </div>
+    </div>
+    <div class="orange" id="bigDog" aria-hidden="true"></div>
+  </section>
+
+  <!-- FORMULARZ -->
+  <section class="form-wrap" id="kontakt">
+    <span class="tag"><i></i> tylko Ty i ja</span>
+    <h2>Napisz, czego potrzebujesz</h2>
+    <p>Kilka zdań wystarczy. Możesz dorzucić zdjęcia (np. obecnej strony, ulotki, wizytówki). Odpisuję zwykle tego samego dnia.</p>
+    <form id="form" novalidate>
+      <div class="f"><label for="name">Imię</label><input id="name" name="imie" required autocomplete="name"></div>
+      <div class="f"><label for="company">Firma (opcjonalnie)</label><input id="company" name="firma" autocomplete="organization"></div>
+      <div class="f"><label for="email">E-mail</label><input id="email" name="email" type="email" autocomplete="email"></div>
+      <div class="f"><label for="phone">Telefon</label><input id="phone" name="telefon" type="tel" autocomplete="tel"></div>
+      <fieldset class="f full"><legend>Co Cię interesuje</legend>
+        <div class="checks">
+          <label><input type="checkbox" name="usluga" value="Strona">Strona</label>
+          <label><input type="checkbox" name="usluga" value="Formularz">Formularz</label>
+          <label><input type="checkbox" name="usluga" value="Kalkulator">Kalkulator</label>
+          <label><input type="checkbox" name="usluga" value="Leady FB/IG">Leady FB/IG</label>
+          <label><input type="checkbox" name="usluga" value="Mailing">Mailing</label>
+          <label><input type="checkbox" name="usluga" value="Automatyzacja">Automatyzacja</label>
+        </div>
+      </fieldset>
+      <div class="f full"><label for="msg">Opisz sprawę</label><textarea id="msg" name="wiadomosc" required placeholder="Np. mam firmę remontową, chcę stronę, na której klient wyśle zdjęcia łazienki do wyceny…"></textarea></div>
+      <div class="f full"><label>Zdjęcia (opcjonalnie, max 10)</label>
+        <label class="drop" id="drop">Przeciągnij zdjęcia tutaj albo <span class="linkbtn">wybierz z telefonu / komputera</span>
+          <input type="file" id="files" name="zdjecia" accept="image/*" multiple>
+        </label>
+        <div class="thumbs" id="thumbs"></div>
+      </div>
+      <button class="submit" type="submit">Wyślij zapytanie →</button>
+      <div class="msg" id="formMsg" role="status"></div>
+    </form>
+  </section>
+
+  <nav class="icons" aria-label="Skróty">
+    <a href="#uslugi" title="Usługi">✎</a>
+    <span>★</span>
+    <a href="#kontakt" title="Formularz">✉</a>
+    <span>☺</span>
+    <span>☀</span>
+    <a href="tel:+48000000000" title="Zadzwoń">☎</a>
+    <span>✿</span>
+    <span>∞</span>
+    <a href="#top" title="Na górę">↑</a>
+  </nav>
+  <footer class="foot">
+    <span>© <span id="year"></span> Burek Promo</span>
+    <span>strony · formularze · automatyzacje</span>
+  </footer>
+</div>
+
+<script>
+/* ========= USTAWIENIA – zmień tutaj ========= */
+const EMAIL = "burekb2b@gmail.com";
+const FORM_ENDPOINT = "";   // adres do wysyłki formularza (np. Formspree / Web3Forms / własny serwer). Puste = tryb pokazowy.
+const PRICES = [            // ceny orientacyjne do kalkulatora – USTAW SWOJE
+  ["Strona internetowa od zera", 1500],
+  ["Formularz ze zdjęciami", 400],
+  ["Kalkulator / konfigurator ceny", 800],
+  ["Leady FB/IG + mail i SMS", 600],
+  ["Mailing do firm", 500],
+  ["Automatyzacja maili i papierów", 700],
+];
+/* ============================================ */
+
+// --- pikselowy napis: rysujemy tekst w małej rozdzielczości i powiększamy ---
+function drawPixelWord(c){
+  const word = c.dataset.word, size = 28;
+  const ctx = c.getContext("2d");
+  const font = `900 ${size}px "Arial Black", Arial, sans-serif`;
+  ctx.font = font;
+  const w = Math.ceil(ctx.measureText(word).width) + 2;
+  const h = Math.round(size * 0.78);
+  c.width = w; c.height = h;
+  ctx.font = font; ctx.textBaseline = "alphabetic";
+  ctx.fillText(word, 1, h - 1);
+  const img = ctx.getImageData(0, 0, w, h), d = img.data;
+  const col = getComputedStyle(document.documentElement).getPropertyValue(c.dataset.color || "--brand").trim();
+  const r = parseInt(col.slice(1,3),16), g = parseInt(col.slice(3,5),16), b = parseInt(col.slice(5,7),16);
+  for (let i = 0; i < d.length; i += 4){
+    const on = d[i+3] > 110;
+    d[i]=r; d[i+1]=g; d[i+2]=b; d[i+3]= on ? 255 : 0;
+  }
+  ctx.putImageData(img, 0, 0);
+}
+document.querySelectorAll(".title canvas").forEach(drawPixelWord);
+
+// --- paski przewijane ---
+const m1 = `Skontaktuj się ze mną: <a href="mailto:${EMAIL}">${EMAIL.toUpperCase()}</a> &nbsp;✦&nbsp; `;
+document.getElementById("m1").innerHTML = m1.repeat(8);
+const m2 = "robię strony dla małych firm, które mają przynosić klientów, a nie tylko ładnie wyglądać. formularz, który sam zbiera zdjęcia. kalkulator, który odpowiada na „ile to kosztuje” za Ciebie. lead z reklamy, który dostaje SMS-a, zanim zdąży zapomnieć, że pytał. &nbsp;✦&nbsp; ";
+document.getElementById("m2").innerHTML = m2.repeat(4);
+
+// --- maskotka Burek (rysunek SVG) ---
+function dog(variant, colored){
+  const fur = colored ? "#fff4e2" : "#fff", ear = colored ? "#5b3a24" : "#8a6a4f",
+        spot = colored ? "#c78d55" : "#d9c3a8", stroke = "#111";
+  const eyes = {
+    happy:  `<circle cx="80" cy="96" r="6" fill="${stroke}"/><circle cx="120" cy="96" r="6" fill="${stroke}"/><circle cx="82" cy="94" r="2" fill="#fff"/><circle cx="122" cy="94" r="2" fill="#fff"/>`,
+    wink:   `<circle cx="80" cy="96" r="6" fill="${stroke}"/><path d="M112 97q8-7 16 0" fill="none" stroke="${stroke}" stroke-width="3" stroke-linecap="round"/>`,
+    shades: `<rect x="62" y="86" width="32" height="18" rx="5" fill="${stroke}"/><rect x="106" y="86" width="32" height="18" rx="5" fill="${stroke}"/><path d="M94 92h12" stroke="${stroke}" stroke-width="3"/><path d="M68 90l8 0" stroke="#fff" stroke-width="2" opacity=".6"/>`,
+    wow:    `<circle cx="80" cy="95" r="9" fill="#fff" stroke="${stroke}" stroke-width="2.5"/><circle cx="120" cy="95" r="9" fill="#fff" stroke="${stroke}" stroke-width="2.5"/><circle cx="80" cy="95" r="3.5" fill="${stroke}"/><circle cx="120" cy="95" r="3.5" fill="${stroke}"/>`,
+    sleepy: `<path d="M72 97q8 5 16 0M112 97q8 5 16 0" fill="none" stroke="${stroke}" stroke-width="3" stroke-linecap="round"/><text x="140" y="62" font-size="20" font-family="serif">z</text><text x="154" y="46" font-size="14" font-family="serif">z</text>`,
+    glasses:`<circle cx="80" cy="96" r="13" fill="none" stroke="${stroke}" stroke-width="3"/><circle cx="120" cy="96" r="13" fill="none" stroke="${stroke}" stroke-width="3"/><path d="M93 96h14" stroke="${stroke}" stroke-width="3"/><circle cx="80" cy="96" r="4" fill="${stroke}"/><circle cx="120" cy="96" r="4" fill="${stroke}"/>`,
+  }[variant];
+  const mouth = variant === "wow"
+    ? `<ellipse cx="100" cy="141" rx="6" ry="7" fill="${stroke}"/>`
+    : `<path d="M100 124v9M100 133q-10 9-17 1M100 133q10 9 17 1" fill="none" stroke="${stroke}" stroke-width="2.5" stroke-linecap="round"/>` +
+      (variant === "happy" || variant === "shades" ? `<path d="M95 138q5 14 10 0z" fill="#ef6f7a" stroke="${stroke}" stroke-width="2"/>` : "");
+  const extra = variant === "shades" && colored ? "" : "";
+  return `<svg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
+    <path d="M58 62C30 52 16 104 34 138c12-6 24-30 30-52z" fill="${ear}" stroke="${stroke}" stroke-width="2.5" stroke-linejoin="round"/>
+    <path d="M142 62c28-10 42 42 24 76-12-6-24-30-30-52z" fill="${ear}" stroke="${stroke}" stroke-width="2.5" stroke-linejoin="round"/>
+    <path d="M100 44c34 0 52 26 52 58 0 34-22 60-52 60s-52-26-52-60c0-32 18-58 52-58z" fill="${fur}" stroke="${stroke}" stroke-width="2.5"/>
+    <ellipse cx="122" cy="92" rx="19" ry="15" fill="${spot}"/>
+    <ellipse cx="100" cy="132" rx="28" ry="20" fill="#fff" stroke="${stroke}" stroke-width="2"/>
+    ${eyes}
+    <ellipse cx="100" cy="119" rx="10" ry="7" fill="${stroke}"/>
+    <ellipse cx="97" cy="117" rx="3" ry="1.6" fill="#fff" opacity=".7"/>
+    ${mouth}${extra}
+  </svg>`;
+}
+const variants = ["happy","wink","shades","wow","glasses","sleepy"];
+let vi = 0;
+const mascot = document.getElementById("mascot");
+mascot.innerHTML = dog(variants[0], false);
+document.getElementById("avatar").innerHTML = dog("happy", false);
+document.getElementById("newDog").onclick = () => {
+  vi = (vi + 1) % variants.length;
+  mascot.innerHTML = dog(variants[vi], false);
+};
+// duży kolorowy Burek z „iskrami pomysłów”
+document.getElementById("bigDog").innerHTML = dog("glasses", true).replace("</svg>",
+  `<g stroke="#fff" stroke-width="3" stroke-linecap="round" fill="none">
+     <path d="M100 30V8M70 36 58 16M130 36l12-20M46 58 26 46M154 58l20-12"/>
+   </g>
+   <path d="M150 18l-8 14h8l-6 14" fill="none" stroke="#a9b86a" stroke-width="2.5" stroke-linejoin="round"/>
+   <ellipse cx="100" cy="164" rx="22" ry="5" style="fill:var(--accent2)" opacity=".9"/>
+  </svg>`);
+
+// --- zegar i status pracy (czas w Polsce) ---
+function tick(){
+  const parts = new Intl.DateTimeFormat("pl-PL",{timeZone:"Europe/Warsaw",hour:"2-digit",minute:"2-digit",weekday:"short",hour12:false}).formatToParts(new Date());
+  const get = t => parts.find(p => p.type === t)?.value;
+  const h = +get("hour") % 24, m = +get("minute"), wd = get("weekday");
+  document.getElementById("hh").setAttribute("transform", `rotate(${(h%12)*30 + m*0.5} 100 100)`);
+  document.getElementById("mm").setAttribute("transform", `rotate(${m*6} 100 100)`);
+  document.getElementById("tlabel").textContent = `${String(h).padStart(2,"0")}:${String(m).padStart(2,"0")}`;
+  const weekend = /sob|niedz/i.test(wd);
+  const working = !weekend && h >= 8 && h < 18;
+  document.getElementById("status").textContent = working
+    ? "Teraz pracuję – odpiszę szybko"
+    : "Po godzinach – zostaw wiadomość, odpiszę rano";
+}
+tick(); setInterval(tick, 20000);
+
+// --- kalkulator ---
+const calcList = document.getElementById("calcList");
+calcList.innerHTML = PRICES.map(([n,p],i) =>
+  `<label><input type="checkbox" data-p="${p}" id="c${i}"> ${n} <span style="margin-left:auto">od ${p.toLocaleString("pl-PL")} zł</span></label>`).join("");
+calcList.addEventListener("change", () => {
+  const s = [...calcList.querySelectorAll("input:checked")].reduce((a,el) => a + +el.dataset.p, 0);
+  document.getElementById("calcSum").textContent = s.toLocaleString("pl-PL");
+});
+const calcBtn = document.getElementById("calcBtn");
+calcBtn.onclick = () => {
+  const open = document.getElementById("calc").classList.toggle("open");
+  calcBtn.setAttribute("aria-expanded", open);
+  calcBtn.textContent = open ? "Zwiń kalkulator ↑" : "Policz orientacyjną cenę ↓";
+};
+
+// --- zdjęcia w formularzu ---
+const filesInput = document.getElementById("files"), thumbs = document.getElementById("thumbs"), drop = document.getElementById("drop");
+let chosen = [];
+function showFiles(list){
+  chosen = [...chosen, ...[...list].filter(f => f.type.startsWith("image/"))].slice(0, 10);
+  thumbs.innerHTML = "";
+  chosen.forEach(f => { const im = new Image(); im.src = URL.createObjectURL(f); im.alt = f.name; thumbs.appendChild(im); });
+}
+filesInput.addEventListener("change", e => showFiles(e.target.files));
+["dragenter","dragover"].forEach(ev => drop.addEventListener(ev, e => { e.preventDefault(); drop.classList.add("over"); }));
+["dragleave","drop"].forEach(ev => drop.addEventListener(ev, e => { e.preventDefault(); drop.classList.remove("over"); }));
+drop.addEventListener("drop", e => showFiles(e.dataTransfer.files));
+
+// --- wysyłka formularza ---
+document.getElementById("form").addEventListener("submit", async e => {
+  e.preventDefault();
+  const f = e.target, msg = document.getElementById("formMsg");
+  const ok = f.imie.value.trim() && f.wiadomosc.value.trim() && (f.email.value.trim() || f.telefon.value.trim());
+  msg.classList.add("show");
+  if (!ok){ msg.textContent = "Uzupełnij imię, opis i e-mail albo telefon – żebym wiedział, jak odpisać."; return; }
+  if (!FORM_ENDPOINT){ msg.textContent = "Dzięki! (Tryb pokazowy – formularz nie jest jeszcze podłączony do skrzynki.)"; return; }
+  const data = new FormData(f);
+  data.delete("zdjecia"); chosen.forEach(file => data.append("zdjecia", file));
+  msg.textContent = "Wysyłam…";
+  try{
+    const r = await fetch(FORM_ENDPOINT, {method:"POST", body:data, headers:{Accept:"application/json"}});
+    if (!r.ok) throw 0;
+    f.reset(); chosen = []; thumbs.innerHTML = "";
+    msg.textContent = "Dzięki! Zapytanie doszło – odezwę się najszybciej, jak się da.";
+  }catch{
+    msg.innerHTML = `Coś poszło nie tak. Napisz proszę bezpośrednio: <a href="mailto:${EMAIL}">${EMAIL}</a>`;
+  }
+});
+
+document.getElementById("year").textContent = new Date().getFullYear();
+</script>
+</body>
+</html>
