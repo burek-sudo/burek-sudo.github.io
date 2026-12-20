@@ -5,474 +5,533 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
 <title>Burek Promo – strony i automatyzacje dla małych firm</title>
-<meta name="description" content="Strony internetowe, formularze, kalkulatory cen, obsługa leadów z Facebooka i Instagrama, mailing i automatyzacja biura dla małych firm.">
+<meta name="description" content="Strony, formularze ze zdjęciami, przypomnienia SMS, rezerwacje i dokumenty z telefonu dla małych firm.">
+<meta name="theme-color" content="#0a0c0e">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
-  /* ====== USTAWIENIA KOLORÓW – zmień tutaj ====== */
+  /* ====== KOLORY – zmień tutaj ====== */
   :root{
-    --ink:#111;
-    --paper:#f7f1e6;      /* tło – kremowe */
-    --brand:#161616;      /* kolor napisu BUREK */
-    --brand2:#1f5c42;     /* kolor napisu PROMO – butelkowa zieleń */
-    --accent:#1f5c42;     /* zielony blok z Burkiem */
-    --olive:#a9b86a;      /* jasna oliwka – drobne akcenty */
-    --accent2:var(--olive);
-    --link:#1f5c42;
-    --line:1.5px solid var(--ink);
+    --bg:#0a0c0e;        /* tło – antracyt, lekko chłodny */
+    --bg2:#111417;       /* powierzchnie o stopień jaśniejsze */
+    --line:rgba(236,232,223,.09); /* linie 9% */
+    --text:#ece8df;      /* tekst */
+    --mute:#959ba1;      /* tekst przygaszony */
+    --acc:#3fe08a;       /* jedyny akcent – zieleń */
+    --hl:#1f5c42;        /* podświetlenie słów – butelkowa zieleń */
+    --serif:"Instrument Serif", Georgia, serif;
+    --sans:"Instrument Sans", system-ui, sans-serif;
+    --ease:cubic-bezier(.22,1,.36,1);
   }
-  *{box-sizing:border-box}
-  html{scroll-behavior:smooth}
-  body{margin:0;background:var(--paper);color:var(--ink);
-    font-family:"Times New Roman",Times,Georgia,serif;font-size:18px;line-height:1.35}
-  a{color:var(--link);text-decoration:none;border-bottom:1.5px dotted currentColor}
-  a:hover{border-bottom-style:solid}
-  .sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
-  .wrap{max-width:1100px;margin:0 auto;border-left:var(--line);border-right:var(--line)}
-  .row{border-bottom:var(--line)}
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+  body{background:var(--bg);color:var(--text);font:400 17px/1.6 var(--sans);overflow-x:hidden}
+  a{color:inherit}
+  ::selection{background:var(--acc);color:#000}
 
-  /* ====== NAGŁÓWEK PIKSELOWY ====== */
-  .title{padding:14px 12px 12px;border-bottom:var(--line)}
-  .title canvas+canvas{margin-top:10px}
-  .tagline{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:10px 16px;border-bottom:var(--line);
-    font-family:"Courier New",Courier,monospace;font-size:15px;text-transform:uppercase;letter-spacing:.08em}
-  .tagline b{color:var(--olive)}
-  .title canvas{display:block;width:100%;height:auto;image-rendering:pixelated;image-rendering:crisp-edges}
+  /* tło: cząsteczki + nieruchome ziarno */
+  #fx{position:fixed;inset:0;width:100%;height:100%;z-index:0;pointer-events:none}
+  .grain{position:fixed;inset:0;z-index:1;pointer-events:none;opacity:.05;
+    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+  main,header.nav,footer{position:relative;z-index:2}
 
-  /* ====== PASEK LINKÓW ====== */
-  .links{display:grid;grid-template-columns:repeat(4,1fr);border-bottom:var(--line)}
-  .links a{display:flex;align-items:center;justify-content:center;gap:12px;padding:20px 8px;
-    color:var(--ink);border:0;border-right:var(--line);font-size:20px;transition:background .15s}
-  .links a:last-child{border-right:0}
-  .links a:hover{background:#f4efe9}
-  .links svg{width:26px;height:26px;flex:none}
+  /* ====== NAWIGACJA ====== */
+  header.nav{position:fixed;top:0;left:0;right:0;display:flex;align-items:center;justify-content:space-between;gap:24px;
+    padding:16px clamp(16px,4vw,48px);font:500 15px/1 var(--sans);
+    background:linear-gradient(var(--bg) 40%, rgba(10,12,14,0));z-index:20}
+  .logo{display:flex;align-items:center;gap:12px;text-decoration:none;font-weight:600}
+  .logo i{width:20px;height:20px;display:grid;grid-template-columns:repeat(3,1fr);gap:2px}
+  .logo i b{background:var(--acc);border-radius:1px} .logo i b:nth-child(2n){background:transparent}
+  .nav ul{display:flex;gap:32px;list-style:none}
+  .nav ul a{text-decoration:none;color:var(--mute);transition:color 150ms var(--ease)}
+  .nav ul a:hover{color:var(--text)}
+  .nav .cta{border:1px solid rgba(236,232,223,.3);border-radius:8px;padding:12px 16px;text-decoration:none;transition:background 150ms var(--ease),border-color 150ms var(--ease)}
+  .nav .cta:hover{border-color:var(--text);background:var(--bg2)}
+  @media(max-width:900px){.nav ul{display:none}}
 
-  /* ====== PRZEWIJANE PASKI ====== */
-  .marquee{overflow:hidden;white-space:nowrap;border-bottom:var(--line)}
-  .marquee .track{display:inline-block;animation:scroll 40s linear infinite;padding:10px 0}
-  .marquee.big{background:var(--ink);color:var(--paper)}
-  .marquee.big a{color:var(--olive)}
-  .marquee.big .track{font-size:26px;font-style:italic;text-transform:uppercase;animation-duration:30s}
-  .marquee.small .track{font-size:18px;animation-duration:70s;animation-direction:reverse}
-  .marquee:hover .track{animation-play-state:paused}
-  @keyframes scroll{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+  /* ====== WSPÓLNE ====== */
+  section{padding:128px clamp(16px,4vw,48px) 0;max-width:1440px;margin:0 auto}
+  .label{font:500 15px/1.2 var(--sans);color:var(--acc);margin-bottom:24px}
+  h2{font:400 clamp(44px,7vw,104px)/.95 var(--serif);letter-spacing:-.02em;max-width:14ch}
+  h2 em{font-style:italic;color:var(--acc)}
+  .hl{position:relative;display:inline-block;padding:0 .12em;isolation:isolate}
+  .hl::before{content:"";position:absolute;inset:.08em 0 .02em;background:var(--hl);border-radius:4px;z-index:-1;transform:scaleX(0);transform-origin:left;transition:transform 500ms var(--ease) .3s}
+  .in .hl::before,.hl.in::before{transform:scaleX(1)}
+  .lead{color:var(--mute);max-width:56ch;font-size:clamp(16px,1.3vw,19px);margin-top:24px}
 
-  /* ====== O MNIE ====== */
-  .bio{padding:16px 16px 18px;font-size:20px;text-transform:uppercase;letter-spacing:.01em}
-  .bio .avatar{float:left;width:96px;height:96px;margin:0 16px 6px 0;border:var(--line);border-radius:50%;overflow:hidden;background:#fbf6ef}
-  .bio::after{content:"";display:block;clear:both}
+  /* wejście elementów: tylko przy przewinięciu, 400–500 ms */
+  .rv{opacity:0;transform:translateY(24px);transition:opacity 450ms var(--ease),transform 450ms var(--ease)}
+  .rv.in{opacity:1;transform:none}
+  .split .w{display:inline-block;overflow:hidden;vertical-align:top;padding-bottom:.08em}
+  .split .w>span{display:inline-block;transform:translateY(105%);transition:transform 500ms var(--ease)}
+  .split.in .w>span{transform:none}
 
-  /* ====== ZMIENIAJĄCE SIĘ SŁOWA ====== */
-  .roller{height:72px;overflow:hidden;text-align:center;border-bottom:var(--line);font-size:34px;letter-spacing:.06em}
-  .roller ul{list-style:none;margin:0;padding:0;animation:roll 12s steps(1) infinite}
-  .roller li{height:72px;line-height:72px}
-  @keyframes roll{
-    0%{transform:translateY(0)} 16.66%{transform:translateY(-72px)} 33.33%{transform:translateY(-144px)}
-    50%{transform:translateY(-216px)} 66.66%{transform:translateY(-288px)} 83.33%{transform:translateY(-360px)}
-  }
+  /* ====== HERO ====== */
+  .hero{min-height:100svh;display:flex;flex-direction:column;justify-content:center;padding-top:96px;padding-bottom:96px;max-width:none;position:relative}
+  .hero h1{font:400 clamp(48px,8vw,132px)/.92 var(--serif);letter-spacing:-.035em;max-width:17ch}
+  .hero h1 em{font-style:italic}
+  .hero .sub{display:grid;grid-template-columns:minmax(0,560px);gap:32px;margin-top:32px}
+  .hero .lead{margin-top:0}
+  .btns{display:flex;gap:12px;flex-wrap:wrap}
+  .btn{font:600 15px/1 var(--sans);text-decoration:none;height:48px;padding:0 24px;border:1px solid rgba(236,232,223,.3);border-radius:8px;
+    display:inline-flex;align-items:center;cursor:pointer;background:none;color:var(--text);
+    transition:background 150ms var(--ease),border-color 150ms var(--ease),color 150ms var(--ease)}
+  .btn:hover{border-color:var(--text);background:var(--bg2)}
+  .btn.solid{background:var(--acc);color:#06130b;border-color:var(--acc)}
+  .btn.solid:hover{background:#5ae89c;border-color:#5ae89c}
+  .btn:active{transform:translateY(1px)}
+  @media(max-width:760px){.hero{justify-content:flex-end;padding-bottom:128px}}
 
-  /* ====== SIATKA 2 KOLUMNY ====== */
-  .grid2{display:grid;grid-template-columns:1fr 1fr;border-bottom:var(--line)}
-  .grid2>*{min-width:0}
-  .grid2>*:first-child{border-right:var(--line)}
-  .cell-foot{border-top:var(--line);text-align:center;padding:10px;font-size:16px}
-  button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;padding:0}
-  .linkbtn{border-bottom:1.5px dotted var(--ink)}
+  /* ====== PROBLEMY ====== */
+  .probs{margin-top:64px;border-top:1px solid var(--line)}
+  .prob{display:grid;grid-template-columns:1.1fr 1fr;gap:clamp(16px,5vw,96px);padding:32px 0;border-bottom:1px solid var(--line);align-items:baseline}
+  .prob q{font:400 clamp(26px,3vw,40px)/1.08 var(--serif);quotes:"„" "”";transition:color 150ms var(--ease)}
+  .prob p{color:var(--mute);max-width:46ch}
+  .prob:hover q{color:var(--acc)}
+  @media(max-width:760px){.prob{grid-template-columns:1fr;gap:12px;padding:24px 0}}
 
-  /* maskotka */
-  .mascot-cell{display:flex;flex-direction:column}
-  .mascot-cell .stage{flex:1;display:flex;align-items:center;justify-content:center;padding:24px;min-height:320px}
-  .mascot-cell svg{width:min(300px,80%);height:auto}
+  /* ====== USŁUGI ====== */
+  .svc{margin-top:64px;border-top:1px solid var(--line)}
+  .svc details{border-bottom:1px solid var(--line);position:relative}
+  .svc summary{list-style:none;cursor:pointer;display:grid;grid-template-columns:64px 1fr auto;gap:16px;align-items:center;padding:32px 0;position:relative;z-index:1}
+  .svc summary::-webkit-details-marker{display:none}
+  .svc details::before{content:"";position:absolute;inset:0 -16px;border-radius:12px;background:var(--bg2);opacity:0;transition:opacity 150ms var(--ease)}
+  .svc details:hover::before,.svc details[open]::before{opacity:1}
+  .svc .no{font:500 14px var(--sans);color:var(--mute)}
+  .svc .t{font:400 clamp(30px,4.4vw,64px)/1 var(--serif);letter-spacing:-.02em}
+  .svc .pr{font:300 32px/1 var(--sans);color:var(--acc);transition:transform 180ms var(--ease)}
+  .svc details[open] .pr{transform:rotate(45deg)}
+  .svc .body{position:relative;z-index:1;display:grid;grid-template-columns:64px 1fr 1fr;gap:16px 48px;padding:0 0 32px}
+  .svc .body p{max-width:52ch;color:var(--mute)}
+  .svc .body ul{list-style:none;font-size:16px}
+  .svc .body li{padding:8px 0;border-bottom:1px solid var(--line);display:flex;gap:12px}
+  .svc .body li::before{content:"→";color:var(--acc)}
+  @media(max-width:760px){.svc summary{grid-template-columns:32px 1fr auto;padding:24px 0}.svc .body{grid-template-columns:1fr;padding-left:48px}.svc .body>span{display:none}}
 
-  /* zegar */
-  .clock-cell{display:flex;flex-direction:column}
-  .clock-cell .stage{flex:1;display:flex;align-items:center;justify-content:center;padding:18px}
-  .clock{width:min(320px,90%);height:auto}
-  .clock text{font-family:inherit}
+  /* ====== AI ====== */
+  .aigrid{display:grid;grid-template-columns:repeat(4,1fr);margin-top:64px;border-top:1px solid var(--line)}
+  .aicol{padding:32px 24px 0;border-right:1px solid var(--line)}
+  .aicol:first-child{padding-left:0}.aicol:last-child{border-right:0}
+  .aicol h3{font:400 italic 32px/1 var(--serif);color:var(--acc);margin-bottom:16px}
+  .aicol ul{list-style:none}
+  .aicol li{padding:12px 0;border-bottom:1px solid var(--line);font-size:16px}
+  @media(max-width:1000px){.aigrid{grid-template-columns:1fr 1fr}.aicol:nth-child(2){border-right:0}.aicol:nth-child(3){padding-left:0}}
+  @media(max-width:600px){.aigrid{grid-template-columns:1fr}.aicol{border-right:0;padding-left:0}}
 
-  /* usługi */
-  .services{padding:16px 16px 0}
-  .services h2{font-size:18px;font-weight:normal;margin:0 0 12px;padding-bottom:12px;border-bottom:var(--line);text-transform:uppercase}
-  .services details{padding:9px 0;border-bottom:1px dotted #999}
-  .services details:last-of-type{border-bottom:0}
-  .services summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:flex-start;gap:12px}
-  .services summary::-webkit-details-marker{display:none}
-  .services summary .t{color:var(--link);border-bottom:1.5px dotted var(--link)}
-  .services summary small{display:block;font-size:16px;color:var(--ink)}
-  .services summary .arr{transition:transform .2s;font-size:20px}
-  .services details[open] .arr{transform:rotate(90deg)}
-  .services details p{margin:8px 0 4px;font-size:16px}
-  .bigbtn{display:block;width:calc(100% - 32px);margin:16px;padding:16px;border:var(--line);text-align:center;font-size:18px;transition:background .15s}
-  .bigbtn:hover{background:#f4efe9}
-  .orange{background:var(--accent);display:flex;align-items:center;justify-content:center;padding:24px;min-height:420px}
-  .orange svg{width:min(340px,90%);height:auto}
+  /* ====== PRZYKŁADY ====== */
+  .cases{display:grid;grid-template-columns:repeat(12,1fr);gap:16px;margin-top:64px}
+  .case{grid-column:span 6;border:1px solid var(--line);border-radius:16px;background:var(--bg2);padding:32px;display:flex;flex-direction:column;gap:16px;transition:border-color 150ms var(--ease)}
+  .case:nth-child(1),.case:nth-child(4){grid-column:span 7}.case:nth-child(2),.case:nth-child(3){grid-column:span 5}
+  .case:hover{border-color:rgba(236,232,223,.2)}
+  .case .who{font:400 14px/1.4 var(--sans);color:var(--mute);display:flex;justify-content:space-between;gap:12px}
+  .case .who span:last-child{color:var(--acc)}
+  .case h3{font:400 clamp(28px,2.6vw,40px)/1.05 var(--serif)}
+  .case p{color:var(--mute);font-size:16px}
+  @media(max-width:900px){.case,.case:nth-child(n){grid-column:span 12;padding:24px}}
 
-  /* kalkulator */
-  .calc{display:none;padding:0 16px 16px}
-  .calc.open{display:block}
-  .calc label{display:flex;gap:10px;align-items:center;padding:6px 0;font-size:16px;cursor:pointer}
-  .calc input{accent-color:var(--ink);width:18px;height:18px}
-  .calc .sum{margin-top:10px;padding-top:10px;border-top:var(--line);font-size:22px}
-  .calc .note{font-size:14px;color:#555}
+  /* ====== PROCES ====== */
+  .steps{margin-top:64px;display:grid;grid-template-columns:repeat(5,1fr);border-top:1px solid var(--line);counter-reset:s;position:relative}
+  .steps::before{content:"";position:absolute;top:-1px;left:0;height:1px;width:var(--p,0%);background:var(--acc)}
+  .step{padding:32px 24px 0 0;position:relative}
+  .step::before{counter-increment:s;content:counter(s);display:block;font:400 48px/1 var(--serif);color:var(--acc);margin-bottom:24px}
+  .step h3{font:400 30px/1.05 var(--serif);margin-bottom:12px}
+  .step p{color:var(--mute);font-size:16px}
+  .step small{display:block;margin-top:16px;font:500 14px var(--sans);color:var(--text)}
+  @media(max-width:900px){.steps{grid-template-columns:1fr;border-top:0;border-left:1px solid var(--line);padding-left:24px}
+    .steps::before{width:1px;height:var(--p,0%);left:-1px;top:0}.step{padding:0 0 48px}.step::before{margin-bottom:12px}}
 
-  /* ====== FORMULARZ ====== */
-  .form-wrap{padding:16px;border-bottom:var(--line)}
-  .tag{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--ink);padding:2px 8px;font-size:15px;margin-bottom:14px}
-  .tag i{width:10px;height:10px;background:var(--olive);border:1px solid var(--ink);display:inline-block}
-  .form-wrap h2{font-size:34px;font-weight:normal;margin:0 0 6px;text-transform:uppercase}
-  .form-wrap>p{margin:0 0 18px}
-  form{display:grid;grid-template-columns:1fr 1fr;border:var(--line)}
-  .f{border-bottom:var(--line);padding:10px 12px;display:flex;flex-direction:column;gap:4px}
-  .f:nth-child(odd){border-right:var(--line)}
-  .f.full{grid-column:1/-1;border-right:0}
-  .f label,.f legend{font-size:14px;text-transform:uppercase;letter-spacing:.04em}
-  .f input,.f textarea{font:inherit;border:0;outline:0;padding:4px 0;background:transparent;width:100%}
+  /* ====== FAQ ====== */
+  .faq{margin-top:64px;display:grid;grid-template-columns:1fr 1fr;gap:0 64px}
+  .faq details{border-top:1px solid var(--line);padding:24px 0}
+  .faq summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;gap:24px;font:400 26px/1.15 var(--serif)}
+  .faq summary::-webkit-details-marker{display:none}
+  .faq summary::after{content:"+";font:300 24px/1 var(--sans);color:var(--acc);transition:transform 180ms var(--ease)}
+  .faq details[open] summary::after{transform:rotate(45deg)}
+  .faq p{color:var(--mute);margin-top:12px;font-size:16px;max-width:58ch}
+  @media(max-width:860px){.faq{grid-template-columns:1fr}}
+
+  /* ====== KONTAKT ====== */
+  #kontakt{padding-bottom:128px}
+  .contact{display:grid;grid-template-columns:1fr 1fr;gap:clamp(32px,6vw,96px)}
+  .contact h2{font-size:clamp(56px,9vw,150px);max-width:none}
+  .mail{display:inline-block;margin-top:32px;font:400 clamp(26px,3.4vw,48px)/1 var(--serif);text-decoration:none;border-bottom:1px solid var(--acc);padding-bottom:8px;transition:color 150ms var(--ease)}
+  .mail:hover{color:var(--acc)}
+  .direct{margin-top:32px;display:grid;gap:12px;font-size:15px;color:var(--mute)}
+  form{display:grid;grid-template-columns:1fr 1fr;gap:24px 16px;background:var(--bg2);border:1px solid var(--line);border-radius:16px;padding:32px}
+  .f{display:flex;flex-direction:column;gap:8px}
+  .f.full{grid-column:1/-1}
+  .f label,.f legend{font:500 14px var(--sans);color:var(--mute)}
+  .f input,.f textarea{background:var(--bg);border:1px solid var(--line);border-radius:8px;color:var(--text);font:400 16px var(--sans);padding:12px;outline:none;transition:border-color 150ms var(--ease)}
+  .f input::placeholder,.f textarea::placeholder{color:#5d646b}
+  .f input:focus,.f textarea:focus{border-color:var(--acc)}
   .f textarea{min-height:120px;resize:vertical}
-  .f:focus-within{background:#fbf6ef}
-  fieldset.f{margin:0;min-width:0;border:0;border-bottom:var(--line)}
-  fieldset.f legend{float:left;width:100%;padding:0}
-  .checks{display:grid;grid-template-columns:repeat(3,1fr);gap:4px 16px;padding-top:4px}
-  .checks label{text-transform:none;letter-spacing:0;font-size:17px;display:flex;gap:8px;align-items:center;cursor:pointer}
-  .checks input{width:18px;height:18px;accent-color:var(--ink)}
-  .drop{border:1.5px dashed var(--ink);padding:18px;text-align:center;cursor:pointer;margin-top:4px}
-  .drop.over{background:#f4efe9}
-  .drop input{display:none}
+  fieldset{border:0}
+  .chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+  .chips label{cursor:pointer}
+  .chips input{position:absolute;opacity:0}
+  .chips span{display:inline-block;font:500 14px var(--sans);border:1px solid var(--line);border-radius:6px;padding:8px 12px;transition:background 150ms var(--ease),border-color 150ms var(--ease)}
+  .chips label:hover span{border-color:rgba(236,232,223,.3)}
+  .chips input:checked+span{background:var(--hl);border-color:var(--acc)}
+  .chips input:focus-visible+span{outline:2px solid var(--acc);outline-offset:2px}
+  .drop{border:1px dashed rgba(236,232,223,.2);border-radius:8px;padding:24px;text-align:center;color:var(--mute);font-size:15px;cursor:pointer;position:relative;transition:border-color 150ms var(--ease)}
+  .drop.over{border-color:var(--acc);color:var(--text)}
+  .drop input{position:absolute;inset:0;opacity:0;cursor:pointer}
   .thumbs{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
-  .thumbs img{width:72px;height:72px;object-fit:cover;border:var(--line)}
-  .submit{grid-column:1/-1;padding:18px;font-size:22px;text-transform:uppercase;letter-spacing:.06em;background:var(--ink);color:var(--paper)}
-  .submit:hover{background:var(--brand)}
-  .msg{grid-column:1/-1;padding:14px;display:none;text-align:center}
-  .msg.show{display:block}
+  .thumbs img{width:64px;height:64px;object-fit:cover;border-radius:6px;border:1px solid var(--line)}
+  #formMsg{grid-column:1/-1;font:500 15px var(--sans);color:var(--acc)}
+  @media(max-width:860px){.contact{grid-template-columns:1fr}form{grid-template-columns:1fr;padding:24px}}
 
-  /* ====== STOPKA Z IKONAMI ====== */
-  .icons{display:grid;grid-template-columns:repeat(9,1fr);border-bottom:var(--line)}
-  .icons span,.icons a{display:flex;align-items:center;justify-content:center;height:64px;font-size:28px;border:0;color:var(--ink);transition:transform .2s}
-  .icons span:hover,.icons a:hover{transform:scale(1.25) rotate(-8deg)}
-  .foot{padding:14px 16px;font-size:15px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px}
+  footer{border-top:1px solid var(--line);padding:24px clamp(16px,4vw,48px);display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;
+    font:400 14px var(--sans);color:var(--mute);background:var(--bg)}
+  footer a{text-decoration:none} footer a:hover{color:var(--text)}
 
-  /* ====== TELEFON ====== */
-  @media (max-width:700px){
-    body{font-size:17px}
-    .links{grid-template-columns:1fr 1fr}
-    .links a:nth-child(2){border-right:0}
-    .links a:nth-child(-n+2){border-bottom:var(--line)}
-    .links a{font-size:17px;padding:16px 6px}
-    .bio{font-size:17px}
-    .bio .avatar{width:72px;height:72px}
-    .roller{font-size:26px}
-    .grid2{grid-template-columns:1fr}
-    .grid2>*:first-child{border-right:0;border-bottom:var(--line)}
-    .orange{min-height:320px}
-    form{grid-template-columns:1fr}
-    .f:nth-child(odd){border-right:0}
-    .checks{grid-template-columns:1fr 1fr}
-    .icons{grid-template-columns:repeat(6,1fr)}
-    .icons>*:nth-child(n+7){display:none}
-    .form-wrap h2{font-size:26px}
-  }
-  @media (prefers-reduced-motion:reduce){
-    .marquee .track,.roller ul{animation:none}
-  }
+  @media (prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important}.rv,.split .w>span{opacity:1;transform:none}}
 </style>
 </head>
 <body>
-<div class="wrap" id="top">
+<canvas id="fx" aria-hidden="true"></canvas>
+<div class="grain" aria-hidden="true"></div>
 
-  <!-- DUŻY NAPIS (rysowany pikselami w skrypcie na dole) -->
-  <header class="title">
-    <h1 class="sr-only">Burek Promo</h1>
-    <canvas data-word="BUREK" data-color="--brand" aria-hidden="true"></canvas>
-    <canvas data-word="PROMO" data-color="--brand2" aria-hidden="true"></canvas>
-  </header>
-  <div class="tagline"><span>Strony <b>·</b> formularze <b>·</b> automatyzacje</span><span>dla małych firm <b>●</b> cała Polska</span></div>
+<header class="nav">
+  <a class="logo" href="#top" aria-label="Burek Promo, na górę"><i><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b></i>Burek Promo</a>
+  <ul>
+    <li><a href="#problemy">Problemy</a></li>
+    <li><a href="#uslugi">Usługi</a></li>
+    <li><a href="#ai">Papiery z AI</a></li>
+    <li><a href="#przyklady">Przykłady</a></li>
+    <li><a href="#wspolpraca">Współpraca</a></li>
+    <li><a href="#faq">Pytania</a></li>
+  </ul>
+  <a class="cta" href="#kontakt">Napisz</a>
+</header>
 
-  <!-- LINKI – podmień numer, maila i profile -->
-  <nav class="links" aria-label="Kontakt">
-    <a href="tel:+48000000000">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 3h4l2 5-2.5 1.5a11 11 0 0 0 6 6L16 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 5a2 2 0 0 1 2-2"/></svg>
-      zadzwoń
-    </a>
-    <a href="mailto:burekb2b@gmail.com">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>
-      e-mail
-    </a>
-    <a href="https://facebook.com/" target="_blank" rel="noopener">
-      <svg viewBox="0 0 24 24" fill="currentColor"><path d="M14 8V6.5c0-.8.2-1.5 1.5-1.5H17V2h-2.6C11.6 2 11 3.8 11 6v2H9v3h2v11h3V11h2.6l.4-3z"/></svg>
-      facebook
-    </a>
-    <a href="https://instagram.com/" target="_blank" rel="noopener">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg>
-      instagram
-    </a>
-  </nav>
-
-  <div class="marquee big" aria-hidden="true"><div class="track" id="m1"></div></div>
-  <div class="marquee small" aria-hidden="true"><div class="track" id="m2"></div></div>
-
-  <!-- O MNIE -->
-  <section class="row bio">
-    <div class="avatar" id="avatar"></div>
-    Cześć, tu Marcin Burek – robię strony i automatyzacje dla małych firm. Takie, żeby telefon dzwonił częściej,
-    zapytania same wpadały na maila, a papiery w biurze robiły się w tle, zamiast zjadać Ci wieczory.
-    Bez korporacyjnej gadki, bez abonamentu za powietrze. Mówisz, czego potrzebujesz – ja to ustawiam i tłumaczę po ludzku.
+<main id="top">
+  <!-- ====== HERO ====== -->
+  <section class="hero" data-shape="dog" data-dim="1">
+    <h1 class="split">Ty robisz swoje. <em>Zapytania i&nbsp;papiery</em> ogarniają się same.</h1>
+    <div class="sub rv">
+      <p class="lead">Strony, formularze i automaty dla małych firm: ekipy montażowe i remontowe, warsztaty, salony, gastronomia, biura, usługi. Mniej telefonów z pytaniem „ile to kosztuje”, mniej papierów po robocie, więcej konkretnych zleceń.</p>
+      <div class="btns">
+        <a class="btn solid" href="#kontakt">Zapytaj o swoją firmę</a>
+        <a class="btn" href="#uslugi">Zobacz, co robię</a>
+      </div>
+    </div>
   </section>
 
-  <div class="roller" aria-hidden="true">
-    <ul><li>STRONY</li><li>FORMULARZE</li><li>KALKULATORY</li><li>LEADY</li><li>MAILING</li><li>AUTOMATY</li></ul>
-  </div>
-
-  <!-- MASKOTKA + ZEGAR -->
-  <section class="grid2">
-    <div class="mascot-cell">
-      <div class="stage" id="mascot" aria-label="Burek, maskotka"></div>
-      <div class="cell-foot"><button class="linkbtn" id="newDog">Pokaż innego Burka ▲</button></div>
-    </div>
-    <div class="clock-cell">
-      <div class="stage">
-        <svg class="clock" viewBox="0 0 200 200" aria-hidden="true">
-          <circle cx="100" cy="100" r="96" fill="none" stroke="#111" stroke-width="1.2"/>
-          <text x="100" y="26" text-anchor="middle" font-size="11">12</text>
-          <line id="hh" x1="100" y1="100" x2="100" y2="58" stroke="#111" stroke-width="2"/>
-          <line id="mm" x1="100" y1="100" x2="100" y2="34" stroke="#111" stroke-width="1.5"/>
-          <circle cx="100" cy="100" r="5" fill="#111"/>
-          <text x="100" y="150" text-anchor="middle" font-size="11">Polska</text>
-          <text id="tlabel" x="100" y="165" text-anchor="middle" font-size="11"></text>
-        </svg>
-      </div>
-      <div class="cell-foot" id="status">…</div>
+  <!-- ====== PROBLEMY ====== -->
+  <section id="problemy" data-shape="phone" data-dim=".35">
+    <div class="label">Z czym przychodzą małe firmy</div>
+    <h2 class="split">Jeśli mówisz tak, <span class="hl">mogę pomóc.</span></h2>
+    <div class="probs">
+      <div class="prob"><q>Połowa telefonów to pytanie, ile to kosztuje.</q><p>Kalkulator albo czytelny cennik na stronie. Klient widzi widełki, zanim zadzwoni.</p></div>
+      <div class="prob"><q>Tracę czas na dopytywanie, a z połowy zapytań nic nie wychodzi.</q><p>Formularz ze zdjęciami i najważniejszymi danymi. Od razu wiesz, czy zlecenie jest dla Ciebie.</p></div>
+      <div class="prob"><q>Po robocie siedzę wieczorem nad papierami.</q><p>Protokoły, potwierdzenia i oferty wypełniane na telefonie. Zdjęcia, podpis klienta palcem i PDF od razu na maila.</p></div>
+      <div class="prob"><q>Klienci nie wracają, bo zapominam im przypomnieć.</q><p>Klient sam dostaje SMS-a przed kolejną wizytą, przeglądem czy serwisem. Ty widzisz, kto się umówił.</p></div>
+      <div class="prob"><q>Klient z reklamy czeka dwa dni, aż oddzwonię.</q><p>Każdy kontakt z Facebooka i Instagrama od razu dostaje SMS-a i maila, a Ty powiadomienie na telefon.</p></div>
+      <div class="prob"><q>Klienci są zadowoleni, a w Google mam trzy opinie.</q><p>Po każdym zleceniu klient dostaje krótką prośbę o opinię z linkiem. Opinie zbierają się same.</p></div>
     </div>
   </section>
 
-  <!-- USŁUGI + POMARAŃCZOWY BLOK -->
-  <section class="grid2" id="uslugi">
-    <div>
-      <div class="services">
-        <h2>Co robię</h2>
-        <details><summary><span><span class="t">Strona internetowa od zera</span><small>telefon + komputer</small></span><span class="arr">⇸</span></summary>
-          <p>Szybka, czytelna strona, która dobrze wygląda na telefonie i mówi klientowi w 5 sekund, czym się zajmujesz i jak się z Tobą skontaktować.</p></details>
-        <details><summary><span><span class="t">Formularz zapytań ze zdjęciami</span><small>klient wysyła, Ty dostajesz komplet</small></span><span class="arr">⇸</span></summary>
-          <p>Klient opisuje sprawę i dorzuca zdjęcia z telefonu. Do Ciebie trafia gotowe zapytanie – bez dopytywania przez trzy dni.</p></details>
-        <details><summary><span><span class="t">Konfigurator / kalkulator ceny</span><small>wycena na stronie, od ręki</small></span><span class="arr">⇸</span></summary>
-          <p>Klient sam wybiera opcje i widzi orientacyjną cenę. Mniej pytań „ile to kosztuje”, więcej konkretnych zleceń. Taki jak ten niżej.</p></details>
-        <details><summary><span><span class="t">Leady z Facebooka i Instagrama</span><small>automatyczny mail i SMS</small></span><span class="arr">⇸</span></summary>
-          <p>Ktoś zostawia kontakt w reklamie – od razu dostaje maila i SMS-a, a Ty powiadomienie. Nikt nie czeka i nikt nie ucieka do konkurencji.</p></details>
-        <details><summary><span><span class="t">Mailing do firm</span><small>przygotowanie i wysyłka</small></span><span class="arr">⇸</span></summary>
-          <p>Lista odbiorców, treść, która nie brzmi jak spam, i wysyłka, po której wiesz, kto otworzył i kto kliknął.</p></details>
-        <details><summary><span><span class="t">Automatyzacja maili i papierów</span><small>biuro robi się samo</small></span><span class="arr">⇸</span></summary>
-          <p>Powtarzalne maile, oferty, potwierdzenia i dokumenty generowane automatycznie. Ty klikasz raz, reszta dzieje się sama.</p></details>
-      </div>
-      <button class="bigbtn" id="calcBtn" aria-expanded="false">Policz orientacyjną cenę ↓</button>
-      <div class="calc" id="calc">
-        <div id="calcList"></div>
-        <div class="sum">Razem: od <strong id="calcSum">0</strong> zł</div>
-        <div class="note">Ceny orientacyjne – dokładną wycenę dostajesz po krótkiej rozmowie.</div>
-      </div>
+  <!-- ====== USŁUGI ====== -->
+  <section id="uslugi" data-shape="grid" data-dim=".3">
+    <div class="label">Usługi</div>
+    <h2 class="split">Co mogę zrobić <span class="hl">dla Twojej firmy.</span></h2>
+    <p class="lead" style="margin-top:24px">Kliknij usługę, żeby zobaczyć szczegóły. Każdą da się zamówić osobno, ale najlepiej działają razem.</p>
+    <div class="svc" id="svc"></div>
+  </section>
+
+  <!-- ====== AI ====== -->
+  <section id="ai" data-shape="dog" data-dim=".25">
+    <div class="label">Papiery z pomocnikiem AI</div>
+    <h2 class="split">Wieczory przy papierach? <em>To da się oddać.</em></h2>
+    <p class="lead" style="margin-top:24px">Ustawiam asystenta AI tak, żeby robił konkretną robotę w Twojej firmie. On pisze i liczy, Ty sprawdzasz i zatwierdzasz.</p>
+    <div class="aigrid" id="aigrid"></div>
+  </section>
+
+  <!-- ====== PRZYKŁADY ====== -->
+  <section id="przyklady" data-shape="mail" data-dim=".3">
+    <div class="label">Przykładowe zlecenia</div>
+    <h2 class="split">Jak to może wyglądać <em>u&nbsp;Ciebie.</em></h2>
+    <p class="lead" style="margin-top:24px">To nie referencje, tylko typowe rozwiązania dla kilku branż. Twoje będzie dopasowane do tego, jak pracujesz.</p>
+    <div class="cases">
+      <article class="case rv"><div class="who"><span>Klimatyzacja</span><span>przypomnienia serwisowe</span></div>
+        <h3>Przeglądy, które same się umawiają</h3>
+        <p>Po montażu klient trafia na listę. Przed terminem przeglądu dostaje SMS-a z linkiem do umówienia wizyty, a Ty widzisz, kto się zapisał.</p></article>
+      <article class="case rv"><div class="who"><span>Warsztat samochodowy</span><span>SMS do klienta</span></div>
+        <h3>„Auto gotowe do odbioru” bez dzwonienia</h3>
+        <p>Mechanik klika jeden przycisk, a klient dostaje SMS-a, że auto czeka. Za rok przyjdzie przypomnienie o przeglądzie.</p></article>
+      <article class="case rv"><div class="who"><span>Salon fryzjerski</span><span>rezerwacje online</span></div>
+        <h3>Zapisy przez stronę, przypomnienie dzień wcześniej</h3>
+        <p>Klientka wybiera wolny termin na stronie, a dzień przed wizytą dostaje SMS-a. Mniej pustych godzin w grafiku.</p></article>
+      <article class="case rv"><div class="who"><span>Firma remontowa</span><span>formularz ze zdjęciami</span></div>
+        <h3>Wycena łazienki ze zdjęć, zanim pojedziesz na oględziny</h3>
+        <p>Klient wpisuje metraż, zaznacza zakres prac i wrzuca kilka zdjęć. Od razu widzisz, czy warto jechać.</p></article>
     </div>
-    <div class="orange" id="bigDog" aria-hidden="true"></div>
   </section>
 
-  <!-- FORMULARZ -->
-  <section class="form-wrap" id="kontakt">
-    <span class="tag"><i></i> tylko Ty i ja</span>
-    <h2>Napisz, czego potrzebujesz</h2>
-    <p>Kilka zdań wystarczy. Możesz dorzucić zdjęcia (np. obecnej strony, ulotki, wizytówki). Odpisuję zwykle tego samego dnia.</p>
-    <form id="form" novalidate>
-      <div class="f"><label for="name">Imię</label><input id="name" name="imie" required autocomplete="name"></div>
-      <div class="f"><label for="company">Firma (opcjonalnie)</label><input id="company" name="firma" autocomplete="organization"></div>
-      <div class="f"><label for="email">E-mail</label><input id="email" name="email" type="email" autocomplete="email"></div>
-      <div class="f"><label for="phone">Telefon</label><input id="phone" name="telefon" type="tel" autocomplete="tel"></div>
-      <fieldset class="f full"><legend>Co Cię interesuje</legend>
-        <div class="checks">
-          <label><input type="checkbox" name="usluga" value="Strona">Strona</label>
-          <label><input type="checkbox" name="usluga" value="Formularz">Formularz</label>
-          <label><input type="checkbox" name="usluga" value="Kalkulator">Kalkulator</label>
-          <label><input type="checkbox" name="usluga" value="Leady FB/IG">Leady FB/IG</label>
-          <label><input type="checkbox" name="usluga" value="Mailing">Mailing</label>
-          <label><input type="checkbox" name="usluga" value="Automatyzacja">Automatyzacja</label>
-        </div>
-      </fieldset>
-      <div class="f full"><label for="msg">Opisz sprawę</label><textarea id="msg" name="wiadomosc" required placeholder="Np. mam firmę remontową, chcę stronę, na której klient wyśle zdjęcia łazienki do wyceny…"></textarea></div>
-      <div class="f full"><label>Zdjęcia (opcjonalnie, max 10)</label>
-        <label class="drop" id="drop">Przeciągnij zdjęcia tutaj albo <span class="linkbtn">wybierz z telefonu / komputera</span>
-          <input type="file" id="files" name="zdjecia" accept="image/*" multiple>
-        </label>
-        <div class="thumbs" id="thumbs"></div>
+  <!-- ====== WSPÓŁPRACA ====== -->
+  <section id="wspolpraca" data-shape="gear" data-dim=".3">
+    <div class="label">Jak wygląda współpraca</div>
+    <h2 class="split">Od pierwszej wiadomości <em>do&nbsp;startu.</em></h2>
+    <div class="steps" id="steps">
+      <div class="step"><h3>Rozmowa</h3><p>Piszesz albo dzwonisz. Pytam, czym się zajmujesz, skąd masz klientów i co zabiera Ci najwięcej czasu.</p><small>15–30 min, za darmo</small></div>
+      <div class="step"><h3>Propozycja</h3><p>Dostajesz na piśmie: co zrobię, za ile i na kiedy.</p><small>zwykle w 1–2 dni</small></div>
+      <div class="step"><h3>Robota</h3><p>Pokazuję postępy w trakcie. Zdjęcia z realizacji i teksty pomagam przygotować.</p><small>kilka dni do 3 tygodni</small></div>
+      <div class="step"><h3>Start</h3><p>Uruchamiamy i testujemy razem na Twoim telefonie. Pokazuję Tobie i pracownikom, jak tego używać.</p><small>instruktaż w cenie</small></div>
+      <div class="step"><h3>Później</h3><p>Chcesz coś zmienić albo dodać? Piszesz i robię. Bez umowy na lata.</p><small>kiedy potrzebujesz</small></div>
+    </div>
+  </section>
+
+  <!-- ====== FAQ ====== -->
+  <section id="faq" data-shape="zl" data-dim=".25">
+    <div class="label">Częste pytania</div>
+    <h2 class="split">O co ludzie <em>pytają.</em></h2>
+    <div class="faq">
+      <details><summary>Ile to kosztuje?</summary><p>Zależy od zakresu. Po krótkiej rozmowie dostajesz konkretną kwotę na piśmie, zanim cokolwiek zaczniemy.</p></details>
+      <details><summary>Czy muszę płacić abonament?</summary><p>Nie. Płacisz za wykonanie. Stałe koszty to ewentualnie domena, hosting albo SMS-y i mówię o nich na starcie.</p></details>
+      <details><summary>Nie mam czasu siedzieć przy komputerze. Dam radę?</summary><p>Tak. Wszystko obsługujesz z telefonu, a większość rzeczy po uruchomieniu działa bez Twojego udziału.</p></details>
+      <details><summary>Mam już stronę. Możesz tylko coś dodać?</summary><p>Często tak. Formularz wyceny, kalkulator albo przypomnienia da się zwykle podpiąć do istniejącej strony.</p></details>
+      <details><summary>Ile to trwa?</summary><p>Prosta strona zwykle kilka dni. Większe rzeczy z automatami 2–3 tygodnie. Termin dostajesz razem z propozycją.</p></details>
+      <details><summary>Pracujesz tylko lokalnie?</summary><p>Pracuję zdalnie z całą Polską. Telefon albo rozmowa wideo w zupełności wystarczą.</p></details>
+    </div>
+  </section>
+
+  <!-- ====== KONTAKT ====== -->
+  <section id="kontakt" data-shape="at" data-dim=".3">
+    <div class="contact">
+      <div>
+        <div class="label">Kontakt</div>
+        <h2 class="split">Napisz <em>kilka</em> zdań.</h2>
+        <p class="lead" style="margin-top:26px">Czym się zajmujesz, skąd masz klientów i co chcesz usprawnić. Możesz dorzucić zdjęcia, np. obecnej strony albo ulotki. Odpisuję zwykle tego samego dnia.</p>
+        <a class="mail" href="mailto:burekb2b@gmail.com">burekb2b@gmail.com</a>
+        <div class="direct" id="direct"></div>
       </div>
-      <button class="submit" type="submit">Wyślij zapytanie →</button>
-      <div class="msg" id="formMsg" role="status"></div>
-    </form>
+      <form id="form" novalidate>
+        <div class="f"><label for="name">Imię</label><input id="name" name="imie" required autocomplete="name"></div>
+        <div class="f"><label for="company">Firma / branża</label><input id="company" name="firma" autocomplete="organization" placeholder="np. warsztat samochodowy"></div>
+        <div class="f"><label for="email">E-mail</label><input id="email" name="email" type="email" autocomplete="email"></div>
+        <div class="f"><label for="phone">Telefon</label><input id="phone" name="telefon" type="tel" autocomplete="tel"></div>
+        <fieldset class="f full"><legend>Co Cię interesuje</legend><div class="chips" id="chips"></div></fieldset>
+        <div class="f full"><label for="msg">Czego potrzebujesz?</label><textarea id="msg" name="wiadomosc" required placeholder="Np. mam warsztat i chcę, żeby klient dostawał SMS-a, kiedy auto jest gotowe."></textarea></div>
+        <div class="f full"><label>Zdjęcia (opcjonalnie, max 10)</label>
+          <label class="drop" id="drop">Przeciągnij zdjęcia albo kliknij, żeby wybrać<input type="file" id="files" name="zdjecia" accept="image/*" multiple></label>
+          <div class="thumbs" id="thumbs"></div></div>
+        <div class="f full"><button class="btn solid" type="submit">Wyślij wiadomość</button></div>
+        <div id="formMsg" role="status"></div>
+      </form>
+    </div>
   </section>
+</main>
 
-  <nav class="icons" aria-label="Skróty">
-    <a href="#uslugi" title="Usługi">✎</a>
-    <span>★</span>
-    <a href="#kontakt" title="Formularz">✉</a>
-    <span>☺</span>
-    <span>☀</span>
-    <a href="tel:+48000000000" title="Zadzwoń">☎</a>
-    <span>✿</span>
-    <span>∞</span>
-    <a href="#top" title="Na górę">↑</a>
-  </nav>
-  <footer class="foot">
-    <span>© <span id="year"></span> Burek Promo</span>
-    <span>strony · formularze · automatyzacje</span>
-  </footer>
-</div>
+<footer>
+  <span>© <span id="year"></span> Burek Promo</span>
+  <span>Strony · formularze · automatyzacje</span>
+  <a href="#top">Na górę ↑</a>
+</footer>
 
 <script>
 /* ========= USTAWIENIA – zmień tutaj ========= */
-const EMAIL = "burekb2b@gmail.com";
-const FORM_ENDPOINT = "";   // adres do wysyłki formularza (np. Formspree / Web3Forms / własny serwer). Puste = tryb pokazowy.
-const PRICES = [            // ceny orientacyjne do kalkulatora – USTAW SWOJE
-  ["Strona internetowa od zera", 1500],
-  ["Formularz ze zdjęciami", 400],
-  ["Kalkulator / konfigurator ceny", 800],
-  ["Leady FB/IG + mail i SMS", 600],
-  ["Mailing do firm", 500],
-  ["Automatyzacja maili i papierów", 700],
+const FORM_ENDPOINT = "";   // adres wysyłki formularza (Formspree / Web3Forms). Puste = tryb pokazowy.
+const PHONE = "";           // np. "+48 600 000 000" – puste = nie pokazuje telefonu
+const SERVICES = [          // [nazwa, opis, co dostajesz]
+  ["Strona firmowa", "Strona robiona najpierw pod telefon: co robisz, w jakiej okolicy, zdjęcia Twojej pracy i duży przycisk do dzwonienia.",
+    ["galeria realizacji, którą uzupełniasz z telefonu","wizytówka w Google i mapa","teksty o Twojej firmie","szybka na słabym zasięgu"]],
+  ["Formularz zapytań ze zdjęciami", "Klient wpisuje najważniejsze dane, dorzuca zdjęcia z telefonu. Dostajesz komplet bez dopytywania.",
+    ["pola pod Twoją branżę","zdjęcia prosto z telefonu","automatyczna odpowiedź dla klienta"]],
+  ["Kalkulator ceny na stronie", "Klient zaznacza, czego potrzebuje, i widzi widełki. Dzwonią ci, którzy już wiedzą, ile wydadzą.",
+    ["Twoje warianty i cennik","wynik dołączony do zapytania","cennik zmieniasz sam"]],
+  ["Klienci z Facebooka i Instagrama", "Kontakt zostawiony w reklamie od razu dostaje SMS-a i maila, a Ty powiadomienie na telefon.",
+    ["podpięcie formularza reklamy","SMS i mail do klienta","lista kontaktów w arkuszu","przypomnienie, do kogo oddzwonić"]],
+  ["Dokumenty z telefonu", "Protokół, potwierdzenie, karta gwarancyjna albo oferta wypełniane na telefonie. Zdjęcia, podpis klienta palcem i PDF na maila.",
+    ["protokół lub potwierdzenie ze zdjęciami","podpis klienta na ekranie","PDF z Twoim logo na maila"]],
+  ["Przypomnienia dla klientów", "Kolejna wizyta, przegląd auta, serwis klimatyzacji, odbiór zamówienia. Klient dostaje SMS-a, a Ty listę, kto się umówił.",
+    ["baza klientów po zleceniu","SMS z linkiem do umówienia","lista wizyt na dany miesiąc"]],
+  ["Opinie w Google", "Po zleceniu klient dostaje prośbę o opinię z linkiem. Więcej gwiazdek to więcej telefonów z Google.",
+    ["prośba o opinię po zleceniu","porządek w wizytówce Google","pomoc w odpowiedziach na opinie"]],
+  ["Rezerwacje i grafik", "Klient sam wybiera wolny termin na stronie, a grafik Twój i pracowników masz w telefonie. Auta firmowe z przypomnieniem o przeglądzie i OC.",
+    ["zapisy online na wolne terminy","SMS z potwierdzeniem i przypomnieniem","grafik pracowników w Kalendarzu Google","terminy przeglądów i OC aut firmowych"]],
+];
+const AI = [   // [grupa, [rzeczy]]
+  ["Klienci", ["Odpowiedzi na zapytania z maila i Messengera","Potwierdzenie terminu SMS-em","Odpowiedzi na opinie w Google, także te złe"]],
+  ["Wyceny i papiery", ["Oferta w PDF z krótkiej notatki","Umowy i pisma z szablonów","Odpowiedzi na reklamacje"]],
+  ["Reklama", ["Posty ze zdjęć Twojej pracy","Ogłoszenia na OLX i portale zleceń","Opisy usług, cennik, menu"]],
+  ["Liczby", ["Zestawienie zleceń i materiałów","Czy zlecenie się opłaciło: koszty i czas","Dokumenty dla księgowej"]],
 ];
 /* ============================================ */
 
-// --- pikselowy napis: rysujemy tekst w małej rozdzielczości i powiększamy ---
-function drawPixelWord(c){
-  const word = c.dataset.word, size = 28;
-  const ctx = c.getContext("2d");
-  const font = `900 ${size}px "Arial Black", Arial, sans-serif`;
-  ctx.font = font;
-  const w = Math.ceil(ctx.measureText(word).width) + 2;
-  const h = Math.round(size * 0.78);
-  c.width = w; c.height = h;
-  ctx.font = font; ctx.textBaseline = "alphabetic";
-  ctx.fillText(word, 1, h - 1);
-  const img = ctx.getImageData(0, 0, w, h), d = img.data;
-  const col = getComputedStyle(document.documentElement).getPropertyValue(c.dataset.color || "--brand").trim();
-  const r = parseInt(col.slice(1,3),16), g = parseInt(col.slice(3,5),16), b = parseInt(col.slice(5,7),16);
-  for (let i = 0; i < d.length; i += 4){
-    const on = d[i+3] > 110;
-    d[i]=r; d[i+1]=g; d[i+2]=b; d[i+3]= on ? 255 : 0;
-  }
-  ctx.putImageData(img, 0, 0);
-}
-document.querySelectorAll(".title canvas").forEach(drawPixelWord);
+const $ = s => document.querySelector(s);
+const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+$("#year").textContent = new Date().getFullYear();
 
-// --- paski przewijane ---
-const m1 = `Skontaktuj się ze mną: <a href="mailto:${EMAIL}">${EMAIL.toUpperCase()}</a> &nbsp;✦&nbsp; `;
-document.getElementById("m1").innerHTML = m1.repeat(8);
-const m2 = "robię strony dla małych firm, które mają przynosić klientów, a nie tylko ładnie wyglądać. formularz, który sam zbiera zdjęcia. kalkulator, który odpowiada na „ile to kosztuje” za Ciebie. lead z reklamy, który dostaje SMS-a, zanim zdąży zapomnieć, że pytał. &nbsp;✦&nbsp; ";
-document.getElementById("m2").innerHTML = m2.repeat(4);
 
-// --- maskotka Burek (rysunek SVG) ---
-function dog(variant, colored){
-  const fur = colored ? "#fff4e2" : "#fff", ear = colored ? "#5b3a24" : "#8a6a4f",
-        spot = colored ? "#c78d55" : "#d9c3a8", stroke = "#111";
-  const eyes = {
-    happy:  `<circle cx="80" cy="96" r="6" fill="${stroke}"/><circle cx="120" cy="96" r="6" fill="${stroke}"/><circle cx="82" cy="94" r="2" fill="#fff"/><circle cx="122" cy="94" r="2" fill="#fff"/>`,
-    wink:   `<circle cx="80" cy="96" r="6" fill="${stroke}"/><path d="M112 97q8-7 16 0" fill="none" stroke="${stroke}" stroke-width="3" stroke-linecap="round"/>`,
-    shades: `<rect x="62" y="86" width="32" height="18" rx="5" fill="${stroke}"/><rect x="106" y="86" width="32" height="18" rx="5" fill="${stroke}"/><path d="M94 92h12" stroke="${stroke}" stroke-width="3"/><path d="M68 90l8 0" stroke="#fff" stroke-width="2" opacity=".6"/>`,
-    wow:    `<circle cx="80" cy="95" r="9" fill="#fff" stroke="${stroke}" stroke-width="2.5"/><circle cx="120" cy="95" r="9" fill="#fff" stroke="${stroke}" stroke-width="2.5"/><circle cx="80" cy="95" r="3.5" fill="${stroke}"/><circle cx="120" cy="95" r="3.5" fill="${stroke}"/>`,
-    sleepy: `<path d="M72 97q8 5 16 0M112 97q8 5 16 0" fill="none" stroke="${stroke}" stroke-width="3" stroke-linecap="round"/><text x="140" y="62" font-size="20" font-family="serif">z</text><text x="154" y="46" font-size="14" font-family="serif">z</text>`,
-    glasses:`<circle cx="80" cy="96" r="13" fill="none" stroke="${stroke}" stroke-width="3"/><circle cx="120" cy="96" r="13" fill="none" stroke="${stroke}" stroke-width="3"/><path d="M93 96h14" stroke="${stroke}" stroke-width="3"/><circle cx="80" cy="96" r="4" fill="${stroke}"/><circle cx="120" cy="96" r="4" fill="${stroke}"/>`,
-  }[variant];
-  const mouth = variant === "wow"
-    ? `<ellipse cx="100" cy="141" rx="6" ry="7" fill="${stroke}"/>`
-    : `<path d="M100 124v9M100 133q-10 9-17 1M100 133q10 9 17 1" fill="none" stroke="${stroke}" stroke-width="2.5" stroke-linecap="round"/>` +
-      (variant === "happy" || variant === "shades" ? `<path d="M95 138q5 14 10 0z" fill="#ef6f7a" stroke="${stroke}" stroke-width="2"/>` : "");
-  const extra = variant === "shades" && colored ? "" : "";
-  return `<svg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
-    <path d="M58 62C30 52 16 104 34 138c12-6 24-30 30-52z" fill="${ear}" stroke="${stroke}" stroke-width="2.5" stroke-linejoin="round"/>
-    <path d="M142 62c28-10 42 42 24 76-12-6-24-30-30-52z" fill="${ear}" stroke="${stroke}" stroke-width="2.5" stroke-linejoin="round"/>
-    <path d="M100 44c34 0 52 26 52 58 0 34-22 60-52 60s-52-26-52-60c0-32 18-58 52-58z" fill="${fur}" stroke="${stroke}" stroke-width="2.5"/>
-    <ellipse cx="122" cy="92" rx="19" ry="15" fill="${spot}"/>
-    <ellipse cx="100" cy="132" rx="28" ry="20" fill="#fff" stroke="${stroke}" stroke-width="2"/>
-    ${eyes}
-    <ellipse cx="100" cy="119" rx="10" ry="7" fill="${stroke}"/>
-    <ellipse cx="97" cy="117" rx="3" ry="1.6" fill="#fff" opacity=".7"/>
-    ${mouth}${extra}
-  </svg>`;
-}
-const variants = ["happy","wink","shades","wow","glasses","sleepy"];
-let vi = 0;
-const mascot = document.getElementById("mascot");
-mascot.innerHTML = dog(variants[0], false);
-document.getElementById("avatar").innerHTML = dog("happy", false);
-document.getElementById("newDog").onclick = () => {
-  vi = (vi + 1) % variants.length;
-  mascot.innerHTML = dog(variants[vi], false);
-};
-// duży kolorowy Burek z „iskrami pomysłów”
-document.getElementById("bigDog").innerHTML = dog("glasses", true).replace("</svg>",
-  `<g stroke="#fff" stroke-width="3" stroke-linecap="round" fill="none">
-     <path d="M100 30V8M70 36 58 16M130 36l12-20M46 58 26 46M154 58l20-12"/>
-   </g>
-   <path d="M150 18l-8 14h8l-6 14" fill="none" stroke="#a9b86a" stroke-width="2.5" stroke-linejoin="round"/>
-   <ellipse cx="100" cy="164" rx="22" ry="5" style="fill:var(--accent2)" opacity=".9"/>
-  </svg>`);
+/* --- usługi --- */
+$("#svc").innerHTML = SERVICES.map(([n,d,l],i) => `
+  <details><summary><span class="no">${String(i+1).padStart(2,"0")}</span><span class="t">${n}</span><span class="pr">+</span></summary>
+  <div class="body"><span></span><p>${d}</p><ul>${l.map(x=>`<li>${x}</li>`).join("")}</ul></div></details>`).join("");
 
-// --- zegar i status pracy (czas w Polsce) ---
-function tick(){
-  const parts = new Intl.DateTimeFormat("pl-PL",{timeZone:"Europe/Warsaw",hour:"2-digit",minute:"2-digit",weekday:"short",hour12:false}).formatToParts(new Date());
-  const get = t => parts.find(p => p.type === t)?.value;
-  const h = +get("hour") % 24, m = +get("minute"), wd = get("weekday");
-  document.getElementById("hh").setAttribute("transform", `rotate(${(h%12)*30 + m*0.5} 100 100)`);
-  document.getElementById("mm").setAttribute("transform", `rotate(${m*6} 100 100)`);
-  document.getElementById("tlabel").textContent = `${String(h).padStart(2,"0")}:${String(m).padStart(2,"0")}`;
-  const weekend = /sob|niedz/i.test(wd);
-  const working = !weekend && h >= 8 && h < 18;
-  document.getElementById("status").textContent = working
-    ? "Teraz pracuję – odpiszę szybko"
-    : "Po godzinach – zostaw wiadomość, odpiszę rano";
-}
-tick(); setInterval(tick, 20000);
+/* --- AI --- */
+$("#aigrid").innerHTML = AI.map(([g,items]) => `<div class="aicol"><h3>${g}</h3><ul>${items.map(x=>`<li>${x}</li>`).join("")}</ul></div>`).join("");
 
-// --- kalkulator ---
-const calcList = document.getElementById("calcList");
-calcList.innerHTML = PRICES.map(([n,p],i) =>
-  `<label><input type="checkbox" data-p="${p}" id="c${i}"> ${n} <span style="margin-left:auto">od ${p.toLocaleString("pl-PL")} zł</span></label>`).join("");
-calcList.addEventListener("change", () => {
-  const s = [...calcList.querySelectorAll("input:checked")].reduce((a,el) => a + +el.dataset.p, 0);
-  document.getElementById("calcSum").textContent = s.toLocaleString("pl-PL");
+/* --- chipy w formularzu --- */
+$("#chips").innerHTML = [...SERVICES.map(([n]) => n), "Papiery z AI", "Nie wiem, doradź"].map(n => `<label><input type="checkbox" name="usluga" value="${n}"><span>${n}</span></label>`).join("");
+
+/* --- kontakt bezpośredni --- */
+$("#direct").innerHTML = (PHONE ? `<a href="tel:${PHONE.replace(/\s/g,"")}">☎ ${PHONE}</a>` : "");
+
+
+/* --- dzielenie nagłówków na słowa --- */
+document.querySelectorAll(".split").forEach(el => {
+  const walk = node => [...node.childNodes].forEach(n => {
+    if (n.nodeType === 3){
+      const frag = document.createDocumentFragment();
+      n.textContent.split(/([ \n\t]+)/).forEach(part => {
+        if (!part) return;
+        if (/^[ \n\t]+$/.test(part)) { frag.append(part); return; }
+        const w = document.createElement("span"); w.className = "w";
+        const s = document.createElement("span"); s.textContent = part; w.append(s); frag.append(w);
+      });
+      n.replaceWith(frag);
+    } else if (n.nodeType === 1 && !n.classList.contains("hl")) walk(n);
+    else if (n.nodeType === 1) { const w = document.createElement("span"); w.className="w"; n.replaceWith(w); const s=document.createElement("span"); s.append(n); w.append(s); }
+  });
+  walk(el);
+  el.querySelectorAll(".w>span").forEach((s,i) => s.style.transitionDelay = (i*0.06)+"s");
 });
-const calcBtn = document.getElementById("calcBtn");
-calcBtn.onclick = () => {
-  const open = document.getElementById("calc").classList.toggle("open");
-  calcBtn.setAttribute("aria-expanded", open);
-  calcBtn.textContent = open ? "Zwiń kalkulator ↑" : "Policz orientacyjną cenę ↓";
-};
 
-// --- zdjęcia w formularzu ---
-const filesInput = document.getElementById("files"), thumbs = document.getElementById("thumbs"), drop = document.getElementById("drop");
-let chosen = [];
-function showFiles(list){
-  chosen = [...chosen, ...[...list].filter(f => f.type.startsWith("image/"))].slice(0, 10);
-  thumbs.innerHTML = "";
-  chosen.forEach(f => { const im = new Image(); im.src = URL.createObjectURL(f); im.alt = f.name; thumbs.appendChild(im); });
+/* --- pojawianie się przy scrollu --- */
+const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting){ e.target.classList.add("in"); io.unobserve(e.target); } }), {threshold:.15});
+document.querySelectorAll(".rv,.split").forEach((el,i) => {
+  if (el.classList.contains("rv") && el.parentElement.matches(".probs,.cases,.steps")) el.style.transitionDelay = ([...el.parentElement.children].indexOf(el)%3*0.1)+"s";
+  io.observe(el);
+});
+
+/* --- linia postępu w krokach --- */
+const steps = $("#steps");
+addEventListener("scroll", () => {
+  const r = steps.getBoundingClientRect(), vh = innerHeight;
+  const p = Math.min(1, Math.max(0, (vh*0.8 - r.top) / (r.height + vh*0.3)));
+  steps.style.setProperty("--p", (p*100).toFixed(1)+"%");
+}, {passive:true});
+
+/* =========================================================
+   CZĄSTECZKI – kształty układane z pikseli, zmieniane przy scrollu
+   ========================================================= */
+const cv = $("#fx"), cx = cv.getContext("2d");
+let W, H, DPR, mobile;
+const S = 220; // rozdzielczość rysowania kształtów
+function shapeCanvas(draw){
+  const c = document.createElement("canvas"); c.width = c.height = S;
+  const g = c.getContext("2d"); g.fillStyle = "#fff"; g.strokeStyle = "#fff"; g.lineJoin = g.lineCap = "round";
+  draw(g); return g.getImageData(0,0,S,S).data;
 }
-filesInput.addEventListener("change", e => showFiles(e.target.files));
-["dragenter","dragover"].forEach(ev => drop.addEventListener(ev, e => { e.preventDefault(); drop.classList.add("over"); }));
-["dragleave","drop"].forEach(ev => drop.addEventListener(ev, e => { e.preventDefault(); drop.classList.remove("over"); }));
-drop.addEventListener("drop", e => showFiles(e.dataTransfer.files));
+function sample(data, gap){
+  const pts = [];
+  for (let y=0;y<S;y+=gap) for (let x=0;x<S;x+=gap) if (data[(y*S+x)*4+3] > 128) pts.push([x/S-.5, y/S-.5]);
+  for (let i=pts.length-1;i>0;i--){ const j=Math.random()*(i+1)|0; [pts[i],pts[j]]=[pts[j],pts[i]]; }
+  return pts;
+}
+const P = (g, d) => new Path2D(d);
+const SHAPES = {
+  dog: g => { g.translate(10,10);
+    g.fill(P(g,"M58 62C30 52 16 104 34 138c12-6 24-30 30-52z")); g.fill(P(g,"M142 62c28-10 42 42 24 76-12-6-24-30-30-52z"));
+    g.fill(P(g,"M100 44c34 0 52 26 52 58 0 34-22 60-52 60s-52-26-52-60c0-32 18-58 52-58z"));
+    g.globalCompositeOperation = "destination-out";
+    g.lineWidth = 3; g.stroke(P(g,"M58 62C30 52 16 104 34 138c12-6 24-30 30-52z")); g.stroke(P(g,"M142 62c28-10 42 42 24 76-12-6-24-30-30-52z"));
+    g.beginPath(); g.arc(80,96,8,0,7); g.fill(); g.beginPath(); g.arc(120,96,8,0,7); g.fill();
+    g.beginPath(); g.ellipse(100,119,11,8,0,0,7); g.fill(); g.globalCompositeOperation = "source-over"; g.beginPath(); g.arc(82,93,2.5,0,7); g.arc(122,93,2.5,0,7); g.fill(); g.globalCompositeOperation = "destination-out";
+    g.lineWidth = 4; g.stroke(P(g,"M100 124v9M100 133q-10 9-17 1M100 133q10 9 17 1"));
+    g.lineWidth = 2.5; g.beginPath(); g.ellipse(100,132,30,22,0,0,7); g.stroke(); },
+  phone: g => { g.beginPath(); g.roundRect(62,18,96,184,16); g.fill();
+    g.globalCompositeOperation="destination-out"; g.beginPath(); g.roundRect(70,34,80,148,6); g.fill();
+    g.beginPath(); g.arc(110,192,5,0,7); g.fill(); g.globalCompositeOperation="source-over";
+    g.beginPath(); g.roundRect(78,58,56,20,8); g.fill(); g.beginPath(); g.roundRect(88,88,54,20,8); g.fill(); g.beginPath(); g.roundRect(78,118,44,20,8); g.fill();
+    g.beginPath(); g.arc(176,40,18,0,7); g.fill(); },
+  grid: g => { for (let r=0;r<3;r++) for (let c=0;c<3;c++){ g.beginPath(); g.roundRect(24+c*60,24+r*60,52,52,8); (r+c)%2? g.fill() : (g.lineWidth=6, g.stroke()); } },
+  mail: g => { g.lineWidth = 10; g.strokeRect(26,56,168,112); g.beginPath(); g.moveTo(26,56); g.lineTo(110,124); g.lineTo(194,56); g.stroke();
+    g.beginPath(); g.arc(186,60,22,0,7); g.fill(); },
+  gear: g => { g.beginPath(); for (let i=0;i<24;i++){ const a=i/24*Math.PI*2, r=i%2?78:96; g.lineTo(110+Math.cos(a)*r,110+Math.sin(a)*r);} g.fill();
+    g.globalCompositeOperation="destination-out"; g.beginPath(); g.arc(110,110,36,0,7); g.fill(); },
+  zl: g => { g.font = "700 150px Georgia, serif"; g.textAlign="center"; g.textBaseline="middle"; g.fillText("zł",110,104); },
+  at: g => { g.font = "700 200px Georgia, serif"; g.textAlign="center"; g.textBaseline="middle"; g.fillText("@",110,100); },
+};
+let targets = {}, parts = [], current = "dog", dim = 1, dimNow = 1;
+const mouse = {x:-9999,y:-9999};
+function build(){
+  DPR = Math.min(devicePixelRatio||1, 2); W = innerWidth; H = innerHeight; mobile = W < 760;
+  cv.width = W*DPR; cv.height = H*DPR; cx.setTransform(DPR,0,0,DPR,0,0);
+  const gap = mobile ? 4 : 3;
+  for (const k in SHAPES) targets[k] = sample(shapeCanvas(SHAPES[k]), gap);
+  const N = Math.max(...Object.values(targets).map(t=>t.length));
+  while (parts.length < N) parts.push({x:Math.random()*W, y:Math.random()*H, vx:0, vy:0, tx:0, ty:0, c:Math.random(), on:1});
+  parts.length = N;
+  setShape(current, true);
+}
+function layout(){
+  const size = mobile ? Math.min(W*0.7, H*0.32) : Math.min(H*0.9, W*0.5);
+  const ox = mobile ? W*0.5 : W*0.73, oy = mobile ? H*0.2 : H*0.52;
+  return {size, ox, oy};
+}
+function setShape(name, instant){
+  current = name; const t = targets[name], {size, ox, oy} = layout();
+  parts.forEach((p,i) => {
+    if (i < t.length){ p.tx = ox + t[i][0]*size; p.ty = oy + t[i][1]*size; p.on = 1; }
+    else { const a = Math.random()*Math.PI*2, r = size*(.6+Math.random()*.9); p.tx = ox + Math.cos(a)*r; p.ty = oy + Math.sin(a)*r; p.on = 0; }
+    if (instant && reduce){ p.x = p.tx; p.y = p.ty; }
+  });
+}
+const COLS = ["#3fe08a","#2fb36c","#1f5c42","#ece8df"]; // kolory pikseli
+function frame(){
+  dimNow += (dim - dimNow)*0.06;
+  cx.clearRect(0,0,W,H);
+  const px = mobile ? 2.6 : 3;
+  for (const p of parts){
+    const dx = p.x - mouse.x, dy = p.y - mouse.y, d2 = dx*dx + dy*dy;
+    if (d2 < 9000){ const f = (9000 - d2)/9000*2.2; const d = Math.sqrt(d2)||1; p.vx += dx/d*f; p.vy += dy/d*f; }
+    p.vx += (p.tx - p.x)*0.012; p.vy += (p.ty - p.y)*0.012;
+    p.vx *= 0.86; p.vy *= 0.86; p.x += p.vx; p.y += p.vy;
+    const sp = Math.min(1, Math.abs(p.vx)+Math.abs(p.vy));
+    cx.globalAlpha = (p.on ? 0.95 : 0.14) * dimNow * (mobile ? 0.55 : 1);
+    cx.fillStyle = sp > .6 ? "#ece8df" : COLS[p.c < .55 ? 0 : p.c < .8 ? 1 : p.c < .93 ? 2 : 3];
+    cx.fillRect(p.x, p.y, px, px);
+  }
+  requestAnimationFrame(frame);
+}
+build(); requestAnimationFrame(frame);
+let rt; addEventListener("resize", () => { clearTimeout(rt); rt = setTimeout(build, 200); });
+addEventListener("pointermove", e => { mouse.x = e.clientX; mouse.y = e.clientY; }, {passive:true});
+document.addEventListener("pointerleave", () => { mouse.x = mouse.y = -9999; });
+addEventListener("click", e => { if (e.target.closest("a,button,input,label,summary,textarea")) return;
+  parts.forEach(p => { const a = Math.random()*7; p.vx += Math.cos(a)*14; p.vy += Math.sin(a)*14; }); });
+const so = new IntersectionObserver(es => es.forEach(e => {
+  if (e.isIntersecting){ const s = e.target.dataset.shape; dim = +e.target.dataset.dim; if (s !== current) setShape(s); }
+}), {rootMargin:"-45% 0px -45% 0px"});
+document.querySelectorAll("[data-shape]").forEach(s => so.observe(s));
 
-// --- wysyłka formularza ---
-document.getElementById("form").addEventListener("submit", async e => {
+/* --- zdjęcia w formularzu --- */
+const drop = $("#drop"), files = $("#files"), thumbs = $("#thumbs");
+function showThumbs(){
+  thumbs.innerHTML = "";
+  [...files.files].slice(0,10).forEach(f => { const i = new Image(); i.src = URL.createObjectURL(f); i.alt = f.name; thumbs.append(i); });
+}
+files.addEventListener("change", showThumbs);
+["dragenter","dragover"].forEach(ev => drop.addEventListener(ev, () => drop.classList.add("over")));
+["dragleave","drop"].forEach(ev => drop.addEventListener(ev, () => drop.classList.remove("over")));
+
+/* --- wysyłka formularza --- */
+$("#form").addEventListener("submit", async e => {
   e.preventDefault();
-  const f = e.target, msg = document.getElementById("formMsg");
-  const ok = f.imie.value.trim() && f.wiadomosc.value.trim() && (f.email.value.trim() || f.telefon.value.trim());
-  msg.classList.add("show");
-  if (!ok){ msg.textContent = "Uzupełnij imię, opis i e-mail albo telefon – żebym wiedział, jak odpisać."; return; }
+  const f = e.target, msg = $("#formMsg");
+  if (!f.imie.value.trim() || !f.wiadomosc.value.trim() || (!f.email.value.trim() && !f.telefon.value.trim())){
+    msg.textContent = "Podaj imię, opis i e-mail albo telefon."; return; }
   if (!FORM_ENDPOINT){ msg.textContent = "Dzięki! (Tryb pokazowy – formularz nie jest jeszcze podłączony do skrzynki.)"; return; }
-  const data = new FormData(f);
-  data.delete("zdjecia"); chosen.forEach(file => data.append("zdjecia", file));
   msg.textContent = "Wysyłam…";
   try{
-    const r = await fetch(FORM_ENDPOINT, {method:"POST", body:data, headers:{Accept:"application/json"}});
+    const r = await fetch(FORM_ENDPOINT, {method:"POST", body:new FormData(f), headers:{Accept:"application/json"}});
     if (!r.ok) throw 0;
-    f.reset(); chosen = []; thumbs.innerHTML = "";
-    msg.textContent = "Dzięki! Zapytanie doszło – odezwę się najszybciej, jak się da.";
-  }catch{
-    msg.innerHTML = `Coś poszło nie tak. Napisz proszę bezpośrednio: <a href="mailto:${EMAIL}">${EMAIL}</a>`;
-  }
+    msg.textContent = "Dzięki! Odezwę się najszybciej, jak się da."; f.reset(); thumbs.innerHTML = "";
+  }catch{ msg.textContent = "Coś poszło nie tak. Napisz bezpośrednio: burekb2b@gmail.com"; }
 });
-
-document.getElementById("year").textContent = new Date().getFullYear();
 </script>
 </body>
 </html>
