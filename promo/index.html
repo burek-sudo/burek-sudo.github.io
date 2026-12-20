@@ -83,73 +83,14 @@
   .btn:active{transform:translateY(1px)}
   @media(max-width:760px){.hero{justify-content:flex-end;padding-bottom:128px}}
 
-  /* ====== PROBLEMY ====== */
-  .probs{margin-top:64px;border-top:1px solid var(--line)}
-  .prob{display:grid;grid-template-columns:1.1fr 1fr;gap:clamp(16px,5vw,96px);padding:32px 0;border-bottom:1px solid var(--line);align-items:baseline}
-  .prob q{font:400 clamp(26px,3vw,40px)/1.08 var(--serif);quotes:"„" "”";transition:color 150ms var(--ease)}
-  .prob p{color:var(--mute);max-width:46ch}
-  .prob:hover q{color:var(--acc)}
-  @media(max-width:760px){.prob{grid-template-columns:1fr;gap:12px;padding:24px 0}}
-
   /* ====== USŁUGI ====== */
   .svc{margin-top:64px;border-top:1px solid var(--line)}
-  .svc details{border-bottom:1px solid var(--line);position:relative}
-  .svc summary{list-style:none;cursor:pointer;display:grid;grid-template-columns:64px 1fr auto;gap:16px;align-items:center;padding:32px 0;position:relative;z-index:1}
-  .svc summary::-webkit-details-marker{display:none}
-  .svc details::before{content:"";position:absolute;inset:0 -16px;border-radius:12px;background:var(--bg2);opacity:0;transition:opacity 150ms var(--ease)}
-  .svc details:hover::before,.svc details[open]::before{opacity:1}
-  .svc .no{font:500 14px var(--sans);color:var(--mute)}
-  .svc .t{font:400 clamp(30px,4.4vw,64px)/1 var(--serif);letter-spacing:-.02em}
-  .svc .pr{font:300 32px/1 var(--sans);color:var(--acc);transition:transform 180ms var(--ease)}
-  .svc details[open] .pr{transform:rotate(45deg)}
-  .svc .body{position:relative;z-index:1;display:grid;grid-template-columns:64px 1fr 1fr;gap:16px 48px;padding:0 0 32px}
-  .svc .body p{max-width:52ch;color:var(--mute)}
-  .svc .body ul{list-style:none;font-size:16px}
-  .svc .body li{padding:8px 0;border-bottom:1px solid var(--line);display:flex;gap:12px}
-  .svc .body li::before{content:"→";color:var(--acc)}
-  @media(max-width:760px){.svc summary{grid-template-columns:32px 1fr auto;padding:24px 0}.svc .body{grid-template-columns:1fr;padding-left:48px}.svc .body>span{display:none}}
 
-  /* ====== AI ====== */
-  .aigrid{display:grid;grid-template-columns:repeat(4,1fr);margin-top:64px;border-top:1px solid var(--line)}
-  .aicol{padding:32px 24px 0;border-right:1px solid var(--line)}
-  .aicol:first-child{padding-left:0}.aicol:last-child{border-right:0}
-  .aicol h3{font:400 italic 32px/1 var(--serif);color:var(--acc);margin-bottom:16px}
-  .aicol ul{list-style:none}
-  .aicol li{padding:12px 0;border-bottom:1px solid var(--line);font-size:16px}
-  @media(max-width:1000px){.aigrid{grid-template-columns:1fr 1fr}.aicol:nth-child(2){border-right:0}.aicol:nth-child(3){padding-left:0}}
-  @media(max-width:600px){.aigrid{grid-template-columns:1fr}.aicol{border-right:0;padding-left:0}}
-
-  /* ====== PRZYKŁADY ====== */
-  .cases{display:grid;grid-template-columns:repeat(12,1fr);gap:16px;margin-top:64px}
-  .case{grid-column:span 6;border:1px solid var(--line);border-radius:16px;background:var(--bg2);padding:32px;display:flex;flex-direction:column;gap:16px;transition:border-color 150ms var(--ease)}
-  .case:nth-child(1),.case:nth-child(4){grid-column:span 7}.case:nth-child(2),.case:nth-child(3){grid-column:span 5}
-  .case:hover{border-color:rgba(236,232,223,.2)}
-  .case .who{font:400 14px/1.4 var(--sans);color:var(--mute);display:flex;justify-content:space-between;gap:12px}
-  .case .who span:last-child{color:var(--acc)}
-  .case h3{font:400 clamp(28px,2.6vw,40px)/1.05 var(--serif)}
-  .case p{color:var(--mute);font-size:16px}
-  @media(max-width:900px){.case,.case:nth-child(n){grid-column:span 12;padding:24px}}
-
-  /* ====== PROCES ====== */
-  .steps{margin-top:64px;display:grid;grid-template-columns:repeat(5,1fr);border-top:1px solid var(--line);counter-reset:s;position:relative}
-  .steps::before{content:"";position:absolute;top:-1px;left:0;height:1px;width:var(--p,0%);background:var(--acc)}
-  .step{padding:32px 24px 0 0;position:relative}
-  .step::before{counter-increment:s;content:counter(s);display:block;font:400 48px/1 var(--serif);color:var(--acc);margin-bottom:24px}
-  .step h3{font:400 30px/1.05 var(--serif);margin-bottom:12px}
-  .step p{color:var(--mute);font-size:16px}
-  .step small{display:block;margin-top:16px;font:500 14px var(--sans);color:var(--text)}
-  @media(max-width:900px){.steps{grid-template-columns:1fr;border-top:0;border-left:1px solid var(--line);padding-left:24px}
-    .steps::before{width:1px;height:var(--p,0%);left:-1px;top:0}.step{padding:0 0 48px}.step::before{margin-bottom:12px}}
-
-  /* ====== FAQ ====== */
-  .faq{margin-top:64px;display:grid;grid-template-columns:1fr 1fr;gap:0 64px}
-  .faq details{border-top:1px solid var(--line);padding:24px 0}
-  .faq summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;gap:24px;font:400 26px/1.15 var(--serif)}
-  .faq summary::-webkit-details-marker{display:none}
-  .faq summary::after{content:"+";font:300 24px/1 var(--sans);color:var(--acc);transition:transform 180ms var(--ease)}
-  .faq details[open] summary::after{transform:rotate(45deg)}
-  .faq p{color:var(--mute);margin-top:12px;font-size:16px;max-width:58ch}
-  @media(max-width:860px){.faq{grid-template-columns:1fr}}
+  .svc.list{display:grid;grid-template-columns:1fr 1fr;gap:0 64px}
+  .srow{padding:24px 0;border-bottom:1px solid var(--line)}
+  .srow h3{font:400 clamp(26px,2.6vw,36px)/1.1 var(--serif);margin-bottom:8px}
+  .srow p{color:var(--mute);font-size:16px;max-width:52ch}
+  @media(max-width:860px){.svc.list{grid-template-columns:1fr}}
 
   /* ====== KONTAKT ====== */
   #kontakt{padding-bottom:128px}
@@ -195,14 +136,6 @@
 
 <header class="nav">
   <a class="logo" href="#top" aria-label="Burek Promo, na górę"><i><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b></i>Burek Promo</a>
-  <ul>
-    <li><a href="#problemy">Problemy</a></li>
-    <li><a href="#uslugi">Usługi</a></li>
-    <li><a href="#ai">Papiery z AI</a></li>
-    <li><a href="#przyklady">Przykłady</a></li>
-    <li><a href="#wspolpraca">Współpraca</a></li>
-    <li><a href="#faq">Pytania</a></li>
-  </ul>
   <a class="cta" href="#kontakt">Napisz</a>
 </header>
 
@@ -214,22 +147,8 @@
       <p class="lead">Strony, formularze i automaty dla małych firm: ekipy montażowe i remontowe, warsztaty, salony, gastronomia, biura, usługi. Mniej telefonów z pytaniem „ile to kosztuje”, mniej papierów po robocie, więcej konkretnych zleceń.</p>
       <div class="btns">
         <a class="btn solid" href="#kontakt">Zapytaj o swoją firmę</a>
-        <a class="btn" href="#uslugi">Zobacz, co robię</a>
+        <a class="btn" href="#uslugi">Co robię</a>
       </div>
-    </div>
-  </section>
-
-  <!-- ====== PROBLEMY ====== -->
-  <section id="problemy" data-shape="phone" data-dim=".35">
-    <div class="label">Z czym przychodzą małe firmy</div>
-    <h2 class="split">Jeśli mówisz tak, <span class="hl">mogę pomóc.</span></h2>
-    <div class="probs">
-      <div class="prob"><q>Połowa telefonów to pytanie, ile to kosztuje.</q><p>Kalkulator albo czytelny cennik na stronie. Klient widzi widełki, zanim zadzwoni.</p></div>
-      <div class="prob"><q>Tracę czas na dopytywanie, a z połowy zapytań nic nie wychodzi.</q><p>Formularz ze zdjęciami i najważniejszymi danymi. Od razu wiesz, czy zlecenie jest dla Ciebie.</p></div>
-      <div class="prob"><q>Po robocie siedzę wieczorem nad papierami.</q><p>Protokoły, potwierdzenia i oferty wypełniane na telefonie. Zdjęcia, podpis klienta palcem i PDF od razu na maila.</p></div>
-      <div class="prob"><q>Klienci nie wracają, bo zapominam im przypomnieć.</q><p>Klient sam dostaje SMS-a przed kolejną wizytą, przeglądem czy serwisem. Ty widzisz, kto się umówił.</p></div>
-      <div class="prob"><q>Klient z reklamy czeka dwa dni, aż oddzwonię.</q><p>Każdy kontakt z Facebooka i Instagrama od razu dostaje SMS-a i maila, a Ty powiadomienie na telefon.</p></div>
-      <div class="prob"><q>Klienci są zadowoleni, a w Google mam trzy opinie.</q><p>Po każdym zleceniu klient dostaje krótką prośbę o opinię z linkiem. Opinie zbierają się same.</p></div>
     </div>
   </section>
 
@@ -237,64 +156,7 @@
   <section id="uslugi" data-shape="grid" data-dim=".3">
     <div class="label">Usługi</div>
     <h2 class="split">Co mogę zrobić <span class="hl">dla Twojej firmy.</span></h2>
-    <p class="lead" style="margin-top:24px">Kliknij usługę, żeby zobaczyć szczegóły. Każdą da się zamówić osobno, ale najlepiej działają razem.</p>
-    <div class="svc" id="svc"></div>
-  </section>
-
-  <!-- ====== AI ====== -->
-  <section id="ai" data-shape="dog" data-dim=".25">
-    <div class="label">Papiery z pomocnikiem AI</div>
-    <h2 class="split">Wieczory przy papierach? <em>To da się oddać.</em></h2>
-    <p class="lead" style="margin-top:24px">Ustawiam asystenta AI tak, żeby robił konkretną robotę w Twojej firmie. On pisze i liczy, Ty sprawdzasz i zatwierdzasz.</p>
-    <div class="aigrid" id="aigrid"></div>
-  </section>
-
-  <!-- ====== PRZYKŁADY ====== -->
-  <section id="przyklady" data-shape="mail" data-dim=".3">
-    <div class="label">Przykładowe zlecenia</div>
-    <h2 class="split">Jak to może wyglądać <em>u&nbsp;Ciebie.</em></h2>
-    <p class="lead" style="margin-top:24px">To nie referencje, tylko typowe rozwiązania dla kilku branż. Twoje będzie dopasowane do tego, jak pracujesz.</p>
-    <div class="cases">
-      <article class="case rv"><div class="who"><span>Klimatyzacja</span><span>przypomnienia serwisowe</span></div>
-        <h3>Przeglądy, które same się umawiają</h3>
-        <p>Po montażu klient trafia na listę. Przed terminem przeglądu dostaje SMS-a z linkiem do umówienia wizyty, a Ty widzisz, kto się zapisał.</p></article>
-      <article class="case rv"><div class="who"><span>Warsztat samochodowy</span><span>SMS do klienta</span></div>
-        <h3>„Auto gotowe do odbioru” bez dzwonienia</h3>
-        <p>Mechanik klika jeden przycisk, a klient dostaje SMS-a, że auto czeka. Za rok przyjdzie przypomnienie o przeglądzie.</p></article>
-      <article class="case rv"><div class="who"><span>Salon fryzjerski</span><span>rezerwacje online</span></div>
-        <h3>Zapisy przez stronę, przypomnienie dzień wcześniej</h3>
-        <p>Klientka wybiera wolny termin na stronie, a dzień przed wizytą dostaje SMS-a. Mniej pustych godzin w grafiku.</p></article>
-      <article class="case rv"><div class="who"><span>Firma remontowa</span><span>formularz ze zdjęciami</span></div>
-        <h3>Wycena łazienki ze zdjęć, zanim pojedziesz na oględziny</h3>
-        <p>Klient wpisuje metraż, zaznacza zakres prac i wrzuca kilka zdjęć. Od razu widzisz, czy warto jechać.</p></article>
-    </div>
-  </section>
-
-  <!-- ====== WSPÓŁPRACA ====== -->
-  <section id="wspolpraca" data-shape="gear" data-dim=".3">
-    <div class="label">Jak wygląda współpraca</div>
-    <h2 class="split">Od pierwszej wiadomości <em>do&nbsp;startu.</em></h2>
-    <div class="steps" id="steps">
-      <div class="step"><h3>Rozmowa</h3><p>Piszesz albo dzwonisz. Pytam, czym się zajmujesz, skąd masz klientów i co zabiera Ci najwięcej czasu.</p><small>15–30 min, za darmo</small></div>
-      <div class="step"><h3>Propozycja</h3><p>Dostajesz na piśmie: co zrobię, za ile i na kiedy.</p><small>zwykle w 1–2 dni</small></div>
-      <div class="step"><h3>Robota</h3><p>Pokazuję postępy w trakcie. Zdjęcia z realizacji i teksty pomagam przygotować.</p><small>kilka dni do 3 tygodni</small></div>
-      <div class="step"><h3>Start</h3><p>Uruchamiamy i testujemy razem na Twoim telefonie. Pokazuję Tobie i pracownikom, jak tego używać.</p><small>instruktaż w cenie</small></div>
-      <div class="step"><h3>Później</h3><p>Chcesz coś zmienić albo dodać? Piszesz i robię. Bez umowy na lata.</p><small>kiedy potrzebujesz</small></div>
-    </div>
-  </section>
-
-  <!-- ====== FAQ ====== -->
-  <section id="faq" data-shape="zl" data-dim=".25">
-    <div class="label">Częste pytania</div>
-    <h2 class="split">O co ludzie <em>pytają.</em></h2>
-    <div class="faq">
-      <details><summary>Ile to kosztuje?</summary><p>Zależy od zakresu. Po krótkiej rozmowie dostajesz konkretną kwotę na piśmie, zanim cokolwiek zaczniemy.</p></details>
-      <details><summary>Czy muszę płacić abonament?</summary><p>Nie. Płacisz za wykonanie. Stałe koszty to ewentualnie domena, hosting albo SMS-y i mówię o nich na starcie.</p></details>
-      <details><summary>Nie mam czasu siedzieć przy komputerze. Dam radę?</summary><p>Tak. Wszystko obsługujesz z telefonu, a większość rzeczy po uruchomieniu działa bez Twojego udziału.</p></details>
-      <details><summary>Mam już stronę. Możesz tylko coś dodać?</summary><p>Często tak. Formularz wyceny, kalkulator albo przypomnienia da się zwykle podpiąć do istniejącej strony.</p></details>
-      <details><summary>Ile to trwa?</summary><p>Prosta strona zwykle kilka dni. Większe rzeczy z automatami 2–3 tygodnie. Termin dostajesz razem z propozycją.</p></details>
-      <details><summary>Pracujesz tylko lokalnie?</summary><p>Pracuję zdalnie z całą Polską. Telefon albo rozmowa wideo w zupełności wystarczą.</p></details>
-    </div>
+    <div class="svc list" id="svc"></div>
   </section>
 
   <!-- ====== KONTAKT ====== -->
@@ -347,16 +209,8 @@ const SERVICES = [          // [nazwa, opis, co dostajesz]
     ["protokół lub potwierdzenie ze zdjęciami","podpis klienta na ekranie","PDF z Twoim logo na maila"]],
   ["Przypomnienia dla klientów", "Kolejna wizyta, przegląd auta, serwis klimatyzacji, odbiór zamówienia. Klient dostaje SMS-a, a Ty listę, kto się umówił.",
     ["baza klientów po zleceniu","SMS z linkiem do umówienia","lista wizyt na dany miesiąc"]],
-  ["Opinie w Google", "Po zleceniu klient dostaje prośbę o opinię z linkiem. Więcej gwiazdek to więcej telefonów z Google.",
-    ["prośba o opinię po zleceniu","porządek w wizytówce Google","pomoc w odpowiedziach na opinie"]],
-  ["Rezerwacje i grafik", "Klient sam wybiera wolny termin na stronie, a grafik Twój i pracowników masz w telefonie. Auta firmowe z przypomnieniem o przeglądzie i OC.",
-    ["zapisy online na wolne terminy","SMS z potwierdzeniem i przypomnieniem","grafik pracowników w Kalendarzu Google","terminy przeglądów i OC aut firmowych"]],
-];
-const AI = [   // [grupa, [rzeczy]]
-  ["Klienci", ["Odpowiedzi na zapytania z maila i Messengera","Potwierdzenie terminu SMS-em","Odpowiedzi na opinie w Google, także te złe"]],
-  ["Wyceny i papiery", ["Oferta w PDF z krótkiej notatki","Umowy i pisma z szablonów","Odpowiedzi na reklamacje"]],
-  ["Reklama", ["Posty ze zdjęć Twojej pracy","Ogłoszenia na OLX i portale zleceń","Opisy usług, cennik, menu"]],
-  ["Liczby", ["Zestawienie zleceń i materiałów","Czy zlecenie się opłaciło: koszty i czas","Dokumenty dla księgowej"]],
+  ["…i wiele innych automatyzacji", "Maile, oferty, tabelki, raporty, porządek w dokumentach. Jeśli coś w firmie robisz ręcznie w kółko, najpewniej da się to zautomatyzować. Napisz, sprawdzę.",
+    []],
 ];
 /* ============================================ */
 
@@ -366,15 +220,11 @@ $("#year").textContent = new Date().getFullYear();
 
 
 /* --- usługi --- */
-$("#svc").innerHTML = SERVICES.map(([n,d,l],i) => `
-  <details><summary><span class="no">${String(i+1).padStart(2,"0")}</span><span class="t">${n}</span><span class="pr">+</span></summary>
-  <div class="body"><span></span><p>${d}</p><ul>${l.map(x=>`<li>${x}</li>`).join("")}</ul></div></details>`).join("");
+$("#svc").innerHTML = SERVICES.map(([n,d]) => `<div class="srow"><h3>${n}</h3><p>${d}</p></div>`).join("");
 
-/* --- AI --- */
-$("#aigrid").innerHTML = AI.map(([g,items]) => `<div class="aicol"><h3>${g}</h3><ul>${items.map(x=>`<li>${x}</li>`).join("")}</ul></div>`).join("");
 
 /* --- chipy w formularzu --- */
-$("#chips").innerHTML = [...SERVICES.map(([n]) => n), "Papiery z AI", "Nie wiem, doradź"].map(n => `<label><input type="checkbox" name="usluga" value="${n}"><span>${n}</span></label>`).join("");
+$("#chips").innerHTML = [...SERVICES.slice(0,-1).map(([n]) => n), "Inna automatyzacja", "Nie wiem, doradź"].map(n => `<label><input type="checkbox" name="usluga" value="${n}"><span>${n}</span></label>`).join("");
 
 /* --- kontakt bezpośredni --- */
 $("#direct").innerHTML = (PHONE ? `<a href="tel:${PHONE.replace(/\s/g,"")}">☎ ${PHONE}</a>` : "");
@@ -402,17 +252,10 @@ document.querySelectorAll(".split").forEach(el => {
 /* --- pojawianie się przy scrollu --- */
 const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting){ e.target.classList.add("in"); io.unobserve(e.target); } }), {threshold:.15});
 document.querySelectorAll(".rv,.split").forEach((el,i) => {
-  if (el.classList.contains("rv") && el.parentElement.matches(".probs,.cases,.steps")) el.style.transitionDelay = ([...el.parentElement.children].indexOf(el)%3*0.1)+"s";
+  if (el.classList.contains("rv") && el.parentElement.matches(".svc")) el.style.transitionDelay = ([...el.parentElement.children].indexOf(el)%3*0.1)+"s";
   io.observe(el);
 });
 
-/* --- linia postępu w krokach --- */
-const steps = $("#steps");
-addEventListener("scroll", () => {
-  const r = steps.getBoundingClientRect(), vh = innerHeight;
-  const p = Math.min(1, Math.max(0, (vh*0.8 - r.top) / (r.height + vh*0.3)));
-  steps.style.setProperty("--p", (p*100).toFixed(1)+"%");
-}, {passive:true});
 
 /* =========================================================
    CZĄSTECZKI – kształty układane z pikseli, zmieniane przy scrollu
