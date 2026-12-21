@@ -4,192 +4,227 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
-<title>Burek Promo – strony i automatyzacje dla małych firm</title>
-<meta name="description" content="Strony, formularze ze zdjęciami, przypomnienia SMS, rezerwacje i dokumenty z telefonu dla małych firm.">
-<meta name="theme-color" content="#0a0c0e">
+<title>Burek Promo – instrukcja obsługi małej firmy</title>
+<meta name="description" content="Strony, formularze ze zdjęciami, przypomnienia SMS i dokumenty z telefonu dla małych firm.">
+<meta name="theme-color" content="#070707">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
 <style>
-  /* ====== KOLORY – zmień tutaj ====== */
+  /* ====== KOLORY / FONTY – zmień tutaj ====== */
   :root{
-    --bg:#0a0c0e;        /* tło – antracyt, lekko chłodny */
-    --bg2:#111417;       /* powierzchnie o stopień jaśniejsze */
-    --line:rgba(236,232,223,.09); /* linie 9% */
-    --text:#ece8df;      /* tekst */
-    --mute:#959ba1;      /* tekst przygaszony */
-    --acc:#3fe08a;       /* jedyny akcent – zieleń */
-    --hl:#1f5c42;        /* podświetlenie słów – butelkowa zieleń */
-    --serif:"Instrument Serif", Georgia, serif;
-    --sans:"Instrument Sans", system-ui, sans-serif;
-    --ease:cubic-bezier(.22,1,.36,1);
+    --bg:#070707;            /* tło – prawie czarne */
+    --fg:#eaeaea;            /* tekst – złamana biel */
+    --mute:#8a8a8a;          /* tekst przygaszony */
+    --line:rgba(234,234,234,.14);
+    --acc:#3fe08a;           /* jedyny akcent – tylko kropka statusu i zaznaczenia */
+    --sans:"Inter Tight", system-ui, sans-serif;
+    --mono:"JetBrains Mono", ui-monospace, monospace;
+    --ease:cubic-bezier(.87,0,.13,1);
+    --pad:clamp(16px,2.5vw,32px);
   }
   *{box-sizing:border-box;margin:0;padding:0}
   html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
-  body{background:var(--bg);color:var(--text);font:400 17px/1.6 var(--sans);overflow-x:hidden}
-  a{color:inherit}
-  ::selection{background:var(--acc);color:#000}
+  body{background:var(--bg);color:var(--fg);font:400 16px/1.5 var(--sans);letter-spacing:-.01em;overflow-x:hidden}
+  a{color:inherit;text-decoration:none}
+  ::selection{background:var(--fg);color:var(--bg)}
+  .m{font:400 12px/1.4 var(--mono);text-transform:lowercase;letter-spacing:0;color:var(--mute)}
+  .m b{font-weight:500;color:var(--fg)}
 
-  /* tło: cząsteczki + nieruchome ziarno */
-  #fx{position:fixed;inset:0;width:100%;height:100%;z-index:0;pointer-events:none}
-  .grain{position:fixed;inset:0;z-index:1;pointer-events:none;opacity:.05;
-    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
-  main,header.nav,footer{position:relative;z-index:2}
+  /* siatka 12 kolumn */
+  .g{display:grid;grid-template-columns:repeat(12,1fr);column-gap:16px;padding:0 var(--pad)}
+  #grid{position:fixed;inset:0;z-index:50;pointer-events:none;display:none}
+  #grid.on{display:grid}
+  #grid i{background:rgba(63,224,138,.06);border-left:1px solid rgba(63,224,138,.25);border-right:1px solid rgba(63,224,138,.25)}
 
-  /* ====== NAWIGACJA ====== */
-  header.nav{position:fixed;top:0;left:0;right:0;display:flex;align-items:center;justify-content:space-between;gap:24px;
-    padding:16px clamp(16px,4vw,48px);font:500 15px/1 var(--sans);
-    background:linear-gradient(var(--bg) 40%, rgba(10,12,14,0));z-index:20}
-  .logo{display:flex;align-items:center;gap:12px;text-decoration:none;font-weight:600}
-  .logo i{width:20px;height:20px;display:grid;grid-template-columns:repeat(3,1fr);gap:2px}
-  .logo i b{background:var(--acc);border-radius:1px} .logo i b:nth-child(2n){background:transparent}
-  .nav ul{display:flex;gap:32px;list-style:none}
-  .nav ul a{text-decoration:none;color:var(--mute);transition:color 150ms var(--ease)}
-  .nav ul a:hover{color:var(--text)}
-  .nav .cta{border:1px solid rgba(236,232,223,.3);border-radius:8px;padding:12px 16px;text-decoration:none;transition:background 150ms var(--ease),border-color 150ms var(--ease)}
-  .nav .cta:hover{border-color:var(--text);background:var(--bg2)}
-  @media(max-width:900px){.nav ul{display:none}}
+  /* ====== RAMKA: górny pasek + rogi ====== */
+  .top{position:fixed;top:0;left:0;right:0;z-index:40;padding-top:16px;align-items:start;mix-blend-mode:difference}
+  .top .logo{grid-column:1/4;font:600 15px/1 var(--sans);letter-spacing:-.02em;color:#fff}
+  .top .st{grid-column:4/7}
+  .top .st::before{content:"";display:inline-block;width:6px;height:6px;border-radius:50%;background:var(--acc);margin-right:8px;vertical-align:1px}
+  .top .yr{grid-column:7/10}
+  .top .btns{grid-column:10/13;display:flex;justify-content:flex-end;gap:16px}
+  .top button{background:none;border:0;cursor:pointer;color:#fff}
+  .corner{position:fixed;bottom:16px;z-index:40;mix-blend-mode:difference}
+  .corner.l{left:var(--pad)} .corner.r{right:var(--pad)}
+  @media(max-width:760px){.top .st,.top .yr,.corner{display:none}.top .logo{grid-column:1/7}.top .btns{grid-column:7/13}}
 
-  /* ====== WSPÓLNE ====== */
-  section{padding:128px clamp(16px,4vw,48px) 0;max-width:1440px;margin:0 auto}
-  .label{font:500 15px/1.2 var(--sans);color:var(--acc);margin-bottom:24px}
-  h2{font:400 clamp(44px,7vw,104px)/.95 var(--serif);letter-spacing:-.02em;max-width:14ch}
-  h2 em{font-style:italic;color:var(--acc)}
-  .hl{position:relative;display:inline-block;padding:0 .12em;isolation:isolate}
-  .hl::before{content:"";position:absolute;inset:.08em 0 .02em;background:var(--hl);border-radius:4px;z-index:-1;transform:scaleX(0);transform-origin:left;transition:transform 500ms var(--ease) .3s}
-  .in .hl::before,.hl.in::before{transform:scaleX(1)}
-  .lead{color:var(--mute);max-width:56ch;font-size:clamp(16px,1.3vw,19px);margin-top:24px}
+  /* ====== MENU ====== */
+  #menu{position:fixed;inset:0;z-index:35;background:var(--fg);color:var(--bg);clip-path:inset(0 0 100% 0);transition:clip-path 700ms var(--ease);display:flex;align-items:flex-end;padding:96px var(--pad) 64px}
+  #menu.open{clip-path:inset(0 0 0 0)}
+  #menu ol{list-style:none;width:100%}
+  #menu li{border-top:1px solid rgba(7,7,7,.15)}
+  #menu a{display:flex;align-items:baseline;gap:24px;padding:12px 0;font:500 clamp(36px,7vw,96px)/1 var(--sans);letter-spacing:-.04em}
+  #menu a .m{color:rgba(7,7,7,.5);min-width:4ch}
+  body.mo .top{mix-blend-mode:normal} body.mo .top *{color:var(--bg)}
 
-  /* wejście elementów: tylko przy przewinięciu, 400–500 ms */
-  .rv{opacity:0;transform:translateY(24px);transition:opacity 450ms var(--ease),transform 450ms var(--ease)}
-  .rv.in{opacity:1;transform:none}
-  .split .w{display:inline-block;overflow:hidden;vertical-align:top;padding-bottom:.08em}
-  .split .w>span{display:inline-block;transform:translateY(105%);transition:transform 500ms var(--ease)}
-  .split.in .w>span{transform:none}
+  /* ====== HOVER: podmiana liter ====== */
+  .hv{display:inline-block;overflow:hidden;vertical-align:bottom;line-height:1.2;height:1.2em}
+  .hv>span{display:block;transition:transform 600ms var(--ease)}
+  .hv>span::after{content:attr(data-t);display:block}
+  a:hover .hv>span,button:hover .hv>span{transform:translateY(-50%)}
+
+  /* ====== ROZDZIAŁY ====== */
+  section{position:relative}
+  .ch{padding-top:160px;padding-bottom:16px;border-bottom:1px solid var(--line);align-items:end}
+  .ch .n{grid-column:1/4}
+  .ch .t{grid-column:4/10}
+  .ch .r{grid-column:10/13;text-align:right}
+  @media(max-width:760px){.ch .n{grid-column:1/7}.ch .t{display:none}.ch .r{grid-column:7/13}}
+
+  /* wejście przy scrollu */
+  .ln{display:block;overflow:hidden;padding-bottom:.12em;margin-bottom:-.12em}
+  .ln>span{display:block;transform:translateY(110%);transition:transform 1200ms var(--ease)}
+  .in .ln>span,.ln.in>span{transform:none}
+  .fd{opacity:0;transition:opacity 900ms var(--ease)}
+  .fd.in{opacity:1}
 
   /* ====== HERO ====== */
-  .hero{min-height:100svh;display:flex;flex-direction:column;justify-content:center;padding-top:96px;padding-bottom:96px;max-width:none;position:relative}
-  .hero h1{font:400 clamp(48px,8vw,132px)/.92 var(--serif);letter-spacing:-.035em;max-width:17ch}
-  .hero h1 em{font-style:italic}
-  .hero .sub{display:grid;grid-template-columns:minmax(0,560px);gap:32px;margin-top:32px}
-  .hero .lead{margin-top:0}
-  .btns{display:flex;gap:12px;flex-wrap:wrap}
-  .btn{font:600 15px/1 var(--sans);text-decoration:none;height:48px;padding:0 24px;border:1px solid rgba(236,232,223,.3);border-radius:8px;
-    display:inline-flex;align-items:center;cursor:pointer;background:none;color:var(--text);
-    transition:background 150ms var(--ease),border-color 150ms var(--ease),color 150ms var(--ease)}
-  .btn:hover{border-color:var(--text);background:var(--bg2)}
-  .btn.solid{background:var(--acc);color:#06130b;border-color:var(--acc)}
-  .btn.solid:hover{background:#5ae89c;border-color:#5ae89c}
-  .btn:active{transform:translateY(1px)}
-  @media(max-width:760px){.hero{justify-content:flex-end;padding-bottom:128px}}
+  .hero{min-height:100svh;display:flex;flex-direction:column;justify-content:flex-end;padding-bottom:64px}
+  .hero h1{font:500 clamp(48px,10.4vw,184px)/.92 var(--sans);letter-spacing:-.055em;padding:0 var(--pad);margin-left:-.04em}
+  .hero h1 .ind{padding-left:16.66%}
+  .hero .meta{margin-top:48px;align-items:start}
+  .hero .meta .a{grid-column:1/4}
+  .hero .meta .b{grid-column:4/7}
+  .hero .meta p{grid-column:7/11;font-size:clamp(17px,1.4vw,21px);line-height:1.35;letter-spacing:-.02em}
+  .hero .meta .go{grid-column:11/13;text-align:right}
+  @media(max-width:900px){.hero .meta>*{grid-column:1/-1!important;text-align:left!important;margin-bottom:16px}.hero h1 .ind{padding-left:0}}
 
   /* ====== USŁUGI ====== */
-  .svc{margin-top:64px;border-top:1px solid var(--line)}
-
-  .svc.list{display:grid;grid-template-columns:1fr 1fr;gap:0 64px}
-  .srow{padding:24px 0;border-bottom:1px solid var(--line)}
-  .srow h3{font:400 clamp(26px,2.6vw,36px)/1.1 var(--serif);margin-bottom:8px}
-  .srow p{color:var(--mute);font-size:16px;max-width:52ch}
-  @media(max-width:860px){.svc.list{grid-template-columns:1fr}}
+  .intro{padding-top:64px;padding-bottom:96px}
+  .intro h2{grid-column:4/13;font:500 clamp(32px,4.6vw,72px)/1 var(--sans);letter-spacing:-.045em}
+  .intro h2 span.dim{color:var(--mute)}
+  @media(max-width:760px){.intro h2{grid-column:1/-1}}
+  .row{border-top:1px solid var(--line);padding-top:16px;padding-bottom:48px;align-items:start;cursor:default;transition:background 450ms var(--ease)}
+  .row:last-child{border-bottom:1px solid var(--line)}
+  .row .no{grid-column:1/2}
+  .row h3{grid-column:2/7;font:500 clamp(26px,3vw,48px)/1 var(--sans);letter-spacing:-.04em;transition:transform 450ms var(--ease)}
+  .row p{grid-column:7/11;color:var(--mute);font-size:16px;transition:color 450ms var(--ease)}
+  .row ul{grid-column:11/13;list-style:none}
+  .row ul li::before{content:"+ "}
+  .row:hover h3{transform:translateX(16px)}
+  .row:hover p{color:var(--fg)}
+  @media(max-width:900px){.row .no{grid-column:1/-1;margin-bottom:8px}.row h3{grid-column:1/-1;margin-bottom:16px}.row p{grid-column:1/-1;margin-bottom:16px}.row ul{grid-column:1/-1}}
 
   /* ====== KONTAKT ====== */
-  #kontakt{padding-bottom:128px}
-  .contact{display:grid;grid-template-columns:1fr 1fr;gap:clamp(32px,6vw,96px)}
-  .contact h2{font-size:clamp(56px,9vw,150px);max-width:none}
-  .mail{display:inline-block;margin-top:32px;font:400 clamp(26px,3.4vw,48px)/1 var(--serif);text-decoration:none;border-bottom:1px solid var(--acc);padding-bottom:8px;transition:color 150ms var(--ease)}
-  .mail:hover{color:var(--acc)}
-  .direct{margin-top:32px;display:grid;gap:12px;font-size:15px;color:var(--mute)}
-  form{display:grid;grid-template-columns:1fr 1fr;gap:24px 16px;background:var(--bg2);border:1px solid var(--line);border-radius:16px;padding:32px}
-  .f{display:flex;flex-direction:column;gap:8px}
+  .big{padding-top:64px;padding-bottom:64px}
+  .big a{grid-column:1/-1;font:500 clamp(40px,9.2vw,168px)/.9 var(--sans);letter-spacing:-.06em;display:block;overflow-wrap:anywhere}
+  .big a span{transition:color 450ms var(--ease)}
+  .big a:hover span{color:var(--mute)}
+  .ct{padding-bottom:128px;align-items:start}
+  .ct .side{grid-column:1/5;display:grid;gap:24px}
+  .ct .side p{font-size:18px;line-height:1.4;letter-spacing:-.02em;max-width:34ch}
+  form{grid-column:6/13;display:grid;grid-template-columns:1fr 1fr;column-gap:16px}
+  .f{display:flex;flex-direction:column;border-top:1px solid var(--line);padding:12px 0 24px}
   .f.full{grid-column:1/-1}
-  .f label,.f legend{font:500 14px var(--sans);color:var(--mute)}
-  .f input,.f textarea{background:var(--bg);border:1px solid var(--line);border-radius:8px;color:var(--text);font:400 16px var(--sans);padding:12px;outline:none;transition:border-color 150ms var(--ease)}
-  .f input::placeholder,.f textarea::placeholder{color:#5d646b}
-  .f input:focus,.f textarea:focus{border-color:var(--acc)}
-  .f textarea{min-height:120px;resize:vertical}
+  .f input,.f textarea{background:none;border:0;color:var(--fg);font:500 22px/1.3 var(--sans);letter-spacing:-.02em;padding:8px 0;outline:none}
+  .f input::placeholder,.f textarea::placeholder{color:#3d3d3d}
+  .f:focus-within{border-top-color:var(--fg)}
+  .f textarea{min-height:96px;resize:vertical}
   fieldset{border:0}
-  .chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+  .chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
   .chips label{cursor:pointer}
   .chips input{position:absolute;opacity:0}
-  .chips span{display:inline-block;font:500 14px var(--sans);border:1px solid var(--line);border-radius:6px;padding:8px 12px;transition:background 150ms var(--ease),border-color 150ms var(--ease)}
-  .chips label:hover span{border-color:rgba(236,232,223,.3)}
-  .chips input:checked+span{background:var(--hl);border-color:var(--acc)}
-  .chips input:focus-visible+span{outline:2px solid var(--acc);outline-offset:2px}
-  .drop{border:1px dashed rgba(236,232,223,.2);border-radius:8px;padding:24px;text-align:center;color:var(--mute);font-size:15px;cursor:pointer;position:relative;transition:border-color 150ms var(--ease)}
-  .drop.over{border-color:var(--acc);color:var(--text)}
+  .chips span{display:inline-block;font:400 12px/1 var(--mono);border:1px solid var(--line);border-radius:999px;padding:8px 12px;transition:background 300ms var(--ease),color 300ms var(--ease),border-color 300ms var(--ease)}
+  .chips label:hover span{border-color:var(--fg)}
+  .chips input:checked+span{background:var(--fg);color:var(--bg);border-color:var(--fg)}
+  .chips input:focus-visible+span{outline:1px solid var(--acc);outline-offset:2px}
+  .drop{display:block;border:1px dashed var(--line);padding:24px;margin-top:12px;text-align:center;cursor:pointer;position:relative;transition:border-color 300ms var(--ease)}
+  .drop.over,.drop:hover{border-color:var(--fg)}
   .drop input{position:absolute;inset:0;opacity:0;cursor:pointer}
   .thumbs{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
-  .thumbs img{width:64px;height:64px;object-fit:cover;border-radius:6px;border:1px solid var(--line)}
-  #formMsg{grid-column:1/-1;font:500 15px var(--sans);color:var(--acc)}
-  @media(max-width:860px){.contact{grid-template-columns:1fr}form{grid-template-columns:1fr;padding:24px}}
+  .thumbs img{width:56px;height:56px;object-fit:cover;filter:grayscale(1)}
+  .send{grid-column:1/-1;display:flex;justify-content:space-between;align-items:center;gap:16px;border-top:1px solid var(--line);padding-top:16px}
+  .send button{background:var(--fg);color:var(--bg);border:0;border-radius:999px;font:500 16px/1 var(--sans);padding:16px 24px;cursor:pointer}
+  #formMsg{color:var(--fg)}
+  @media(max-width:900px){.ct .side,form{grid-column:1/-1}.ct .side{margin-bottom:48px}form{grid-template-columns:1fr}}
 
-  footer{border-top:1px solid var(--line);padding:24px clamp(16px,4vw,48px);display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;
-    font:400 14px var(--sans);color:var(--mute);background:var(--bg)}
-  footer a{text-decoration:none} footer a:hover{color:var(--text)}
+  footer{border-top:1px solid var(--line);padding-top:16px;padding-bottom:56px;align-items:start}
+  footer>*:nth-child(1){grid-column:1/4} footer>*:nth-child(2){grid-column:4/10} footer>*:nth-child(3){grid-column:10/13;text-align:right}
+  @media(max-width:760px){footer>*{grid-column:1/-1!important;text-align:left!important;margin-bottom:8px}}
 
-  @media (prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important}.rv,.split .w>span{opacity:1;transform:none}}
+  @media (prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important}.ln>span{transform:none}.fd{opacity:1}}
 </style>
 </head>
 <body>
-<canvas id="fx" aria-hidden="true"></canvas>
-<div class="grain" aria-hidden="true"></div>
 
-<header class="nav">
-  <a class="logo" href="#top" aria-label="Burek Promo, na górę"><i><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b></i>Burek Promo</a>
-  <a class="cta" href="#kontakt">Napisz</a>
+<div id="grid" class="g" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+
+<header class="top g">
+  <a class="logo" href="#top">Burek Promo®</a>
+  <span class="m st"><b>[status:</b> przyjmuję zlecenia<b>]</b></span>
+  <span class="m yr">©bp — <span id="year"></span> / instrukcja v1</span>
+  <div class="btns m">
+    <button id="gridBtn" class="m" aria-pressed="false"><span class="hv"><span data-t="[siatka on]">[siatka off]</span></span></button>
+    <button id="menuBtn" class="m" aria-expanded="false" aria-controls="menu"><span class="hv"><span data-t="[menu +]" id="menuTxt">[menu +]</span></span></button>
+  </div>
 </header>
 
+<nav id="menu" aria-hidden="true">
+  <ol>
+    <li><a href="#top"><span class="m">01</span>Start</a></li>
+    <li><a href="#uslugi"><span class="m">02</span>Co robię</a></li>
+    <li><a href="#kontakt"><span class="m">03</span>Kontakt</a></li>
+  </ol>
+</nav>
+
+<span class="m corner l">[x] <b id="cx">0</b>px</span>
+<span class="m corner r">[y] <b id="cy">0</b>px</span>
+
 <main id="top">
-  <!-- ====== HERO ====== -->
-  <section class="hero" data-shape="dog" data-dim="1">
-    <h1 class="split">Ty robisz swoje. <em>Zapytania i&nbsp;papiery</em> ogarniają się same.</h1>
-    <div class="sub rv">
-      <p class="lead">Strony, formularze i automaty dla małych firm: ekipy montażowe i remontowe, warsztaty, salony, gastronomia, biura, usługi. Mniej telefonów z pytaniem „ile to kosztuje”, mniej papierów po robocie, więcej konkretnych zleceń.</p>
-      <div class="btns">
-        <a class="btn solid" href="#kontakt">Zapytaj o swoją firmę</a>
-        <a class="btn" href="#uslugi">Co robię</a>
-      </div>
+  <!-- ====== 01 HERO ====== -->
+  <section class="hero">
+    <h1>
+      <span class="ln"><span>Instrukcja obsługi</span></span>
+      <span class="ln"><span class="ind">małej firmy,</span></span>
+      <span class="ln"><span>która nie chce</span></span>
+      <span class="ln"><span class="ind">siedzieć w papierach.</span></span>
+    </h1>
+    <div class="meta g fd">
+      <span class="m a">rozdział 01 /<br><b>start</b></span>
+      <span class="m b">dla: warsztaty, ekipy, salony,<br>gastronomia, biura, usługi</span>
+      <p>Strony, formularze i automaty, dzięki którym zapytania przychodzą kompletne, klienci dostają odpowiedź sami, a dokumenty robią się z telefonu.</p>
+      <a class="m go" href="#kontakt"><b><span class="hv"><span data-t="[napisz →]">[napisz →]</span></span></b></a>
     </div>
   </section>
 
-  <!-- ====== USŁUGI ====== -->
-  <section id="uslugi" data-shape="grid" data-dim=".3">
-    <div class="label">Usługi</div>
-    <h2 class="split">Co mogę zrobić <span class="hl">dla Twojej firmy.</span></h2>
-    <div class="svc list" id="svc"></div>
+  <!-- ====== 02 USŁUGI ====== -->
+  <section id="uslugi">
+    <div class="ch g"><span class="m n">rozdział 02</span><span class="m t">co mogę zrobić</span><span class="m r" id="count"></span></div>
+    <div class="intro g"><h2 class="fd">Siedem rzeczy, które robisz ręcznie, <span class="dim">a które mogą dziać się same.</span></h2></div>
+    <div id="svc"></div>
   </section>
 
-  <!-- ====== KONTAKT ====== -->
-  <section id="kontakt" data-shape="at" data-dim=".3">
-    <div class="contact">
-      <div>
-        <div class="label">Kontakt</div>
-        <h2 class="split">Napisz <em>kilka</em> zdań.</h2>
-        <p class="lead" style="margin-top:26px">Czym się zajmujesz, skąd masz klientów i co chcesz usprawnić. Możesz dorzucić zdjęcia, np. obecnej strony albo ulotki. Odpisuję zwykle tego samego dnia.</p>
-        <a class="mail" href="mailto:burekb2b@gmail.com">burekb2b@gmail.com</a>
-        <div class="direct" id="direct"></div>
+  <!-- ====== 03 KONTAKT ====== -->
+  <section id="kontakt">
+    <div class="ch g"><span class="m n">rozdział 03</span><span class="m t">ostatnie słowo</span><span class="m r">odpowiedź zwykle tego samego dnia</span></div>
+    <div class="big g"><a href="mailto:burekb2b@gmail.com" class="fd"><span>burekb2b@<br>gmail.com</span></a></div>
+    <div class="ct g">
+      <div class="side">
+        <span class="m">3.1 / formularz</span>
+        <p>Napisz, czym się zajmujesz, skąd masz klientów i co chcesz usprawnić. Możesz dorzucić zdjęcia, np. obecnej strony albo ulotki.</p>
+        <span class="m" id="direct"></span>
       </div>
       <form id="form" novalidate>
-        <div class="f"><label for="name">Imię</label><input id="name" name="imie" required autocomplete="name"></div>
-        <div class="f"><label for="company">Firma / branża</label><input id="company" name="firma" autocomplete="organization" placeholder="np. warsztat samochodowy"></div>
-        <div class="f"><label for="email">E-mail</label><input id="email" name="email" type="email" autocomplete="email"></div>
-        <div class="f"><label for="phone">Telefon</label><input id="phone" name="telefon" type="tel" autocomplete="tel"></div>
-        <fieldset class="f full"><legend>Co Cię interesuje</legend><div class="chips" id="chips"></div></fieldset>
-        <div class="f full"><label for="msg">Czego potrzebujesz?</label><textarea id="msg" name="wiadomosc" required placeholder="Np. mam warsztat i chcę, żeby klient dostawał SMS-a, kiedy auto jest gotowe."></textarea></div>
-        <div class="f full"><label>Zdjęcia (opcjonalnie, max 10)</label>
-          <label class="drop" id="drop">Przeciągnij zdjęcia albo kliknij, żeby wybrać<input type="file" id="files" name="zdjecia" accept="image/*" multiple></label>
+        <div class="f"><label class="m" for="name">imię *</label><input id="name" name="imie" required autocomplete="name" placeholder="Jan"></div>
+        <div class="f"><label class="m" for="company">firma / branża</label><input id="company" name="firma" autocomplete="organization" placeholder="warsztat samochodowy"></div>
+        <div class="f"><label class="m" for="email">e-mail</label><input id="email" name="email" type="email" autocomplete="email" placeholder="jan@firma.pl"></div>
+        <div class="f"><label class="m" for="phone">telefon</label><input id="phone" name="telefon" type="tel" autocomplete="tel" placeholder="600 000 000"></div>
+        <fieldset class="f full"><legend class="m">co cię interesuje</legend><div class="chips" id="chips"></div></fieldset>
+        <div class="f full"><label class="m" for="msg">czego potrzebujesz? *</label><textarea id="msg" name="wiadomosc" required placeholder="Chcę, żeby klient dostawał SMS-a, kiedy auto jest gotowe."></textarea></div>
+        <div class="f full"><span class="m">zdjęcia (opcjonalnie, max 10)</span>
+          <label class="drop m" id="drop">[przeciągnij zdjęcia albo kliknij]<input type="file" id="files" name="zdjecia" accept="image/*" multiple></label>
           <div class="thumbs" id="thumbs"></div></div>
-        <div class="f full"><button class="btn solid" type="submit">Wyślij wiadomość</button></div>
-        <div id="formMsg" role="status"></div>
+        <div class="send"><span class="m" id="formMsg" role="status">* pole wymagane + e-mail albo telefon</span><button type="submit"><span class="hv"><span data-t="Wyślij →">Wyślij →</span></span></button></div>
       </form>
     </div>
   </section>
 </main>
 
-<footer>
-  <span>© <span id="year"></span> Burek Promo</span>
-  <span>Strony · formularze · automatyzacje</span>
-  <a href="#top">Na górę ↑</a>
+<footer class="g">
+  <span class="m">©bp — strony · formularze · automaty</span>
+  <span class="m">zrobione ręcznie, siatka 12 kolumn, odstęp 16px</span>
+  <a class="m" href="#top"><span class="hv"><span data-t="[na górę ↑]">[na górę ↑]</span></span></a>
 </footer>
 
 <script>
@@ -197,167 +232,66 @@
 const FORM_ENDPOINT = "";   // adres wysyłki formularza (Formspree / Web3Forms). Puste = tryb pokazowy.
 const PHONE = "";           // np. "+48 600 000 000" – puste = nie pokazuje telefonu
 const SERVICES = [          // [nazwa, opis, co dostajesz]
-  ["Strona firmowa", "Strona robiona najpierw pod telefon: co robisz, w jakiej okolicy, zdjęcia Twojej pracy i duży przycisk do dzwonienia.",
-    ["galeria realizacji, którą uzupełniasz z telefonu","wizytówka w Google i mapa","teksty o Twojej firmie","szybka na słabym zasięgu"]],
-  ["Formularz zapytań ze zdjęciami", "Klient wpisuje najważniejsze dane, dorzuca zdjęcia z telefonu. Dostajesz komplet bez dopytywania.",
-    ["pola pod Twoją branżę","zdjęcia prosto z telefonu","automatyczna odpowiedź dla klienta"]],
-  ["Kalkulator ceny na stronie", "Klient zaznacza, czego potrzebuje, i widzi widełki. Dzwonią ci, którzy już wiedzą, ile wydadzą.",
-    ["Twoje warianty i cennik","wynik dołączony do zapytania","cennik zmieniasz sam"]],
+  ["Strona firmowa", "Robiona najpierw pod telefon: co robisz, w jakiej okolicy, zdjęcia Twojej pracy i duży przycisk do dzwonienia.",
+    ["galeria z telefonu","wizytówka Google","teksty o firmie"]],
+  ["Formularz zapytań ze zdjęciami", "Klient wpisuje najważniejsze dane i dorzuca zdjęcia. Dostajesz komplet bez dopytywania.",
+    ["pola pod branżę","zdjęcia z telefonu","auto-odpowiedź"]],
+  ["Kalkulator ceny", "Klient zaznacza, czego potrzebuje, i widzi widełki. Dzwonią ci, którzy już wiedzą, ile wydadzą.",
+    ["Twój cennik","wynik w zapytaniu","edytujesz sam"]],
   ["Klienci z Facebooka i Instagrama", "Kontakt zostawiony w reklamie od razu dostaje SMS-a i maila, a Ty powiadomienie na telefon.",
-    ["podpięcie formularza reklamy","SMS i mail do klienta","lista kontaktów w arkuszu","przypomnienie, do kogo oddzwonić"]],
-  ["Dokumenty z telefonu", "Protokół, potwierdzenie, karta gwarancyjna albo oferta wypełniane na telefonie. Zdjęcia, podpis klienta palcem i PDF na maila.",
-    ["protokół lub potwierdzenie ze zdjęciami","podpis klienta na ekranie","PDF z Twoim logo na maila"]],
-  ["Przypomnienia dla klientów", "Kolejna wizyta, przegląd auta, serwis klimatyzacji, odbiór zamówienia. Klient dostaje SMS-a, a Ty listę, kto się umówił.",
-    ["baza klientów po zleceniu","SMS z linkiem do umówienia","lista wizyt na dany miesiąc"]],
-  ["…i wiele innych automatyzacji", "Maile, oferty, tabelki, raporty, porządek w dokumentach. Jeśli coś w firmie robisz ręcznie w kółko, najpewniej da się to zautomatyzować. Napisz, sprawdzę.",
-    []],
+    ["SMS + mail","lista w arkuszu","kogo oddzwonić"]],
+  ["Dokumenty z telefonu", "Protokół, potwierdzenie, gwarancja albo oferta. Zdjęcia, podpis klienta palcem i PDF na maila.",
+    ["zdjęcia w PDF","podpis na ekranie","Twoje logo"]],
+  ["Przypomnienia dla klientów", "Kolejna wizyta, przegląd, serwis, odbiór zamówienia. Klient dostaje SMS-a, a Ty listę, kto się umówił.",
+    ["baza klientów","SMS z linkiem","lista wizyt"]],
+  ["…i inne automaty", "Maile, oferty, tabelki, raporty, porządek w dokumentach. Jeśli coś robisz ręcznie w kółko, najpewniej da się to zautomatyzować.",
+    ["napisz, sprawdzę"]],
 ];
 /* ============================================ */
 
 const $ = s => document.querySelector(s);
-const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
 $("#year").textContent = new Date().getFullYear();
+$("#count").textContent = `${SERVICES.length} pozycji`;
 
+$("#svc").innerHTML = SERVICES.map(([n,d,l],i) => `<div class="row g fd">
+  <span class="m no">2.${i+1}</span><h3>${n}</h3><p>${d}</p>
+  <ul class="m">${l.map(x=>`<li>${x}</li>`).join("")}</ul></div>`).join("");
 
-/* --- usługi --- */
-$("#svc").innerHTML = SERVICES.map(([n,d]) => `<div class="srow"><h3>${n}</h3><p>${d}</p></div>`).join("");
+$("#chips").innerHTML = [...SERVICES.slice(0,-1).map(([n]) => n), "Inny automat", "Nie wiem, doradź"]
+  .map(n => `<label><input type="checkbox" name="usluga" value="${n}"><span>${n.toLowerCase()}</span></label>`).join("");
+$("#direct").innerHTML = PHONE ? `<a href="tel:${PHONE.replace(/\s/g,"")}"><b>[tel]</b> ${PHONE}</a>` : "";
 
+/* --- wejście przy scrollu --- */
+const io = new IntersectionObserver(es => es.forEach(e => {
+  if (e.isIntersecting){ e.target.classList.add("in"); io.unobserve(e.target); }
+}), {threshold:.12});
+document.querySelectorAll(".ln,.fd").forEach(el => io.observe(el));
+document.querySelectorAll(".hero .ln>span").forEach((s,i) => s.style.transitionDelay = (i*0.08)+"s");
+$(".hero .meta").style.transitionDelay = ".5s";
 
-/* --- chipy w formularzu --- */
-$("#chips").innerHTML = [...SERVICES.slice(0,-1).map(([n]) => n), "Inna automatyzacja", "Nie wiem, doradź"].map(n => `<label><input type="checkbox" name="usluga" value="${n}"><span>${n}</span></label>`).join("");
+/* --- współrzędne kursora w rogach --- */
+addEventListener("pointermove", e => { $("#cx").textContent = e.clientX|0; $("#cy").textContent = e.clientY|0; }, {passive:true});
 
-/* --- kontakt bezpośredni --- */
-$("#direct").innerHTML = (PHONE ? `<a href="tel:${PHONE.replace(/\s/g,"")}">☎ ${PHONE}</a>` : "");
+/* --- siatka (klawisz G albo przycisk) --- */
+const grid = $("#grid"), gb = $("#gridBtn");
+function toggleGrid(){ const on = grid.classList.toggle("on"); gb.setAttribute("aria-pressed", on);
+  gb.querySelector(".hv>span").textContent = on ? "[siatka on]" : "[siatka off]";
+  gb.querySelector(".hv>span").dataset.t = on ? "[siatka off]" : "[siatka on]"; }
+gb.addEventListener("click", toggleGrid);
+addEventListener("keydown", e => { if (e.key.toLowerCase()==="g" && !e.target.closest("input,textarea")) toggleGrid(); if (e.key==="Escape") setMenu(false); });
 
-
-/* --- dzielenie nagłówków na słowa --- */
-document.querySelectorAll(".split").forEach(el => {
-  const walk = node => [...node.childNodes].forEach(n => {
-    if (n.nodeType === 3){
-      const frag = document.createDocumentFragment();
-      n.textContent.split(/([ \n\t]+)/).forEach(part => {
-        if (!part) return;
-        if (/^[ \n\t]+$/.test(part)) { frag.append(part); return; }
-        const w = document.createElement("span"); w.className = "w";
-        const s = document.createElement("span"); s.textContent = part; w.append(s); frag.append(w);
-      });
-      n.replaceWith(frag);
-    } else if (n.nodeType === 1 && !n.classList.contains("hl")) walk(n);
-    else if (n.nodeType === 1) { const w = document.createElement("span"); w.className="w"; n.replaceWith(w); const s=document.createElement("span"); s.append(n); w.append(s); }
-  });
-  walk(el);
-  el.querySelectorAll(".w>span").forEach((s,i) => s.style.transitionDelay = (i*0.06)+"s");
-});
-
-/* --- pojawianie się przy scrollu --- */
-const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting){ e.target.classList.add("in"); io.unobserve(e.target); } }), {threshold:.15});
-document.querySelectorAll(".rv,.split").forEach((el,i) => {
-  if (el.classList.contains("rv") && el.parentElement.matches(".svc")) el.style.transitionDelay = ([...el.parentElement.children].indexOf(el)%3*0.1)+"s";
-  io.observe(el);
-});
-
-
-/* =========================================================
-   CZĄSTECZKI – kształty układane z pikseli, zmieniane przy scrollu
-   ========================================================= */
-const cv = $("#fx"), cx = cv.getContext("2d");
-let W, H, DPR, mobile;
-const S = 220; // rozdzielczość rysowania kształtów
-function shapeCanvas(draw){
-  const c = document.createElement("canvas"); c.width = c.height = S;
-  const g = c.getContext("2d"); g.fillStyle = "#fff"; g.strokeStyle = "#fff"; g.lineJoin = g.lineCap = "round";
-  draw(g); return g.getImageData(0,0,S,S).data;
-}
-function sample(data, gap){
-  const pts = [];
-  for (let y=0;y<S;y+=gap) for (let x=0;x<S;x+=gap) if (data[(y*S+x)*4+3] > 128) pts.push([x/S-.5, y/S-.5]);
-  for (let i=pts.length-1;i>0;i--){ const j=Math.random()*(i+1)|0; [pts[i],pts[j]]=[pts[j],pts[i]]; }
-  return pts;
-}
-const P = (g, d) => new Path2D(d);
-const SHAPES = {
-  dog: g => { g.translate(10,10);
-    g.fill(P(g,"M58 62C30 52 16 104 34 138c12-6 24-30 30-52z")); g.fill(P(g,"M142 62c28-10 42 42 24 76-12-6-24-30-30-52z"));
-    g.fill(P(g,"M100 44c34 0 52 26 52 58 0 34-22 60-52 60s-52-26-52-60c0-32 18-58 52-58z"));
-    g.globalCompositeOperation = "destination-out";
-    g.lineWidth = 3; g.stroke(P(g,"M58 62C30 52 16 104 34 138c12-6 24-30 30-52z")); g.stroke(P(g,"M142 62c28-10 42 42 24 76-12-6-24-30-30-52z"));
-    g.beginPath(); g.arc(80,96,8,0,7); g.fill(); g.beginPath(); g.arc(120,96,8,0,7); g.fill();
-    g.beginPath(); g.ellipse(100,119,11,8,0,0,7); g.fill(); g.globalCompositeOperation = "source-over"; g.beginPath(); g.arc(82,93,2.5,0,7); g.arc(122,93,2.5,0,7); g.fill(); g.globalCompositeOperation = "destination-out";
-    g.lineWidth = 4; g.stroke(P(g,"M100 124v9M100 133q-10 9-17 1M100 133q10 9 17 1"));
-    g.lineWidth = 2.5; g.beginPath(); g.ellipse(100,132,30,22,0,0,7); g.stroke(); },
-  phone: g => { g.beginPath(); g.roundRect(62,18,96,184,16); g.fill();
-    g.globalCompositeOperation="destination-out"; g.beginPath(); g.roundRect(70,34,80,148,6); g.fill();
-    g.beginPath(); g.arc(110,192,5,0,7); g.fill(); g.globalCompositeOperation="source-over";
-    g.beginPath(); g.roundRect(78,58,56,20,8); g.fill(); g.beginPath(); g.roundRect(88,88,54,20,8); g.fill(); g.beginPath(); g.roundRect(78,118,44,20,8); g.fill();
-    g.beginPath(); g.arc(176,40,18,0,7); g.fill(); },
-  grid: g => { for (let r=0;r<3;r++) for (let c=0;c<3;c++){ g.beginPath(); g.roundRect(24+c*60,24+r*60,52,52,8); (r+c)%2? g.fill() : (g.lineWidth=6, g.stroke()); } },
-  mail: g => { g.lineWidth = 10; g.strokeRect(26,56,168,112); g.beginPath(); g.moveTo(26,56); g.lineTo(110,124); g.lineTo(194,56); g.stroke();
-    g.beginPath(); g.arc(186,60,22,0,7); g.fill(); },
-  gear: g => { g.beginPath(); for (let i=0;i<24;i++){ const a=i/24*Math.PI*2, r=i%2?78:96; g.lineTo(110+Math.cos(a)*r,110+Math.sin(a)*r);} g.fill();
-    g.globalCompositeOperation="destination-out"; g.beginPath(); g.arc(110,110,36,0,7); g.fill(); },
-  zl: g => { g.font = "700 150px Georgia, serif"; g.textAlign="center"; g.textBaseline="middle"; g.fillText("zł",110,104); },
-  at: g => { g.font = "700 200px Georgia, serif"; g.textAlign="center"; g.textBaseline="middle"; g.fillText("@",110,100); },
-};
-let targets = {}, parts = [], current = "dog", dim = 1, dimNow = 1;
-const mouse = {x:-9999,y:-9999};
-function build(){
-  DPR = Math.min(devicePixelRatio||1, 2); W = innerWidth; H = innerHeight; mobile = W < 760;
-  cv.width = W*DPR; cv.height = H*DPR; cx.setTransform(DPR,0,0,DPR,0,0);
-  const gap = mobile ? 4 : 3;
-  for (const k in SHAPES) targets[k] = sample(shapeCanvas(SHAPES[k]), gap);
-  const N = Math.max(...Object.values(targets).map(t=>t.length));
-  while (parts.length < N) parts.push({x:Math.random()*W, y:Math.random()*H, vx:0, vy:0, tx:0, ty:0, c:Math.random(), on:1});
-  parts.length = N;
-  setShape(current, true);
-}
-function layout(){
-  const size = mobile ? Math.min(W*0.7, H*0.32) : Math.min(H*0.9, W*0.5);
-  const ox = mobile ? W*0.5 : W*0.73, oy = mobile ? H*0.2 : H*0.52;
-  return {size, ox, oy};
-}
-function setShape(name, instant){
-  current = name; const t = targets[name], {size, ox, oy} = layout();
-  parts.forEach((p,i) => {
-    if (i < t.length){ p.tx = ox + t[i][0]*size; p.ty = oy + t[i][1]*size; p.on = 1; }
-    else { const a = Math.random()*Math.PI*2, r = size*(.6+Math.random()*.9); p.tx = ox + Math.cos(a)*r; p.ty = oy + Math.sin(a)*r; p.on = 0; }
-    if (instant && reduce){ p.x = p.tx; p.y = p.ty; }
-  });
-}
-const COLS = ["#3fe08a","#2fb36c","#1f5c42","#ece8df"]; // kolory pikseli
-function frame(){
-  dimNow += (dim - dimNow)*0.06;
-  cx.clearRect(0,0,W,H);
-  const px = mobile ? 2.6 : 3;
-  for (const p of parts){
-    const dx = p.x - mouse.x, dy = p.y - mouse.y, d2 = dx*dx + dy*dy;
-    if (d2 < 9000){ const f = (9000 - d2)/9000*2.2; const d = Math.sqrt(d2)||1; p.vx += dx/d*f; p.vy += dy/d*f; }
-    p.vx += (p.tx - p.x)*0.012; p.vy += (p.ty - p.y)*0.012;
-    p.vx *= 0.86; p.vy *= 0.86; p.x += p.vx; p.y += p.vy;
-    const sp = Math.min(1, Math.abs(p.vx)+Math.abs(p.vy));
-    cx.globalAlpha = (p.on ? 0.95 : 0.14) * dimNow * (mobile ? 0.55 : 1);
-    cx.fillStyle = sp > .6 ? "#ece8df" : COLS[p.c < .55 ? 0 : p.c < .8 ? 1 : p.c < .93 ? 2 : 3];
-    cx.fillRect(p.x, p.y, px, px);
-  }
-  requestAnimationFrame(frame);
-}
-build(); requestAnimationFrame(frame);
-let rt; addEventListener("resize", () => { clearTimeout(rt); rt = setTimeout(build, 200); });
-addEventListener("pointermove", e => { mouse.x = e.clientX; mouse.y = e.clientY; }, {passive:true});
-document.addEventListener("pointerleave", () => { mouse.x = mouse.y = -9999; });
-addEventListener("click", e => { if (e.target.closest("a,button,input,label,summary,textarea")) return;
-  parts.forEach(p => { const a = Math.random()*7; p.vx += Math.cos(a)*14; p.vy += Math.sin(a)*14; }); });
-const so = new IntersectionObserver(es => es.forEach(e => {
-  if (e.isIntersecting){ const s = e.target.dataset.shape; dim = +e.target.dataset.dim; if (s !== current) setShape(s); }
-}), {rootMargin:"-45% 0px -45% 0px"});
-document.querySelectorAll("[data-shape]").forEach(s => so.observe(s));
+/* --- menu --- */
+const menu = $("#menu"), mb = $("#menuBtn"), mt = $("#menuTxt");
+function setMenu(open){ menu.classList.toggle("open", open); document.body.classList.toggle("mo", open);
+  mb.setAttribute("aria-expanded", open); menu.setAttribute("aria-hidden", !open);
+  mt.textContent = open ? "[menu −]" : "[menu +]"; mt.dataset.t = mt.textContent; }
+mb.addEventListener("click", () => setMenu(!menu.classList.contains("open")));
+menu.querySelectorAll("a").forEach(a => a.addEventListener("click", () => setMenu(false)));
 
 /* --- zdjęcia w formularzu --- */
 const drop = $("#drop"), files = $("#files"), thumbs = $("#thumbs");
-function showThumbs(){
-  thumbs.innerHTML = "";
-  [...files.files].slice(0,10).forEach(f => { const i = new Image(); i.src = URL.createObjectURL(f); i.alt = f.name; thumbs.append(i); });
-}
-files.addEventListener("change", showThumbs);
+files.addEventListener("change", () => { thumbs.innerHTML = "";
+  [...files.files].slice(0,10).forEach(f => { const i = new Image(); i.src = URL.createObjectURL(f); i.alt = f.name; thumbs.append(i); }); });
 ["dragenter","dragover"].forEach(ev => drop.addEventListener(ev, () => drop.classList.add("over")));
 ["dragleave","drop"].forEach(ev => drop.addEventListener(ev, () => drop.classList.remove("over")));
 
@@ -366,14 +300,14 @@ $("#form").addEventListener("submit", async e => {
   e.preventDefault();
   const f = e.target, msg = $("#formMsg");
   if (!f.imie.value.trim() || !f.wiadomosc.value.trim() || (!f.email.value.trim() && !f.telefon.value.trim())){
-    msg.textContent = "Podaj imię, opis i e-mail albo telefon."; return; }
-  if (!FORM_ENDPOINT){ msg.textContent = "Dzięki! (Tryb pokazowy – formularz nie jest jeszcze podłączony do skrzynki.)"; return; }
-  msg.textContent = "Wysyłam…";
+    msg.textContent = "[błąd] podaj imię, opis i e-mail albo telefon"; return; }
+  if (!FORM_ENDPOINT){ msg.textContent = "[ok] dzięki! (tryb pokazowy – formularz jeszcze niepodłączony)"; return; }
+  msg.textContent = "[wysyłam…]";
   try{
     const r = await fetch(FORM_ENDPOINT, {method:"POST", body:new FormData(f), headers:{Accept:"application/json"}});
     if (!r.ok) throw 0;
-    msg.textContent = "Dzięki! Odezwę się najszybciej, jak się da."; f.reset(); thumbs.innerHTML = "";
-  }catch{ msg.textContent = "Coś poszło nie tak. Napisz bezpośrednio: burekb2b@gmail.com"; }
+    msg.textContent = "[ok] dzięki! odezwę się najszybciej, jak się da"; f.reset(); thumbs.innerHTML = "";
+  }catch{ msg.textContent = "[błąd] napisz bezpośrednio: burekb2b@gmail.com"; }
 });
 </script>
 </body>
