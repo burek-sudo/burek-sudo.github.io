@@ -16,6 +16,10 @@ OF=[('zadaszenia.html','Zadaszenia'),('zabudowy.html','Zabudowy tarasów'),('sys
 def foto(k,n,alt,sizes='100vw',cls='',lazy=True,extra=''):
     w,h=GAL[k][n-1]; m=min(800,800*w//h)
     return f'<img src="img/r/{k}-{n:02d}.webp" srcset="img/r/{k}-{n:02d}-m.webp {m}w, img/r/{k}-{n:02d}.webp {w}w" sizes="{sizes}" width="{w}" height="{h}" alt="{alt}"'+(f' class="{cls}"' if cls else '')+(' loading="lazy" decoding="async"' if lazy else ' fetchpriority="high"')+extra+'>'
+def kadr(k,n,alt,sizes='33vw'):
+    return f'<img src="img/k/{k}-{n:02d}-m.webp" srcset="img/k/{k}-{n:02d}-m.webp 600w, img/k/{k}-{n:02d}.webp 1200w" sizes="{sizes}" width="1200" height="900" alt="{alt}" loading="lazy">'
+def siatka(L_,podpis=True):
+    return '<div class="siat">'+''.join(f'<button type="button" data-duze="img/{"k" if k=="veranda" else "r"}/{k}-{n:02d}.webp" aria-label="Powiększ zdjęcie: {a}">{kadr(k,n,a,"(max-width:700px) 50vw, 33vw")}{f"<span>{a}</span>" if podpis else ""}</button>' for k,n,a in L_)+'</div>'
 btn=lambda h,t,c='':f'<a class="btn {c}" href="{h}">{t}{ik("up")}</a>'
 def strona(plik,tytul,opis,tresc,js=(),akt=None,glowna=False):
     a=lambda h:' aria-current="page"' if h==plik else ''

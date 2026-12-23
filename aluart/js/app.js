@@ -15,7 +15,7 @@ hd.addEventListener('focusin',function(){hd.classList.remove('ukr')});
 /* pojawianie się przy przewijaniu */
 if(!RED&&window.IntersectionObserver){
   var el=qa('.sekcja h2,.zal li,.etapy li,.faq details,.dwie>div,.kalk,.cta .wrap>*,.tab,.wj0');
-  el.forEach(function(e){if(!e.matches('.etapy li')&&!e.closest('[hidden]')&&!e.closest('.droga,.sys'))e.classList.add('wj')});
+  el.forEach(function(e){if(!e.matches('.etapy li')&&!e.closest('[hidden]')&&!e.closest('.droga'))e.classList.add('wj')});
   var ob=new IntersectionObserver(function(es){es.filter(function(e){return e.isIntersecting}).forEach(function(e,i){e.target.style.setProperty('--d',i*.08+'s');e.target.classList.add('on');ob.unobserve(e.target)})},{rootMargin:'0px 0px -7% 0px'});
   el.forEach(function(e){ob.observe(e)});
   qa('.odsl').forEach(function(e){new IntersectionObserver(function(x,o){if(x[0].isIntersecting){e.classList.add('on');o.disconnect()}},{threshold:.1}).observe(e.parentNode)});
@@ -32,10 +32,6 @@ if(zd.length){var lb=d.createElement('dialog');lb.className='lbx';lb.setAttribut
   lb.addEventListener('click',function(e){var c=e.target.className;if(c==='p')po(cur-1);else if(c==='n')po(cur+1);else if(e.target!==im)lb.close()});
   lb.addEventListener('keydown',function(e){if(e.key==='ArrowLeft')po(cur-1);if(e.key==='ArrowRight')po(cur+1)});
   var x0=null;lb.addEventListener('touchstart',function(e){x0=e.touches[0].clientX},{passive:true});lb.addEventListener('touchend',function(e){var dx=e.changedTouches[0].clientX-x0;if(Math.abs(dx)>50)po(cur+(dx<0?1:-1))})}
-/* filtr realizacji */
-var fl=qa('.filtry button');function filtr(k){fl.forEach(function(b){b.setAttribute('aria-pressed',b.dataset.k===k)});qa('.gal button').forEach(function(b){b.hidden=k!=='all'&&b.dataset.k!==k})}
-fl.forEach(function(b){b.addEventListener('click',function(){filtr(b.dataset.k);history.replaceState(null,'',b.dataset.k==='all'?location.pathname:'#'+b.dataset.k)})});
-if(fl.length&&fl.some(function(b){return '#'+b.dataset.k===location.hash}))filtr(location.hash.slice(1));
 /* formularze: wysyłka przez wyslij.php; gdy serwer nie potwierdzi, mówimy to wprost i podajemy telefon oraz gotowy e-mail */
 window.wyslijForm=function(f,temat,tresc){
   var U=window.USTAWIENIA,s=q('.stan',f),b=q('[type=submit]',f),v=function(n){return (f.elements[n]&&f.elements[n].value||'').trim()};
@@ -50,12 +46,6 @@ window.wyslijForm=function(f,temat,tresc){
     st('Nie udało się wysłać wiadomości ze strony. <a href="'+m.replace(/"/g,'%22')+'">Wyślij ją ze swojej poczty</a> (treść jest już wpisana) albo zadzwoń: <a href="tel:+48'+U.telefon.replace(/\s/g,'')+'">'+U.telefon+'</a>.',1)})};
 var kf=q('#kontakt-form');if(kf)kf.addEventListener('submit',function(e){e.preventDefault();wyslijForm(kf,'Zapytanie ze strony AluArt',kf.elements.wiadomosc.value)});
 qa('[data-cena]').forEach(function(e){e.textContent=USTAWIENIA.cenaM2});
-/* przypięte sceny */
-var sy=q('.sys');
-function postep(e){var r=e.getBoundingClientRect();return cl(-r.top/(r.height-innerHeight))}
-if(sy){var fo=qa('.zdj img',sy),tt=qa('.t',sy),dd=qa('.d',sy),ak=-1,kl=function(){var p=postep(sy)*3,i=p<.86?0:p<1.86?1:2;
-  fo.forEach(function(f,k){if(!k)return;var t=cl((p-(k-.4))/.75);t=t*t*(3-2*t);f.style.clipPath='inset('+(100-100*t)+'% 0 0 0)';f.style.transform='scale('+(1.08-.08*t)+')'});
-  if(i!==ak){ak=i;[tt,dd].forEach(function(z){z.forEach(function(x,k){x.classList.toggle('on',k%3===i)})})}};addEventListener('scroll',kl,{passive:true});addEventListener('resize',kl);kl()}
 var hf=q('.hero .foto img');if(hf&&!RED&&innerWidth>860)addEventListener('scroll',function(){if(scrollY<innerHeight)hf.style.transform='translateY('+scrollY*.1+'px) scale(1.04)'},{passive:true});
 /* płynne przewijanie kółkiem (rozwiązanie z naszych wcześniejszych stron); telefon przewija natywnie */
 if(!RED&&!matchMedia('(hover:none)').matches){
