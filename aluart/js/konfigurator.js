@@ -28,9 +28,10 @@ var mt=0,t0=0,gra=false,widac=false,opisM=q('#m-etap'),kr=qa('#m-etap li');
 function etap(){var i=mt>=2?2:mt>=1?1:0;opisM.classList.toggle('on',gra);q('.m3').classList.toggle('gra',gra);kr.forEach(function(x,k){x.classList.toggle('on',k===i);x.classList.toggle('juz',k<i)})}
 function montaz(){if(!M)return;S.otw=false;ot=0;mt=0;t0=0;gra=true;M.ruch(0,0);przyc();etap()}
 function koniec(){if(!M)return;gra=false;mt=M.KON;M.ruch(mt,ot);etap()}
-function przyc(){qa('.otw').forEach(function(b){b.textContent=S.otw?'Zamknij szyby':'Otwórz szyby'})}
+function przyc(){qa('.otw').forEach(function(b){b.textContent=S.otw?'Zamknij szyby':'Otwórz szyby'});qa('[data-otw]').forEach(function(b){b.setAttribute('aria-pressed',(b.dataset.otw==='1')===S.otw)})}
 var uzyty=false;['pointerdown','keydown','input','click'].forEach(function(n){q('.konf').addEventListener(n,function(){uzyty=true},true)});   // klient już coś wybiera: montaż nie rusza sam
-function przelacz(){if(gra||mt<4)koniec();S.otw=!S.otw;przyc()}
+function szyby(o){if(gra||mt<4)koniec();S.otw=o;przyc()}
+function przelacz(){szyby(!S.otw)}
 function start(){try{M=new ModelWienca(q('#m3d'),{az:0,el:.06,mx:.95,mg:innerWidth>960?.82:.66,md:.64})}catch(e){q('#m-brak').hidden=false;return}
   window.MODEL=M;M.po=wym;odswiez();M.ruch(M.KON,0);M.rysuj();M.ruch(0,0);M.rysuj();q('.m3').classList.add('jest');   // pierwszy obraz z kompletem szyb rozgrzewa kartę graficzną, żeby montaż nie przyciął
   M.tik=function(t){if(gra){if(t0)mt=Math.min(M.KON,mt+Math.min(.05,(t-t0)/1000));t0=t;M.ruch(mt,0);if(mt>=M.KON)gra=false;etap();return}
@@ -53,7 +54,7 @@ q('#sklada').addEventListener('click',montaz);
 q('.kf').addEventListener('click',function(e){var b=e.target.closest('button');if(!b||b.disabled)return;var x=b.dataset;
   if(x.kier){if(licz().s.kier===x.kier){S.kier=x.kier;przelacz();return}if(S.kier!==x.kier){ot=0;koniec()}S.kier=x.kier;S.otw=true}   // wybór strony od razu pokazuje otwieranie
   else if(x.ral){S.ral=x.ral;S.ralN=x.n}else if(x.szklo)S.szklo=x.szklo;else return;odswiez()});
-qa('.otw').forEach(function(b){b.addEventListener('click',przelacz)});
+qa('.otw').forEach(function(b){b.addEventListener('click',przelacz)});qa('[data-otw]').forEach(function(b){b.addEventListener('click',function(){szyby(b.dataset.otw==='1')})});
 q('#zamow').addEventListener('click',function(){q('#zam-box').hidden=false;this.setAttribute('aria-expanded',true);var h=q('#zam h3');h.focus({preventScroll:true});q('#zam-box').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'})});
 q('#zam').addEventListener('submit',function(e){e.preventDefault();var f=e.target,kod=f.elements.kod.value.trim();
   wyslijForm(f,'Zestaw do montażu, '+li(licz().m2,2)+' m², '+kod,opis()+'\nKod pocztowy dostawy: '+kod+'\nUwagi: '+(f.elements.uwagi.value.trim()||'brak'))});
