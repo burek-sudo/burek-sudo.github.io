@@ -1,0 +1,114 @@
+@font-face{font-family:Kroj1;src:url(fonts/k1-latin-ext.woff2) format("woff2");unicode-range:U+0100-02BA,U+1E00-1E9F,U+20A0-20AB}
+@font-face{font-family:Kroj1;src:url(fonts/k1-latin.woff2) format("woff2");unicode-range:U+0000-00FF,U+2000-206F,U+20AC}
+@font-face{font-family:Kroj2;src:url(fonts/k2-latin-ext.woff2) format("woff2");unicode-range:U+0100-02BA,U+1E00-1E9F,U+20A0-20AB}
+@font-face{font-family:Kroj2;src:url(fonts/k2-latin.woff2) format("woff2");unicode-range:U+0000-00FF,U+2000-206F,U+20AC}
+@font-face{font-family:Kroj3;src:url(fonts/k3-latin-ext.woff2) format("woff2");unicode-range:U+0100-02BA,U+1E00-1E9F,U+20A0-20AB}
+@font-face{font-family:Kroj3;src:url(fonts/k3-latin.woff2) format("woff2");unicode-range:U+0000-00FF,U+2000-206F,U+20AC}
+@font-face{font-family:Gabarito;font-weight:400 900;font-display:swap;src:url(fonts/gabarito-latin-ext-wght-normal.woff2) format("woff2");unicode-range:U+0100-02BA,U+1E00-1E9F,U+20A0-20AB}
+@font-face{font-family:Gabarito;font-weight:400 900;font-display:swap;src:url(fonts/gabarito-latin-wght-normal.woff2) format("woff2");unicode-range:U+0000-00FF,U+2000-206F,U+20AC}
+@font-face{font-family:"Martian Mono";font-weight:100 800;src:url(fonts/martian-mono-latin-ext-wght-normal.woff2) format("woff2");unicode-range:U+0100-02BA,U+1E00-1E9F}
+@font-face{font-family:"Martian Mono";font-weight:100 800;src:url(fonts/martian-mono-latin-wght-normal.woff2) format("woff2");unicode-range:U+0000-00FF,U+2000-206F}
+/* pokaz */
+:root {
+  --tlo: #000;
+  --tekst: #fff;
+  --pole: #202020;
+  --guzik: #fff;
+  --guzik-t: #000;
+}
+
+:root.negatyw,
+:root.poszlo {
+  --tlo: #fff;
+  --tekst: #000;
+  --guzik: #000;
+  --guzik-t: #fff;
+}
+
+body {
+  background: var(--tlo);
+  color: var(--tekst);
+  font: 500 18px/1.4 Gabarito, sans-serif;
+  overflow-x: hidden;
+  transition: background .3s, color .3s;
+}
+
+form {
+  display: grid;
+  gap: 8px;
+  align-content: start;
+}
+
+.rzad {
+  display: flex;
+  gap: 8px;
+}
+
+button {
+  flex: none;
+  border: 0;
+  border-radius: 2px;
+  background: var(--guzik);
+  color: var(--guzik-t);
+  font: 700 18px/1 Gabarito, sans-serif;
+  padding: 17px 28px;
+  cursor: pointer;
+  transition: transform .15s;
+}
+/* koniec pokazu */
+:root.negatyw{--pole:#e6e6e6}
+.negatyw textarea,.negatyw form input{caret-color:#000}
+.negatyw ::placeholder{color:#5c5c5c}
+.negatyw .brak input{border-color:#5c5c5c}
+.negatyw .pytanie{color:#fff}
+*{box-sizing:border-box;margin:0}
+html,body{height:100%}
+#scena{position:fixed;inset:0;width:100%;height:100%;height:100lvh;touch-action:none;cursor:grab;outline:0}
+#scena.trzyma{cursor:grabbing}
+#kod{position:fixed;inset:0;width:100%;height:100%;pointer-events:none}
+main{opacity:1;transition:opacity .6s}
+.wejscie main{opacity:0;visibility:hidden}
+main{position:relative;pointer-events:none;display:grid;gap:clamp(16px,3vh,32px);align-content:center;width:min(43vw,680px);min-height:100svh;padding:clamp(18px,3vh,44px) 0 clamp(18px,3vh,44px) clamp(20px,3.2vw,60px)}
+form,.po button{pointer-events:auto}
+form,.po{position:relative;z-index:1}
+.pytanie{position:relative;mix-blend-mode:difference}
+h1,h2{font-weight:700;font-size:clamp(32px,min(4.7vw,8.4vh),92px);line-height:.96;letter-spacing:-.03em;text-wrap:balance}
+.pytanie p,.po p{margin-top:16px;font-size:clamp(17px,1.4vw,22px);max-width:36ch}
+label{font-size:16px;font-weight:600}
+textarea,form input[type=text]{width:100%;border:0;border-radius:2px;background:var(--pole);color:var(--tekst);font:500 18px/1.4 Gabarito,system-ui,sans-serif;padding:14px 18px;resize:none;caret-color:#fff}
+textarea{display:block}
+textarea,.rzad{margin-bottom:6px}
+.brak{flex:none;display:flex;align-items:center;gap:10px;padding:0 20px;border-radius:2px;background:var(--pole);cursor:pointer}
+.brak input{appearance:none;width:22px;height:22px;border:2px solid #a6a6a6;border-radius:0;cursor:pointer}
+.brak input:checked{border-color:#fff;background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 18 18'%3E%3Cpath d='M4 9.5l3.5 3.5L14 5.5' fill='none' stroke='%23000' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E")}
+form input:disabled{opacity:.45}
+#pomin{border-radius:2px;position:fixed;right:20px;bottom:20px;z-index:3;display:none;padding:13px 20px;font-size:16px;background:#fff;color:#000;box-shadow:0 0 0 1px #000}
+.wejscie #pomin{display:block}
+::placeholder{color:#a6a6a6;opacity:1}
+:focus-visible{outline:3px solid var(--tekst);outline-offset:2px}
+button:active{transform:scale(.95)}
+button:disabled{opacity:.6;cursor:default}
+#info{min-height:1.4em;font-size:16px;font-weight:600}
+form .pulapka{position:absolute;left:-9999px;width:1px}
+.po{grid-column:1/-1;outline:0}
+.po button{margin-top:24px}
+.poszlo .pytanie,.poszlo form{display:none}
+.plaski{display:none}
+.bez3d #scena{display:none}
+.bez3d .plaski{display:block;position:fixed;left:46vw;right:0;bottom:2vh;text-align:center;font:min(11vw,20vh)/.9 Kroj2,sans-serif;letter-spacing:-.05em;color:#fff}
+@media(max-width:980px){
+  main{width:auto;min-height:0;gap:14px;padding:20px 16px}
+  .bez3d .plaski{left:0;font-size:17vw}
+  h1{font-size:34px}
+  .pytanie p{font-size:16px;margin-top:8px}
+  textarea{height:88px}
+  form{gap:5px}
+  textarea,form input[type=text]{padding:12px 16px}
+  .brak{padding:0 14px}
+  button{padding:17px 22px}
+  .rzad:has(#kontakt){flex-wrap:wrap}
+  .rzad:has(#kontakt) button{width:100%}
+}
+@media(max-width:980px) and (max-height:780px){.pytanie p{display:none}}
+@media(max-height:760px) and (min-width:981px){textarea{height:78px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}

@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="pl" class="wejscie">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Burek Promo, projektowanie stron dla firm</title>
+<meta name="description" content="Napisz w kilku zdaniach, jakiej strony potrzebuje Twoja firma, a odeślę wycenę.">
+<meta name="theme-color" content="#000000">
+<link rel="preload" href="fonts/gabarito-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<canvas id="kod" aria-hidden="true"></canvas>
+<canvas id="scena" aria-hidden="true"></canvas>
+<p class="plaski" aria-hidden="true">BUREK<br>PROMO</p>
+
+<noscript><style>main{opacity:1!important}</style></noscript>
+
+<main>
+  <div class="pytanie">
+    <h1>
+      Jakiej strony potrzebuje
+      Twoja firma?
+    </h1>
+    <p>
+      Napisz, czym się zajmujesz,
+      co na obecnej stronie działa,
+      a co nie, i co chcesz zmienić.
+      Odeślę wycenę.
+    </p>
+  </div>
+
+  <form id="f" novalidate>
+    <label for="opis">
+      Opisz to w 3–4 zdaniach
+    </label>
+    <textarea id="opis" name="opis"
+      rows="4" maxlength="1500"></textarea>
+
+    <label for="link">
+      Obecna strona, Facebook, Instagram
+    </label>
+    <div class="rzad">
+      <input id="link" name="link"
+        type="text" inputmode="url"
+        maxlength="400"
+        placeholder="Wklej link">
+      <label class="brak">
+        <input id="brak" type="checkbox">
+        Nie mam
+      </label>
+    </div>
+
+    <label for="kontakt">
+      E-mail albo telefon
+    </label>
+    <div class="rzad">
+      <input id="kontakt" name="kontakt"
+        type="text" maxlength="120"
+        autocomplete="email">
+      <button type="submit">
+        Zapytaj o wycenę
+      </button>
+    </div>
+    <input class="pulapka" name="_honey"
+      tabindex="-1" autocomplete="off"
+      aria-hidden="true">
+    <p id="info" role="status"></p>
+  </form>
+
+  <div class="po" id="po" tabindex="-1" hidden>
+    <h2 id="poT"></h2>
+    <p id="poO"></p>
+    <button type="button" id="znowu">
+      Napisz jeszcze raz
+    </button>
+  </div>
+</main>
+<button type="button" id="pomin">Pomiń</button>
+<script src="kod.js"></script>
+<script src="app.js" defer></script>
+</body>
+</html>
