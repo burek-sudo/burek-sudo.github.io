@@ -51,21 +51,28 @@
       </label>
     </div>
 
-    <label for="kontakt">
-      E-mail albo telefon
-    </label>
     <div class="rzad">
-      <input id="kontakt" name="kontakt"
-        type="text" maxlength="120"
-        autocomplete="email">
+      <div class="pole">
+        <label for="tel">Numer telefonu</label>
+        <input id="tel" name="tel" type="tel"
+          maxlength="30" autocomplete="tel">
+      </div>
+      <div class="pole">
+        <label for="email">albo e-mail</label>
+        <input id="email" name="email"
+          type="email" maxlength="120"
+          autocomplete="email">
+      </div>
+    </div>
+    <div class="rzad koniec">
       <button type="submit">
         Zapytaj o wycenę
       </button>
+      <p id="info" role="status"></p>
     </div>
     <input class="pulapka" name="_honey"
       tabindex="-1" autocomplete="off"
       aria-hidden="true">
-    <p id="info" role="status"></p>
   </form>
 
   <div class="po" id="po" tabindex="-1" hidden>
