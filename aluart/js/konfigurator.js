@@ -4,17 +4,17 @@ window.dobierz=function(w,kier){var srodek=kier==='S'||w>=6000,pol=srodek?w/2:w,
 (function(){
 var U=USTAWIENIA,q=function(s){return document.querySelector(s)},qa=function(s){return [].slice.call(document.querySelectorAll(s))};
 var S={w:3600,h:2300,kier:'L',ral:'#383e42',ralN:'RAL 7016 antracyt',szklo:'bezbarwne',otw:false},LIM={w:[1200,12000],h:[1000,2400]};
-var li=function(x,n){return x.toLocaleString('pl-PL',{minimumFractionDigits:n||0,maximumFractionDigits:n===undefined?2:n})},zl=function(x){return li(x,2)+' zł'};
+var li=function(x,n){return x.toLocaleString('pl-PL',{minimumFractionDigits:n||0,maximumFractionDigits:n===undefined?2:n})},zl=function(x){return li(x,x%1?2:0)+' zł'};
 var M=null,ot=0,RED=matchMedia('(prefers-reduced-motion:reduce)').matches;
-function licz(){var s=dobierz(S.w,S.kier),m2=S.w*S.h/1e6,zest=Math.round(S.w*S.h*(U.cenaM2+(U.doplataSzklo[S.szklo]||0))/1e4)/100+(S.ralN==='inny kolor RAL'?U.doplataInnyRal:0),net=zest+(U.transport||0);
+function licz(){var s=dobierz(S.w,S.kier),m2=S.w*S.h/1e6,zest=Math.round(S.w*S.h*(U.cenaM2+(U.doplataSzklo[S.szklo]||0))/1e4)/100+(S.ralN==='inny kolor RAL'?U.doplataInnyRal:0),Z=U.zaokraglenie||.01,net=Math.round(zest/Z)*Z+(U.transport||0);
   return {s:s,m2:m2,zest:zest,net:net,bru:Math.round(net*(100+U.vat))/100,naj:Math.ceil((S.w/s.skrzydla+30)*(S.h-85)/1e6*21)}}
 var KN={L:'w lewo',R:'w prawo',S:'od środka na dwie strony'},skrz=function(n){return n+(n<5?' skrzydła':' skrzydeł')};
-function opis(){var c=licz();return 'ZESTAW SZYB PRZESUWNYCH DO WŁASNEGO MONTAŻU\n\nWnęka: '+li(S.w/10)+' × '+li(S.h/10)+' cm ('+li(c.m2,2)+' m²)\nUkład: '+skrz(c.s.skrzydla)+', system '+c.s.tory+'-torowy\nOtwieranie (patrząc z zewnątrz): '+KN[c.s.kier]+'\nKolor profili: '+S.ralN+'\nSzkło: VSG 44.2, '+S.szklo+(U.doplataSzklo[S.szklo]?' (dopłata '+li(U.doplataSzklo[S.szklo])+' zł netto/m², wliczona)':'')+'\n\nCena: '+zl(c.net)+' netto / '+zl(c.bru)+' brutto (VAT '+U.vat+'%)\nTransport: '+(U.transport===null?'ustalany indywidualnie':'w cenie powyżej, '+zl(U.transport)+' netto')}
+function opis(){var c=licz();return 'ZESTAW SZYB PRZESUWNYCH DO WŁASNEGO MONTAŻU\n\nWnęka: '+li(S.w/10)+' × '+li(S.h/10)+' cm ('+li(c.m2,2)+' m²)\nUkład: '+skrz(c.s.skrzydla)+', system '+c.s.tory+'-torowy\nOtwieranie (patrząc z zewnątrz): '+KN[c.s.kier]+'\nKolor profili: '+S.ralN+'\nSzkło: VSG 44.2, '+S.szklo+'\n\nCena: '+zl(c.net)+' netto / '+zl(c.bru)+' brutto (VAT '+U.vat+'%)\nTransport: '+(U.transport===null?'ustalany indywidualnie':'w cenie powyżej, '+zl(U.transport)+' netto')}
 function odswiez(){var c=licz(),s=c.s;if(gra)koniec();
   qa('#zestaw [data-kier]').forEach(function(b){var k=b.dataset.kier;b.disabled=(S.w>=6000&&k!=='S')||(S.w<3000&&k==='S');b.setAttribute('aria-pressed',s.kier===k)});
   qa('[data-ral]').forEach(function(b){b.setAttribute('aria-pressed',b.dataset.n===S.ralN)});qa('[data-szklo]').forEach(function(b){b.setAttribute('aria-pressed',b.dataset.szklo===S.szklo)});
-  q('#uklad').textContent=skrz(s.skrzydla)+', system '+s.tory+'-torowy.'+(S.w>=6000?' Od 600 cm szyby rozsuwają się na boki, od środka.':'');
-  q('#c-m2').textContent=li(c.m2,2)+' m²';q('#c-st').textContent=li(U.cenaM2+(U.doplataSzklo[S.szklo]||0));q('#c-net').textContent=q('#m-net').textContent=zl(c.net);q('#c-bru').textContent=zl(c.bru);q('#c-tr').textContent=U.transport===null?'transport ustalamy indywidualnie':'w tym transport '+zl(U.transport);
+  q('#uklad').textContent=skrz(s.skrzydla)+', system '+s.tory+'-torowy.'+(S.w>=6000?' Od 600 cm tylko od środka.':'');
+  q('#c-net').textContent=q('#m-net').textContent=zl(c.net);q('#c-bru').textContent=zl(c.bru);q('#c-tr').textContent=U.transport===null?'Transport ustalamy indywidualnie.':'W tym transport '+zl(U.transport)+'.';
   q('#zam-opis').textContent=li(S.w/10)+' × '+li(S.h/10)+' cm, otwieranie '+KN[s.kier]+', '+S.ralN+', szkło '+S.szklo+': '+zl(c.net)+' netto'+(U.transport===null?' + transport':'');
   q('#sklad').innerHTML=[['Szyby VSG 44.2, '+S.szklo,s.skrzydla+' szt.'],['Tor górny i dolny, docięte na wymiar',li(S.w/1000,2)+' + '+li(S.w/1000,2)+' m'],['Profile ramowe na boki wnęki','2 szt.'],['Profile dolne skrzydeł i wózki jezdne',s.skrzydla+' + '+2*s.skrzydla+' szt.'],['Zabieraki, które łączą skrzydła',(s.skrzydla-(s.srodek?2:1))+' kpl.'],['Pochwyty, profile boczne, uszczelki szczotkowe, wkręty','komplet']].map(function(x){return '<tr><th scope="row">'+x[0]+'</th><td>'+x[1]+'</td></tr>'}).join('');
   q('#waga').textContent='Szkło waży łącznie ok. '+Math.round(c.m2*21)+' kg, a jedna szyba ok. '+c.naj+' kg. Do montażu potrzebne są co najmniej dwie osoby.';
@@ -31,7 +31,7 @@ function koniec(){if(!M)return;gra=false;mt=M.KON;M.ruch(mt,ot);etap()}
 function przyc(){qa('.otw').forEach(function(b){b.textContent=S.otw?'Zamknij szyby':'Otwórz szyby'})}
 var uzyty=false;['pointerdown','keydown','input','click'].forEach(function(n){q('.konf').addEventListener(n,function(){uzyty=true},true)});   // klient już coś wybiera: montaż nie rusza sam
 function przelacz(){if(gra||mt<4)koniec();S.otw=!S.otw;przyc()}
-function start(){try{M=new ModelWienca(q('#m3d'),{az:0,el:.06,mx:.95,mg:.72,md:.76})}catch(e){q('#m-brak').hidden=false;return}
+function start(){try{M=new ModelWienca(q('#m3d'),{az:0,el:.06,mx:.95,mg:innerWidth>960?.82:.66,md:.64})}catch(e){q('#m-brak').hidden=false;return}
   window.MODEL=M;M.po=wym;odswiez();M.ruch(M.KON,0);M.rysuj();M.ruch(0,0);M.rysuj();q('.m3').classList.add('jest');   // pierwszy obraz z kompletem szyb rozgrzewa kartę graficzną, żeby montaż nie przyciął
   M.tik=function(t){if(gra){if(t0)mt=Math.min(M.KON,mt+Math.min(.05,(t-t0)/1000));t0=t;M.ruch(mt,0);if(mt>=M.KON)gra=false;etap();return}
     var c=S.otw?.96:0;if(Math.abs(c-ot)<.001)return;var dt=t0?Math.min(.25,(t-t0)/1000):.016;t0=t;ot+=(c-ot)*(1-Math.exp(-3.8*dt));if(Math.abs(c-ot)<.001){ot=c;t0=0}M.ruch(M.etap,ot)};

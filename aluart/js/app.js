@@ -47,7 +47,7 @@ window.wyslijForm=function(f,temat,tresc){
   .catch(function(){b.disabled=false;var m='mailto:'+U.email+'?subject='+encodeURIComponent(temat)+'&body='+encodeURIComponent('Imię / firma: '+v('imie')+'\nTelefon: '+v('telefon')+'\nE-mail: '+v('email')+'\n\n'+tresc);
     st('Nie udało się wysłać wiadomości ze strony. <a href="'+m.replace(/"/g,'%22')+'">Wyślij ją ze swojej poczty</a> (treść jest już wpisana) albo zadzwoń: <a href="tel:+48'+U.telefon.replace(/\s/g,'')+'" style="white-space:nowrap">'+U.telefon+'</a>.',1)})};
 var kf=q('#kontakt-form');if(kf)kf.addEventListener('submit',function(e){e.preventDefault();wyslijForm(kf,'Zapytanie ze strony AluArt',kf.elements.wiadomosc.value)});
-qa('[data-cena]').forEach(function(e){e.textContent=USTAWIENIA.cenaM2});
+
 var hf=q('.hero .foto img');if(hf&&!RED&&innerWidth>860)addEventListener('scroll',function(){if(scrollY<innerHeight)hf.style.transform='translateY('+scrollY*.1+'px) scale(1.04)'},{passive:true});
 /* płynne przewijanie kółkiem (rozwiązanie z naszych wcześniejszych stron); telefon przewija natywnie */
 if(!RED&&!matchMedia('(hover:none)').matches){

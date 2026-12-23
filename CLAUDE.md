@@ -20,7 +20,9 @@ Odpowiadaj po polsku, prostym językiem.
 ## Ustalenia
 - Kolejność strony głównej: pierwszy ekran, „Co budujemy” (zadaszenia, zabudowy, systemy przesuwne obok siebie, bez slajdów), osłony, zestaw do montażu, etapy, o nas, realizacje.
 - Zdjęcia w równych kadrach 4:3 robi `python _aluart-zrodla/kadry.py` (lista kadrów w środku) do `aluart/img/k/`. Realizacje są podzielone na rodzaje, bez filtra.
-- Dopłaty za szkło nie pokazujemy osobno, jest wliczona w stawkę za m².
+- Cena netto zestawu jest zaokrąglana do najbliższych 50 zł (`zaokraglenie` w `ustawienia.js`), brutto liczy się od zaokrąglonej kwoty.
+- Przed konfiguratorem jest sekcja „Montujemy my albo Ty”: od A do Z z naszą ekipą albo zestaw do własnego montażu. Cały konfigurator ma się mieścić w jednym ekranie laptopa 15 cali (sprawdzać 1536×730 i 1366×650).
+- Stawki za m² ani dopłaty za szkło nie pokazujemy klientowi nigdzie: widać tylko cenę zestawu i informację o transporcie.
 - Konfigurator na stronie głównej, pod osłonami: dom z betonową opaską i wnęką. Zestaw składa się sam w ok. 4 s (profile ramowe na boki, tor górny i dolny, szyby), bez osobnych przewijanych kroków. Domek jest zawsze od frontu, bez obracania; kliknięcie w szyby, w wybraną stronę otwierania albo w „Otwórz/Zamknij szyby” przełącza je, 490 zł netto/m² za zestaw do własnego montażu + transport. Szerokość do 12 m; od 6 m szyby zawsze rozsuwają się na boki od środka.
 - Telefon 669 551 514. Logo: domek ze starego znaku i napis AluArt.
 - Zdjęcia: tylko ze strony aluvetra.pl i z Facebooka AluVetra. Nie używać zdjęć ani filmów Salgat i Nexhed.

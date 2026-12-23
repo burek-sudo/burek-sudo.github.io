@@ -205,3 +205,28 @@ input[type=range]{width:100%;height:28px;accent-color:var(--blue);cursor:pointer
 @media(max-width:560px){.ov .tab{font-size:14px}.ov .tab th,.ov .tab td{padding-right:8px;width:auto}.ov .tab th[scope=row]{white-space:nowrap}.ov .tab tr>:last-child{padding-right:0}
 .kon{align-items:center}.kon a{display:inline-block;padding:6px 0}}
 @media(max-width:380px){.ov .tab{font-size:12.5px}.ov .tab th,.ov .tab td{padding-right:6px}.ov .tab th[scope=row]{white-space:normal}.ov .tab td,.ov .tab th{overflow-wrap:break-word}}
+/* podzial: montaz z ekipa albo zestaw */
+#sposoby{padding-bottom:clamp(48px,5vw,76px)}
+.spos{display:grid;grid-template-columns:1fr 1fr;margin-top:clamp(26px,2.6vw,40px);border-top:1px solid var(--line)}
+.spos article{padding:28px clamp(24px,3.4vw,60px) 0 0;display:flex;flex-direction:column}.spos article+article{border-left:1px solid var(--line);padding:28px 0 0 clamp(24px,3.4vw,60px)}
+.spos h3{font-size:clamp(23px,1.9vw,30px);font-weight:500}.spos p{color:var(--graf);margin:10px 0 24px;max-width:56ch}.spos .dwa{align-items:center;margin-top:auto}
+@media(max-width:760px){.spos{grid-template-columns:1fr}.spos article{padding:24px 0 34px}.spos article+article{border-left:0;border-top:1px solid var(--line);padding:24px 0 0}}
+/* konfigurator w jednym ekranie laptopa */
+#zestaw{background:var(--soft);padding-top:clamp(28px,2.6vw,44px);scroll-margin-top:-96px}
+.konf>header{grid-column:1/-1;margin-bottom:20px}.konf>header h2{font-size:clamp(26px,2.3vw,38px)}.konf>header p{color:var(--graf);margin-top:6px}
+.kf fieldset{padding:14px 0;border:0}.kf fieldset:first-child{padding-top:0}.kf legend{font-size:16px;margin-bottom:8px}.kf legend small{font-size:13.5px}
+.wl{margin-bottom:4px}.wl label{font-weight:500}.wymp{padding-bottom:0}.wl .jedn input{min-height:42px;width:112px;background:#fff}.wyb button{min-height:42px;padding:6px 8px;font-size:14.5px}
+.kols{gap:6px}.kolr{background:#fff;padding:5px 3px 6px;font-size:12.5px}.kolr i{height:26px;margin:0 2px 4px}.podk{margin-top:8px;font-size:14px}.podk .otw{font-size:14px;padding:3px 0}
+.kf .rach{margin-top:8px;padding:18px 22px;border-radius:0 32px 0 0}.rach p{margin:4px 0 14px;font-size:14px}.suma>span{font-size:14px}.suma b{font-size:clamp(30px,2.4vw,40px)}.suma small{font-size:14px}
+@media(min-width:961px){.konf{grid-template-columns:minmax(0,1.3fr) minmax(430px,1fr);column-gap:clamp(24px,2.6vw,48px)}
+.m3{position:relative;top:0;height:100%;min-height:0}.m3 canvas{position:absolute;inset:0}.m3c{display:none}#m-etap{top:28px;left:32px}.m3b{left:28px;bottom:22px}.m3{border-radius:44px 0 44px 0}
+.wym2{display:grid;grid-template-columns:1fr 1fr;gap:26px}
+.podk .otw{display:none}.podk{position:absolute;right:0;top:15px;margin:0}
+.kf .rach{display:grid;grid-template-columns:1fr auto;column-gap:20px;align-items:center}.rach p{grid-column:1;margin:2px 0 0}.rach .btn{grid-column:2;grid-row:1/3;width:auto}}
+@media(max-width:960px){#zestaw{scroll-margin-top:-60px;padding-top:36px}.m3{height:42svh!important;min-height:310px}.kf{padding-top:22px!important}.wymp+.wymp{margin-top:14px}.kols{grid-template-columns:repeat(5,1fr)}}
+@media(max-width:400px){.kolr{font-size:11.5px}}
+@media(min-width:861px){.infoz{display:grid;grid-template-columns:1fr 1.25fr;gap:clamp(28px,3.4vw,60px);align-items:start}.trojka{grid-template-columns:1fr 1fr;margin:0;border-radius:36px 0 36px 0;overflow:hidden}.trojka button:nth-child(n){border-radius:0}.trojka button:first-child{grid-column:1/-1}}
+@media(min-width:961px){.konf>header{display:flex;justify-content:space-between;align-items:baseline;gap:8px 32px;flex-wrap:wrap;margin-bottom:18px}.konf>header p{margin:0}.kf fieldset{padding:11px 0}.kf .rach{margin-top:9px;padding:16px 22px}}
+@media(min-width:961px) and (max-height:690px){#zestaw{padding-top:22px}.konf>header{margin-bottom:12px}.kf fieldset{padding:8px 0}.kf legend{margin-bottom:6px}.kolr i{height:20px}.wyb button{min-height:38px}.kf .rach{padding:12px 20px;margin-top:6px}}
+@media(min-width:1700px) and (min-height:900px){.konf .kf fieldset{padding:16px 0}.wyb button{min-height:48px}.kolr i{height:36px}}
+.spos .btn .st,.spos .lk .st{transform:none}
