@@ -19,9 +19,10 @@ Odpowiadaj po polsku, prostym językiem.
 ## Ustalenia
 - Konfigurator na stronie głównej, zaraz pod pierwszym ekranem: dom z betonową opaską i wnęką. Zestaw składa się sam w ok. 4 s (profile ramowe na boki, tor górny i dolny, szyby), bez osobnych przewijanych kroków, 490 zł netto/m² za zestaw do własnego montażu + transport. Szerokość do 12 m; od 6 m szyby zawsze rozsuwają się na boki od środka.
 - Telefon 669 551 514. Logo: domek ze starego znaku i napis AluArt.
+- Zdjęcia: tylko ze strony aluvetra.pl i z Facebooka AluVetra. Nie używać zdjęć Salgat.
 - Stopka: „Projekt i opracowanie: Marcin Burek”, kliknięcie otwiera e-mail.
 - `PODGLAD=True` w `buduj.py` ukrywa stronę przed Google. Przed wgraniem na docelową domenę ustaw `False` i popraw adres `DOM`.
 - Formularze wymagają serwera z PHP (`wyslij.php`). Na GitHubie nie wysyłają i pokazują telefon oraz gotowy e-mail.
 
 ## Do zrobienia / potwierdzenia
-Nowy e-mail i domena, lista części zestawu (klej montażowy?), dopłaty za kolor i szkło, koszt transportu, przejrzenie polityki prywatności (pełna nazwa firmy, okres 12 miesięcy), szerokość skrzydła przy 12 m (1,2 m, a karta systemu podaje 1,1 m), zgoda na zdjęcia i film z Salgat.
+Nowy e-mail i domena, lista części zestawu (klej montażowy?), dopłaty za kolor i szkło, koszt transportu, przejrzenie polityki prywatności (pełna nazwa firmy, okres 12 miesięcy), szerokość skrzydła przy 12 m (1,2 m, a karta systemu podaje 1,1 m), film z montażu pochodzi z Salgat (logo podmienione).
