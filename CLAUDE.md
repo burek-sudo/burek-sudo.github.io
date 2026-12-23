@@ -20,7 +20,7 @@ Odpowiadaj po polsku, prostym językiem.
 - Kolejność strony głównej: pierwszy ekran, „Co budujemy” (zadaszenia, zabudowy, systemy przesuwne obok siebie, bez slajdów), osłony, zestaw do montażu, etapy, o nas, realizacje.
 - Zdjęcia w równych kadrach 4:3 robi `python _aluart-zrodla/kadry.py` (lista kadrów w środku) do `aluart/img/k/`. Realizacje są podzielone na rodzaje, bez filtra.
 - Dopłaty za szkło nie pokazujemy osobno, jest wliczona w stawkę za m².
-- Konfigurator na stronie głównej, pod osłonami: dom z betonową opaską i wnęką. Zestaw składa się sam w ok. 4 s (profile ramowe na boki, tor górny i dolny, szyby), bez osobnych przewijanych kroków, 490 zł netto/m² za zestaw do własnego montażu + transport. Szerokość do 12 m; od 6 m szyby zawsze rozsuwają się na boki od środka.
+- Konfigurator na stronie głównej, pod osłonami: dom z betonową opaską i wnęką. Zestaw składa się sam w ok. 4 s (profile ramowe na boki, tor górny i dolny, szyby), bez osobnych przewijanych kroków. Domek jest zawsze od frontu, bez obracania; kliknięcie w szyby, w wybraną stronę otwierania albo w „Otwórz/Zamknij szyby” przełącza je, 490 zł netto/m² za zestaw do własnego montażu + transport. Szerokość do 12 m; od 6 m szyby zawsze rozsuwają się na boki od środka.
 - Telefon 669 551 514. Logo: domek ze starego znaku i napis AluArt.
 - Zdjęcia: tylko ze strony aluvetra.pl i z Facebooka AluVetra. Nie używać zdjęć ani filmów Salgat i Nexhed.
 - Stopka: „Projekt i opracowanie: Marcin Burek”, kliknięcie otwiera e-mail.

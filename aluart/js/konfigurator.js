@@ -28,21 +28,22 @@ var mt=0,t0=0,gra=false,widac=false,opisM=q('#m-etap'),kr=qa('#m-etap li');
 function etap(){var i=mt>=2?2:mt>=1?1:0;opisM.classList.toggle('on',gra);q('.m3').classList.toggle('gra',gra);kr.forEach(function(x,k){x.classList.toggle('on',k===i);x.classList.toggle('juz',k<i)})}
 function montaz(){if(!M)return;S.otw=false;ot=0;mt=0;t0=0;gra=true;M.ruch(0,0);przyc();etap()}
 function koniec(){if(!M)return;gra=false;mt=M.KON;M.ruch(mt,ot);etap()}
-function przyc(){q('#otworz').textContent=S.otw?'Zamknij szyby':'Otwórz szyby';q('#otworz').setAttribute('aria-pressed',S.otw)}
-function start(){try{M=new ModelWienca(q('#m3d'),{az:-.4,el:.1,mx:.95,mg:.72,md:.76})}catch(e){q('#m-brak').hidden=false;return}
+function przyc(){qa('.otw').forEach(function(b){b.textContent=S.otw?'Zamknij szyby':'Otwórz szyby'})}
+var uzyty=false;['pointerdown','keydown','input','click'].forEach(function(n){q('.konf').addEventListener(n,function(){uzyty=true},true)});   // klient już coś wybiera: montaż nie rusza sam
+function przelacz(){if(gra||mt<4)koniec();S.otw=!S.otw;przyc()}
+function start(){try{M=new ModelWienca(q('#m3d'),{az:0,el:.06,mx:.95,mg:.72,md:.76})}catch(e){q('#m-brak').hidden=false;return}
   window.MODEL=M;M.po=wym;odswiez();M.ruch(M.KON,0);M.rysuj();M.ruch(0,0);M.rysuj();q('.m3').classList.add('jest');   // pierwszy obraz z kompletem szyb rozgrzewa kartę graficzną, żeby montaż nie przyciął
   M.tik=function(t){if(gra){if(t0)mt=Math.min(M.KON,mt+Math.min(.05,(t-t0)/1000));t0=t;M.ruch(mt,0);if(mt>=M.KON)gra=false;etap();return}
-    var c=S.otw?.96:0;if(Math.abs(c-ot)<.001)return;var dt=t0?Math.min(.05,(t-t0)/1000):.016;t0=t;ot+=(c-ot)*(1-Math.exp(-3.8*dt));if(Math.abs(c-ot)<.001){ot=c;t0=0}M.ruch(M.etap,ot)};
-  if(RED)koniec();else if(widac)montaz();
-  var cv=q('#m3d'),st=null;cv.style.touchAction='pan-y';cv.addEventListener('pointerdown',function(e){st=[e.clientX,e.clientY,M.az,M.el];cv.setPointerCapture(e.pointerId)});
-  cv.addEventListener('pointermove',function(e){if(!st)return;M.az=Math.max(-1,Math.min(.9,st[2]-(e.clientX-st[0])*.005));if(e.pointerType==='mouse')M.el=Math.max(.05,Math.min(.55,st[3]+(e.clientY-st[1])*.003));M.brud=true});
-  ['pointerup','pointercancel'].forEach(function(n){cv.addEventListener(n,function(){st=null})});
-  cv.addEventListener('keydown',function(e){var k={ArrowLeft:-.12,ArrowRight:.12}[e.key];if(k){e.preventDefault();M.az=Math.max(-1,Math.min(.9,M.az+k));M.brud=true}})}
+    var c=S.otw?.96:0;if(Math.abs(c-ot)<.001)return;var dt=t0?Math.min(.25,(t-t0)/1000):.016;t0=t;ot+=(c-ot)*(1-Math.exp(-3.8*dt));if(Math.abs(c-ot)<.001){ot=c;t0=0}M.ruch(M.etap,ot)};
+  if(RED||uzyty)koniec();else if(widac)montaz();
+  var cv=q('#m3d'),wSzybie=function(e){var b=M.dane();if(!b)return false;   // kliknięcie w szyby otwiera je i zamyka
+    var r=cv.getBoundingClientRect(),A=M.rzut(-b.W/2,0,0),B=M.rzut(b.W/2,b.H,0),x=e.clientX-r.left,y=e.clientY-r.top;return x>A[0]&&x<B[0]&&y>B[1]&&y<A[1]};
+  cv.addEventListener('click',function(e){if(wSzybie(e))przelacz()});cv.addEventListener('mousemove',function(e){cv.style.cursor=wSzybie(e)?'pointer':'default'})}
 function skrypt(u,f){var s=document.createElement('script');s.src=u;s.onload=f;s.onerror=function(){q('#m-brak').hidden=false};document.body.append(s)}
 var lad=false;function laduj(){if(lad)return;lad=true;skrypt('js/three.js',function(){skrypt('js/model.js',start)})}
 new IntersectionObserver(function(e,o){if(e[0].isIntersecting){o.disconnect();laduj()}},{rootMargin:'60% 0px'}).observe(q('.m3'));
 addEventListener('load',function(){setTimeout(laduj,document.documentElement.classList.contains('intro')?4800:1200)});
-new IntersectionObserver(function(e,o){if(e[0].isIntersecting){widac=true;o.disconnect();if(M&&!RED)montaz()}},{threshold:.45}).observe(q('.m3'));
+new IntersectionObserver(function(e,o){if(e[0].isIntersecting){widac=true;o.disconnect();if(M&&!RED){if(uzyty)koniec();else montaz()}}},{threshold:.45}).observe(q('.m3'));
 q('#sklada').addEventListener('click',montaz);
 ['w','h'].forEach(function(k){var r=q('#r-'+k),n=q('#n-'+k),b=q('#b-'+k),wpis=function(){n.value=li(S[k]/10).replace(/\s/g,'')};
   r.min=LIM[k][0];r.max=LIM[k][1];r.value=S[k];wpis();
@@ -50,9 +51,9 @@ q('#sklada').addEventListener('click',montaz);
   n.addEventListener('input',function(){var v=Math.round(parseFloat(n.value.replace(',','.'))*10),o=v>=LIM[k][0]&&v<=LIM[k][1];b.hidden=o;if(o){S[k]=v;r.value=v;odswiez()}});
   n.addEventListener('blur',function(){b.hidden=true;wpis()})});
 q('.kf').addEventListener('click',function(e){var b=e.target.closest('button');if(!b||b.disabled)return;var x=b.dataset;
-  if(x.kier){if(S.kier!==x.kier){ot=0;if(M)M.ruch(M.KON,0)}S.kier=x.kier;S.otw=true}   // wybór strony od razu pokazuje otwieranie
+  if(x.kier){if(licz().s.kier===x.kier){S.kier=x.kier;przelacz();return}if(S.kier!==x.kier){ot=0;koniec()}S.kier=x.kier;S.otw=true}   // wybór strony od razu pokazuje otwieranie
   else if(x.ral){S.ral=x.ral;S.ralN=x.n}else if(x.szklo)S.szklo=x.szklo;else return;odswiez()});
-q('#otworz').addEventListener('click',function(){if(gra)koniec();S.otw=!S.otw;przyc()});
+qa('.otw').forEach(function(b){b.addEventListener('click',przelacz)});
 q('#zamow').addEventListener('click',function(){q('#zam-box').hidden=false;this.setAttribute('aria-expanded',true);var h=q('#zam h3');h.focus({preventScroll:true});q('#zam-box').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'})});
 q('#zam').addEventListener('submit',function(e){e.preventDefault();var f=e.target,kod=f.elements.kod.value.trim(),s=f.querySelector('.stan');
   if(!/^\d{2}-?\d{3}$/.test(kod)){s.textContent='Wpisz kod pocztowy dostawy, np. 43-190. Na jego podstawie ustalimy transport.';s.classList.add('zle');s.hidden=false;f.elements.kod.focus();return}

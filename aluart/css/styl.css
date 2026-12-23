@@ -139,7 +139,7 @@ html.intro:not(.tekst) .hero-in,html.intro:not(.tekst) .zdol{visibility:hidden}
 /* konfigurator */
 .ukryte{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
 .konf{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(400px,1fr)}
-.konf .lewa{background:linear-gradient(180deg,#c3d9e6,#e9f1f5 48%,#f7f9f8 78%)}.m3{position:sticky;top:0;height:100svh;overflow:hidden}.m3 canvas{width:100%;height:100%;display:block;cursor:grab}.m3 canvas:active{cursor:grabbing}
+.konf .lewa{background:linear-gradient(180deg,#c3d9e6,#e9f1f5 48%,#f7f9f8 78%)}.m3{position:sticky;top:0;height:100svh;overflow:hidden}.m3 canvas{width:100%;height:100%;display:block}
 .wlin{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}.wlin path{stroke:#24739b;stroke-width:1.5;fill:none}
 .wm{position:absolute;left:0;top:0;background:#fff;padding:3px 10px;font-size:14px;font-weight:600;font-variant-numeric:tabular-nums;pointer-events:none;white-space:nowrap;border:1px solid var(--blue);color:#1a5a7b}
 .m3c{position:absolute;left:clamp(20px,2.8vw,44px);top:88px;pointer-events:none}.m3c small{display:block;font-size:15px;color:var(--graf)}.m3c b{font-size:clamp(28px,3vw,46px);font-weight:300;font-stretch:115%;line-height:1.2;font-variant-numeric:tabular-nums}.m3b{position:absolute;left:24px;bottom:24px;display:flex;gap:16px;align-items:center}.m3b button{background:#fff;border:1px solid var(--ink);padding:11px 18px;font-weight:500;cursor:pointer}.m3b button:hover{background:var(--ink);color:#fff}.m3b small{color:var(--graf);font-size:14px}#m-brak:not([hidden]){position:absolute;inset:40% 10% auto}
@@ -196,3 +196,7 @@ input[type=range]{width:100%;height:28px;accent-color:var(--blue);cursor:pointer
 @media(max-width:1240px){.m3b small{display:none}}
 @media(max-width:960px){#zestaw{scroll-margin-top:-48px}}
 @media(max-width:700px){.pan .im{height:300px}}
+.podk{display:flex;justify-content:space-between;align-items:center;gap:8px 16px;flex-wrap:wrap;margin-top:12px;font-size:15px}.podk .otw{background:none;border:0;border-bottom:1px solid var(--ink);padding:6px 0;font-size:15px;font-weight:500;cursor:pointer}.podk .otw:hover{color:var(--blue);border-color:var(--blue)}
+/* rysunek oslony zawsze miesci sie w swoim polu */
+.pan .im{display:block;overflow:hidden}.pan .im img{display:block;width:100%;height:100%;max-width:540px;max-height:none;margin-inline:auto;object-fit:contain}
+@media(max-width:860px){.pan .im{height:clamp(280px,52vw,400px)}}
