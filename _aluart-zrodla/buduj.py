@@ -46,7 +46,7 @@ def strona(plik,tytul,opis,tresc,js=(),akt=None,glowna=False):
 <div><h3>Oferta</h3><ul>{''.join(f'<li><a href="{h}">{t}</a></li>' for h,t in OF)}</ul></div>
 <div><h3>Na skróty</h3><ul><li><a href="index.html#zestaw">Zestaw do montażu</a></li><li><a href="realizacje.html">Realizacje</a></li><li><a href="index.html#etapy">Jak pracujemy</a></li><li><a href="kontakt.html">Kontakt</a></li><li><a href="https://www.facebook.com/profile.php?id=61587901352826" rel="noopener">Facebook</a></li></ul></div>
 <div><h3>Kontakt</h3><ul><li><a class="duzy" href="tel:{TELH}">{TEL}</a></li><li><a href="mailto:{MAIL}">{MAIL}</a></li><li style="padding-top:6px">ul. Młyńska 10/6<br>43-190 Mikołów<br>NIP 6351864806</li></ul></div></div>
-<div class="kon"><span>© 2026 AluArt</span><span>Design: <a class="autor" href="mailto:burekb2b@gmail.com">Marcin Burek</a></span><a href="polityka-prywatnosci.html">Polityka prywatności</a><a href="#top" onclick="scrollTo({{top:0}});return false">Do góry</a></div></div></footer>
+<div class="kon"><span>© 2026 AluArt</span><span>Design: <a class="autor" href="https://burekpromo.pages.dev/" target="_blank" rel="noopener">Marcin Burek</a></span><a href="polityka-prywatnosci.html">Polityka prywatności</a><a href="#top" onclick="scrollTo({{top:0}});return false">Do góry</a></div></div></footer>
 <script src="js/ustawienia.js"></script>{''.join(f'<script src="js/{j}.js"></script>' for j in js)}<script src="js/app.js"></script>{'<script src="js/intro.js"></script><script src="js/konfigurator.js"></script>' if glowna else ''}
 </body></html>'''
     open('aluart/'+plik,'w',encoding='utf-8',newline='\n').write(out)

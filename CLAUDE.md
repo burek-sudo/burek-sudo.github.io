@@ -27,7 +27,7 @@ Odpowiadaj po polsku, prostym językiem.
 - „Inny RAL” w konfiguratorze: profile na modelu zmieniają kolor co chwilę (10 kolorów, lista `POKAZ` w `konfigurator.js`), a klient wpisuje swój numer RAL, który trafia do zamówienia.
 - Telefon 669 551 514. Logo: domek ze starego znaku i napis AluArt.
 - Zdjęcia: tylko ze strony aluvetra.pl i z Facebooka AluVetra. Nie używać zdjęć ani filmów Salgat i Nexhed.
-- Stopka: „Design: Marcin Burek”, kliknięcie otwiera e-mail.
+- Stopka: „Design: Marcin Burek”, kliknięcie otwiera https://burekpromo.pages.dev/ w nowej karcie.
 - `PODGLAD=True` w `buduj.py` ukrywa stronę przed Google. Przed wgraniem na docelową domenę ustaw `False` i popraw adres `DOM`.
 - Formularze wymagają serwera z PHP (`wyslij.php`). Na GitHubie nie wysyłają i pokazują telefon oraz gotowy e-mail.
 
