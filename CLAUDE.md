@@ -24,7 +24,7 @@ Odpowiadaj po polsku, prostym językiem.
 - Konfigurator na stronie głównej, pod osłonami: dom z betonową opaską i wnęką. Zestaw składa się sam w ok. 4 s (profile ramowe na boki, tor górny i dolny, szyby), bez osobnych przewijanych kroków. Domek jest zawsze od frontu, bez obracania; kliknięcie w szyby, w wybraną stronę otwierania albo w „Otwórz/Zamknij szyby” przełącza je, 490 zł netto/m² za zestaw do własnego montażu + transport. Szerokość do 12 m; od 6 m szyby zawsze rozsuwają się na boki od środka.
 - Telefon 669 551 514. Logo: domek ze starego znaku i napis AluArt.
 - Zdjęcia: tylko ze strony aluvetra.pl i z Facebooka AluVetra. Nie używać zdjęć ani filmów Salgat i Nexhed.
-- Stopka: „Projekt i opracowanie: Marcin Burek”, kliknięcie otwiera e-mail.
+- Stopka: „Design: Marcin Burek”, kliknięcie otwiera e-mail.
 - `PODGLAD=True` w `buduj.py` ukrywa stronę przed Google. Przed wgraniem na docelową domenę ustaw `False` i popraw adres `DOM`.
 - Formularze wymagają serwera z PHP (`wyslij.php`). Na GitHubie nie wysyłają i pokazują telefon oraz gotowy e-mail.
 
