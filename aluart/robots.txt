@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://burek-sudo.github.io/aluart/sitemap.xml

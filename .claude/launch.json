@@ -1,0 +1,1 @@
+{"version":"0.0.1","configurations":[{"name":"aluart","runtimeExecutable":"node","runtimeArgs":["_aluart-zrodla/serwer.js","aluart","8780"],"port":8780}]}

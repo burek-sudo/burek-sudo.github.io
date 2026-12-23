@@ -1,0 +1,21 @@
+# Stare adresy (WordPress) -> nowe strony
+DirectoryIndex index.html
+ErrorDocument 404 /404.html
+RewriteEngine On
+RewriteRule ^kontakt/?$ /kontakt.html [R=301,NE,L]
+RewriteRule ^zadaszenia/?$ /zadaszenia.html [R=301,NE,L]
+RewriteRule ^zabudowy/?$ /zabudowy.html [R=301,NE,L]
+RewriteRule ^systemy-przesuwne/?$ /systemy-przesuwne.html [R=301,NE,L]
+RewriteRule ^refleksole/?$ /refleksole.html [R=301,NE,L]
+RewriteRule ^system-veranda/?$ /system-veranda.html [R=301,NE,L]
+RewriteRule ^zadaszenia-galeria/?$ /realizacje.html#zadaszenia [R=301,NE,L]
+RewriteRule ^zabudowy-galeria/?$ /realizacje.html#zabudowy [R=301,NE,L]
+RewriteRule ^systemy-przesuwne-galeria/?$ /realizacje.html#przesuwne [R=301,NE,L]
+RewriteRule ^refleksole-galeria/?$ /realizacje.html#refleksole [R=301,NE,L]
+RewriteRule ^system-veranda-galeria/?$ /realizacje.html#veranda [R=301,NE,L]
+AddType video/mp4 .mp4
+AddType image/webp .webp
+<IfModule mod_expires.c>
+ExpiresActive On
+ExpiresByType image/webp "access plus 6 months"
+</IfModule>
