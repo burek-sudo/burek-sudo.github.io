@@ -29,8 +29,8 @@ function odswiez(){var c=licz(),s=c.s;if(gra)koniec();
   przyc();
   if(M)maluj()}
 /* wymiary na modelu */
-var et=qa('.wm');function wym(){var b=M.dane();if(!b)return;var x=-b.W/2-b.C/2;
-  [[[-b.W/2,0,.5],[b.W/2,0,.5],S.w],[[x,0,.16],[x,b.H,.16],S.h]].forEach(function(g,i){var A=M.rzut.apply(null,g[0]),B=M.rzut.apply(null,g[1]);q('#wl'+i).setAttribute('d','M'+A+'L'+B);et[i].textContent=li(g[2]/10)+' cm';et[i].style.transform='translate(-50%,-50%) translate('+(A[0]+B[0])/2+'px,'+(A[1]+B[1])/2+'px)'})}
+var et=qa('.wm');function wym(){var b=M.dane();if(!b)return;var x=b.W/2+b.C/2;
+  [[[-b.W/2,0,.85],[b.W/2,0,.85],S.w],[[x,0,.16],[x,b.H,.16],S.h]].forEach(function(g,i){var A=M.rzut.apply(null,g[0]),B=M.rzut.apply(null,g[1]);q('#wl'+i).setAttribute('d','M'+A+'L'+B);et[i].textContent=li(g[2]/10)+' cm';et[i].style.transform='translate(-50%,-50%) translate('+(A[0]+B[0])/2+'px,'+(A[1]+B[1])/2+'px)'})}
 /* model ładuje się w tle, po wczytaniu strony; montaż rusza, gdy konfigurator jest na ekranie */
 var mt=0,t0=0,gra=false,widac=false,opisM=q('#m-etap'),kr=qa('#m-etap li');
 function etap(){var i=mt>=2?2:mt>=1?1:0;opisM.classList.toggle('on',gra);q('.m3').classList.toggle('gra',gra);kr.forEach(function(x,k){x.classList.toggle('on',k===i);x.classList.toggle('juz',k<i)})}
@@ -40,7 +40,7 @@ function przyc(){qa('.otw').forEach(function(b){b.textContent=S.otw?'Zamknij szy
 var uzyty=false;['pointerdown','keydown','input','click'].forEach(function(n){q('.konf').addEventListener(n,function(){uzyty=true},true)});   // klient już coś wybiera: montaż nie rusza sam
 function szyby(o){if(gra||mt<4)koniec();S.otw=o;przyc()}
 function przelacz(){szyby(!S.otw)}
-function start(){try{M=new ModelWienca(q('#m3d'),{az:0,el:.06,mx:.95,mg:innerWidth>960?.82:.66,md:.64})}catch(e){q('#m-brak').hidden=false;return}
+function start(){try{M=new ModelWienca(q('#m3d'),{az:-.27,el:.095,mx:1,mg:innerWidth>960?.93:.8,md:.8})}catch(e){q('#m-brak').hidden=false;return}
   window.MODEL=M;M.po=wym;odswiez();M.ruch(M.KON,0);M.rysuj();M.ruch(0,0);M.rysuj();q('.m3').classList.add('jest');   // pierwszy obraz z kompletem szyb rozgrzewa kartę graficzną, żeby montaż nie przyciął
   M.tik=function(t){if(gra){if(t0)mt=Math.min(M.KON,mt+Math.min(.05,(t-t0)/1000));t0=t;M.ruch(mt,0);if(mt>=M.KON)gra=false;etap();return}
     var c=S.otw?.96:0;if(Math.abs(c-ot)<.001)return;var dt=t0?Math.min(.25,(t-t0)/1000):.016;t0=t;ot+=(c-ot)*(1-Math.exp(-3.8*dt));if(Math.abs(c-ot)<.001){ot=c;t0=0}M.ruch(M.etap,ot)};
