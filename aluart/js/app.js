@@ -39,6 +39,7 @@ window.wyslijForm=function(f,temat,tresc){
   var K=f.elements.kod;
   if(!v('imie')){st('Wpisz imię albo nazwę firmy.',1);f.elements.imie.focus();return}
   if(!v('telefon')&&!v('email')){st('Podaj telefon albo e-mail, żebyśmy mogli odpowiedzieć.',1);f.elements.telefon.focus();return}
+  if(v('telefon')&&v('telefon').replace(/\D/g,'').length<9){st('Sprawdź numer telefonu. Powinien mieć co najmniej 9 cyfr.',1);f.elements.telefon.focus();return}
   if(v('email')&&!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(v('email'))){st('Sprawdź adres e-mail. Brakuje znaku @ albo końcówki, np. „.pl”.',1);f.elements.email.focus();return}
   if(K&&!/^\d{2}-?\d{3}$/.test(v('kod'))){st('Wpisz kod pocztowy dostawy, np. 43-190. Na jego podstawie ustalimy transport.',1);K.focus();return}
   var fd=new FormData();fd.append('temat',temat);fd.append('tresc',tresc);['imie','telefon','email','strona_www'].forEach(function(n){fd.append(n,v(n))});
