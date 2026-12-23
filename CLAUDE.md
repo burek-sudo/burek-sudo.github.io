@@ -28,11 +28,12 @@ Odpowiadaj po polsku, prostym językiem.
 - Klej montażowy nie jest w cenie zestawu i nie informujemy o tym na stronie.
 - Transport ustalany indywidualnie (w `ustawienia.js`: `transport: null`).
 - Szyba może mieć 1,2 m szerokości, więc 12 m całości jest w porządku.
+- Każdy kolor RAL w cenie. Szkło grafitowe, mleczne i brązowe: dopłata 80 zł netto/m² (stawka jak w publicznym konfiguratorze Salgat), w `ustawienia.js`: `doplataSzklo`.
 - Będzie nowa domena, bez pośpiechu.
 
 ## Do zrobienia / potwierdzenia
 - Aktualny adres i e-mail: strona ma ul. Młyńska 10/6 i aluvetra@interia.pl, a Facebook Bandurskiego 3/105 i wycenyaluvetra@interia.pl.
 - Pełna nazwa firmy i przejrzenie polityki prywatności (okres 12 miesięcy to propozycja).
-- Czy lista części zestawu się zgadza, czy są dopłaty za kolor lub szkło.
+- Czy lista części zestawu się zgadza.
 - Po wyborze domeny: `PODGLAD=False` i `DOM` w `buduj.py`, test wysyłki formularzy na serwerze z PHP.
 - Film z montażu pochodzi z Salgat (logo podmienione), zostaje.

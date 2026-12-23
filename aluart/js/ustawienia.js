@@ -3,7 +3,7 @@ window.USTAWIENIA={
   cenaM2: 490,              // zł netto za 1 m² gotowego zestawu
   vat: 23,                  // % VAT na zestaw bez montażu
   transport: null,          // zł netto: wpisz kwotę (np. 350), a doliczy się do sumy; null = "transport ustalamy indywidualnie"
-  doplataSzklo: {bezbarwne:0, grafitowe:0, mleczne:0},   // dopłata zł netto za m²
+  doplataSzklo: {bezbarwne:0, grafitowe:80, mleczne:80, brązowe:80},   // dopłata zł netto za m²
   doplataInnyRal: 0,        // jednorazowa dopłata zł netto za kolor spoza palety standardowej
   telefon: '669 551 514',
   email: 'aluvetra@interia.pl',

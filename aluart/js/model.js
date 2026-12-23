@@ -141,7 +141,7 @@ window.ModelWienca=function(cv,opt){
   function buduj(){var s=nowy;nowy=null;P=s;var k=s.w+'x'+s.h;if(k!==klucz){klucz=k;sprz(G);dom(s.w/1000,s.h/1000)}
     sprz(K);Z=zestaw(s.w/1000,s.h/1000,s.kier);
     [mG,mB,mS,mD].forEach(function(m){m.color.copy(LIN(s.ral||'#383e42'));m.metalness=s.ral==='#a5a8a6'?.75:.35});
-    var g=s.szklo;gl.color.copy(LIN(g==='grafitowe'?0x2f3a40:g==='mleczne'?0xf4f8f9:0xcfe6ee));me.gO=g==='grafitowe'?.6:g==='mleczne'?.82:.14;gl.roughness=g==='mleczne'?.6:.02;poloz()}
+    var g=s.szklo;gl.color.copy(LIN(g==='grafitowe'?0x2f3a40:g==='mleczne'?0xf4f8f9:g==='brązowe'?0x3a2213:0xcfe6ee));me.gO=g==='grafitowe'?.6:g==='mleczne'?.82:g==='brązowe'?.58:.14;gl.roughness=g==='mleczne'?.6:.02;poloz()}
   /* montaż w sekundach: 1. profile ramowe na boki, 2. tor górny, 3. tor dolny, 4. szyby jedna po drugiej */
   me.KON=4.3;me.etap=0;me.otw=0;
   function poloz(){if(!Z)return;var e=me.etap,b=ss(.1,.95,e),g=ss(1,1.65,e),d=ss(1.35,2,e),n=Z.sk.length,kr1=Math.min(.24,1.5/n);

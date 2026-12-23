@@ -194,3 +194,6 @@ input[type=range]{width:100%;height:28px;accent-color:var(--blue);cursor:pointer
 .m3 canvas,.wlin,.wm{opacity:0;transition:opacity .5s}.m3.jest canvas,.m3.jest .wlin,.m3.jest .wm{opacity:1}
 @media(max-width:960px){#m-etap{left:20px;right:20px;top:96px;gap:10px;font-size:13px}#m-etap li{flex:1}}
 .m3.jest.gra .wlin,.m3.jest.gra .wm{opacity:0;transition-duration:.15s}
+
+.szk{flex-wrap:wrap}.szk button{padding-inline:4px}.szk small{display:block;white-space:nowrap}
+@media(max-width:600px){.szk button{flex:1 0 calc(50% + 1px);max-width:calc(50% + 1px);margin:0 0 -1px -1px}.szk button:nth-child(odd){margin-left:0;max-width:50%;flex-basis:50%}}
