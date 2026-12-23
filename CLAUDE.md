@@ -17,7 +17,7 @@ Odpowiadaj po polsku, prostym językiem.
 4. Publikacja: commit i `git push` na gałąź `main`. Strona odświeża się po około minucie.
 
 ## Ustalenia
-- Konfigurator: jeden prosty model na stronie głównej (budynek z betonową opaską i wnęką), 490 zł netto/m² za zestaw do własnego montażu + transport. Szerokość do 12 m; od 6 m szyby zawsze rozsuwają się na boki od środka.
+- Konfigurator na stronie głównej, zaraz pod pierwszym ekranem: dom z betonową opaską i wnęką. Zestaw składa się sam w ok. 4 s (profile ramowe na boki, tor górny i dolny, szyby), bez osobnych przewijanych kroków, 490 zł netto/m² za zestaw do własnego montażu + transport. Szerokość do 12 m; od 6 m szyby zawsze rozsuwają się na boki od środka.
 - Telefon 669 551 514. Logo: domek ze starego znaku i napis AluArt.
 - Stopka: „Projekt i opracowanie: Marcin Burek”, kliknięcie otwiera e-mail.
 - `PODGLAD=True` w `buduj.py` ukrywa stronę przed Google. Przed wgraniem na docelową domenę ustaw `False` i popraw adres `DOM`.

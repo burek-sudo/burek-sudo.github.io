@@ -51,17 +51,8 @@ window.wyslijForm=function(f,temat,tresc){
 var kf=q('#kontakt-form');if(kf)kf.addEventListener('submit',function(e){e.preventDefault();wyslijForm(kf,'Zapytanie ze strony AluArt',kf.elements.wiadomosc.value)});
 qa('[data-cena]').forEach(function(e){e.textContent=USTAWIENIA.cenaM2});
 /* przypięte sceny */
-var dr=q('.droga'),mod=null,sy=q('.sys');
+var sy=q('.sys');
 function postep(e){var r=e.getBoundingClientRect();return cl(-r.top/(r.height-innerHeight))}
-if(dr&&window.ModelWienca){
-  try{mod=new ModelWienca(q('canvas',dr),{az:.7,el:.17});mod.ustaw({w:3600,h:2300,kier:'L',ral:'#383e42'})}catch(e){q('.scena',dr).innerHTML='<img src="img/p-gs.webp" alt="System przesuwny" style="width:100%;height:100%;object-fit:contain">'}
-  var op=qa('.o',dr),pb=qa('.pas button',dr),pi=q('.pas i',dr),s=0,akt=-1;
-  // 5 etapów po równej części drogi; etap modelu: 0 wieniec, 1 tory, 2 rama, 3 szkło, 4 otwieranie
-  var pokaz=function(p){var e=p*5,i=Math.min(4,Math.floor(e));if(i!==akt){akt=i;op.forEach(function(x,k){x.classList.toggle('on',k===i)});pb.forEach(function(x,k){x.classList.toggle('on',k===i)})}
-    pi.style.transform='scaleX('+p+')';if(mod){var o=cl((e-4.15)/.6);mod.az=.7-.5*p;mod.el=.17+.05*Math.sin(p*3.1);mod.ruch(Math.min(e,4)*.93,o*o*(3-2*o)*.86);mod.brud=true}};
-  if(RED){pokaz(1);if(mod)mod.ruch(9,.4)}
-  else{pokaz(0);var tik=function(){var c=postep(dr);if(Math.abs(c-s)<.0004)return;s+=(c-s)*.14;pokaz(s)};if(mod)mod.tik=tik;else addEventListener('scroll',function(){pokaz(postep(dr))},{passive:true})}
-  pb.forEach(function(b,i){b.addEventListener('click',function(){var r=dr.getBoundingClientRect();scrollTo({top:scrollY+r.top+(r.height-innerHeight)*((i+.55)/5),behavior:RED?'auto':'smooth'})})})}
 if(sy){var fo=qa('.zdj img',sy),tt=qa('.t',sy),dd=qa('.d',sy),ak=-1,kl=function(){var p=postep(sy)*3,i=p<.86?0:p<1.86?1:2;
   fo.forEach(function(f,k){if(!k)return;var t=cl((p-(k-.4))/.75);t=t*t*(3-2*t);f.style.clipPath='inset('+(100-100*t)+'% 0 0 0)';f.style.transform='scale('+(1.08-.08*t)+')'});
   if(i!==ak){ak=i;[tt,dd].forEach(function(z){z.forEach(function(x,k){x.classList.toggle('on',k%3===i)})})}};addEventListener('scroll',kl,{passive:true});addEventListener('resize',kl);kl()}
