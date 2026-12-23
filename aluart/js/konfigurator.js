@@ -55,8 +55,7 @@ q('.kf').addEventListener('click',function(e){var b=e.target.closest('button');i
   else if(x.ral){S.ral=x.ral;S.ralN=x.n}else if(x.szklo)S.szklo=x.szklo;else return;odswiez()});
 qa('.otw').forEach(function(b){b.addEventListener('click',przelacz)});
 q('#zamow').addEventListener('click',function(){q('#zam-box').hidden=false;this.setAttribute('aria-expanded',true);var h=q('#zam h3');h.focus({preventScroll:true});q('#zam-box').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'})});
-q('#zam').addEventListener('submit',function(e){e.preventDefault();var f=e.target,kod=f.elements.kod.value.trim(),s=f.querySelector('.stan');
-  if(!/^\d{2}-?\d{3}$/.test(kod)){s.textContent='Wpisz kod pocztowy dostawy, np. 43-190. Na jego podstawie ustalimy transport.';s.classList.add('zle');s.hidden=false;f.elements.kod.focus();return}
+q('#zam').addEventListener('submit',function(e){e.preventDefault();var f=e.target,kod=f.elements.kod.value.trim();
   wyslijForm(f,'Zestaw do montażu, '+li(licz().m2,2)+' m², '+kod,opis()+'\nKod pocztowy dostawy: '+kod+'\nUwagi: '+(f.elements.uwagi.value.trim()||'brak'))});
 odswiez();
 })();

@@ -36,14 +36,16 @@ if(zd.length){var lb=d.createElement('dialog');lb.className='lbx';lb.setAttribut
 window.wyslijForm=function(f,temat,tresc){
   var U=window.USTAWIENIA,s=q('.stan',f),b=q('[type=submit]',f),v=function(n){return (f.elements[n]&&f.elements[n].value||'').trim()};
   function st(t,zle){s.innerHTML=t;s.classList.toggle('zle',!!zle);s.hidden=false}
+  var K=f.elements.kod;
   if(!v('imie')){st('Wpisz imię albo nazwę firmy.',1);f.elements.imie.focus();return}
   if(!v('telefon')&&!v('email')){st('Podaj telefon albo e-mail, żebyśmy mogli odpowiedzieć.',1);f.elements.telefon.focus();return}
   if(v('email')&&!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(v('email'))){st('Sprawdź adres e-mail. Brakuje znaku @ albo końcówki, np. „.pl”.',1);f.elements.email.focus();return}
+  if(K&&!/^\d{2}-?\d{3}$/.test(v('kod'))){st('Wpisz kod pocztowy dostawy, np. 43-190. Na jego podstawie ustalimy transport.',1);K.focus();return}
   var fd=new FormData();fd.append('temat',temat);fd.append('tresc',tresc);['imie','telefon','email','strona_www'].forEach(function(n){fd.append(n,v(n))});
   b.disabled=true;st('Wysyłam…');
   fetch(U.formularz,{method:'POST',body:fd}).then(function(r){return r.json()}).then(function(j){if(!j.ok)throw 0;st('<b>Wiadomość wysłana.</b> Odezwiemy się, żeby ustalić szczegóły.');f.dataset.ok=1})
   .catch(function(){b.disabled=false;var m='mailto:'+U.email+'?subject='+encodeURIComponent(temat)+'&body='+encodeURIComponent('Imię / firma: '+v('imie')+'\nTelefon: '+v('telefon')+'\nE-mail: '+v('email')+'\n\n'+tresc);
-    st('Nie udało się wysłać wiadomości ze strony. <a href="'+m.replace(/"/g,'%22')+'">Wyślij ją ze swojej poczty</a> (treść jest już wpisana) albo zadzwoń: <a href="tel:+48'+U.telefon.replace(/\s/g,'')+'">'+U.telefon+'</a>.',1)})};
+    st('Nie udało się wysłać wiadomości ze strony. <a href="'+m.replace(/"/g,'%22')+'">Wyślij ją ze swojej poczty</a> (treść jest już wpisana) albo zadzwoń: <a href="tel:+48'+U.telefon.replace(/\s/g,'')+'" style="white-space:nowrap">'+U.telefon+'</a>.',1)})};
 var kf=q('#kontakt-form');if(kf)kf.addEventListener('submit',function(e){e.preventDefault();wyslijForm(kf,'Zapytanie ze strony AluArt',kf.elements.wiadomosc.value)});
 qa('[data-cena]').forEach(function(e){e.textContent=USTAWIENIA.cenaM2});
 var hf=q('.hero .foto img');if(hf&&!RED&&innerWidth>860)addEventListener('scroll',function(){if(scrollY<innerHeight)hf.style.transform='translateY('+scrollY*.1+'px) scale(1.04)'},{passive:true});

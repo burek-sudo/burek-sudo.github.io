@@ -200,3 +200,8 @@ input[type=range]{width:100%;height:28px;accent-color:var(--blue);cursor:pointer
 /* rysunek oslony zawsze miesci sie w swoim polu */
 .pan .im{display:block;overflow:hidden}.pan .im img{display:block;width:100%;height:100%;max-width:540px;max-height:none;margin-inline:auto;object-fit:contain}
 @media(max-width:860px){.pan .im{height:clamp(280px,52vw,400px)}}
+/* poprawki po audycie */
+.hd .tel:not(:hover){background:rgba(255,255,255,.88)}
+@media(max-width:560px){.ov .tab{font-size:14px}.ov .tab th,.ov .tab td{padding-right:8px;width:auto}.ov .tab th[scope=row]{white-space:nowrap}.ov .tab tr>:last-child{padding-right:0}
+.kon{align-items:center}.kon a{display:inline-block;padding:6px 0}}
+@media(max-width:380px){.ov .tab{font-size:12.5px}.ov .tab th,.ov .tab td{padding-right:6px}.ov .tab th[scope=row]{white-space:normal}.ov .tab td,.ov .tab th{overflow-wrap:break-word}}
