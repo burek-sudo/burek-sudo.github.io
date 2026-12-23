@@ -22,7 +22,7 @@ Odpowiadaj po polsku, prostym językiem.
 - Dopłaty za szkło nie pokazujemy osobno, jest wliczona w stawkę za m².
 - Konfigurator na stronie głównej, pod osłonami: dom z betonową opaską i wnęką. Zestaw składa się sam w ok. 4 s (profile ramowe na boki, tor górny i dolny, szyby), bez osobnych przewijanych kroków, 490 zł netto/m² za zestaw do własnego montażu + transport. Szerokość do 12 m; od 6 m szyby zawsze rozsuwają się na boki od środka.
 - Telefon 669 551 514. Logo: domek ze starego znaku i napis AluArt.
-- Zdjęcia: tylko ze strony aluvetra.pl i z Facebooka AluVetra. Nie używać zdjęć Salgat.
+- Zdjęcia: tylko ze strony aluvetra.pl i z Facebooka AluVetra. Nie używać zdjęć ani filmów Salgat i Nexhed.
 - Stopka: „Projekt i opracowanie: Marcin Burek”, kliknięcie otwiera e-mail.
 - `PODGLAD=True` w `buduj.py` ukrywa stronę przed Google. Przed wgraniem na docelową domenę ustaw `False` i popraw adres `DOM`.
 - Formularze wymagają serwera z PHP (`wyslij.php`). Na GitHubie nie wysyłają i pokazują telefon oraz gotowy e-mail.
@@ -31,7 +31,7 @@ Odpowiadaj po polsku, prostym językiem.
 - Klej montażowy nie jest w cenie zestawu i nie informujemy o tym na stronie.
 - Transport ustalany indywidualnie (w `ustawienia.js`: `transport: null`).
 - Szyba może mieć 1,2 m szerokości, więc 12 m całości jest w porządku.
-- Każdy kolor RAL w cenie. Szkło grafitowe, mleczne i brązowe: dopłata 80 zł netto/m² (stawka jak w publicznym konfiguratorze Salgat), w `ustawienia.js`: `doplataSzklo`.
+- Każdy kolor RAL w cenie. Szkło grafitowe, mleczne i brązowe: dopłata 80 zł netto/m², w `ustawienia.js`: `doplataSzklo`.
 - Będzie nowa domena, bez pośpiechu.
 
 ## Do zrobienia / potwierdzenia
@@ -39,4 +39,4 @@ Odpowiadaj po polsku, prostym językiem.
 - Pełna nazwa firmy i przejrzenie polityki prywatności (okres 12 miesięcy to propozycja).
 - Czy lista części zestawu się zgadza.
 - Po wyborze domeny: `PODGLAD=False` i `DOM` w `buduj.py`, test wysyłki formularzy na serwerze z PHP.
-- Film z montażu pochodzi z Salgat (logo podmienione), zostaje.
+- Przygotować instrukcję montażu zestawu: strona obiecuje, że klient dostanie ją razem z zestawem.
