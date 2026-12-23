@@ -9,7 +9,7 @@ G={
 'przesuwne':['IMG_2648-scaled-1','System-Szyb-Przesuwnych-2-scaled','System-Szyb-Przesuwnych-3-1','System-Szyb-Przesuwnych-1-scaled','System-Szyb-Przesuwnych-7','System-Szyb-Przesuwnych-11','System-Szyb-Przesuwnych-12','System-Szyb-Przesuwnych-2-1','System-Szyb-Przesuwnych-8','System-Szyb-Przesuwnych-1-1','System-Szyb-Przesuwnych-3','System-Szyb-Przesuwnych-4','fb-tuje','fb-naroznik'],
 'refleksole':['Refleksole-3','Refleksole-4','Refleksole-1','Refleksole-2','Refleksole-5-scaled'],
 'veranda':['System-Veranda-5-scaled','System-Veranda-1-1','System-Veranda-4-scaled']}
-TAB={'IMG_3088-scaled':[(80,1440,500,1625),(1675,1235,1815,1320)],'IMG_3086-scaled':[(895,1095,1025,1175),(2255,925,2560,1050)]}
+TAB={'IMG_3088-scaled':[(80,1440,500,1625),(1675,1235,1815,1320),(2155,1164,2230,1214)],'IMG_3086-scaled':[(895,1095,1025,1175),(2255,925,2560,1050),(379,1141,437,1194)]}
 ZN={'System-Szyb-Przesuwnych-7':.745,'System-Szyb-Przesuwnych-4':.735,'System-Szyb-Przesuwnych-8':.775}
 def zrob(a):
     k,i,n=a

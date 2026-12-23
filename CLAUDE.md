@@ -8,7 +8,8 @@ Odpowiadaj po polsku, prostym językiem.
 - `aluart/js/ustawienia.js` – cena za m², VAT, transport, telefon i e-mail konfiguratora.
 - `aluart/css/styl.css` – wygląd. `aluart/js/konfigurator.js` i `model.js` – konfigurator i model 3D.
 - `_aluart-zrodla/tresci.py` – teksty wszystkich podstron. `_aluart-zrodla/buduj.py` – szkielet strony, menu, stopka, telefon.
-- `zdjecia.py` i `trasuj.py` potrzebują oryginalnych zdjęć i logo, których tu nie ma (repozytorium jest publiczne). Do zwykłych zmian nie są potrzebne.
+- Oryginały zdjęć i logo: `_aluart-zrodla/foto/` i `_aluart-zrodla/logo4x.png`. Są tylko na komputerze i na prywatnym Dysku Google (`AluArt-synchro`). `.gitignore` nie wpuszcza ich na GitHub, bo repozytorium jest publiczne, a na oryginałach widać tablice rejestracyjne. Nie dodawaj ich do gita. Potrzebują ich tylko `zdjecia.py` i `trasuj.py`; do zwykłych zmian nie są potrzebne.
+- `kadry.py` i `zdjecia.py` wymagają biblioteki Pillow (`pip install pillow`).
 
 ## Jak pracować
 1. Zacznij od `git pull`.
@@ -26,6 +27,9 @@ Odpowiadaj po polsku, prostym językiem.
 - Stopka: „Projekt i opracowanie: Marcin Burek”, kliknięcie otwiera e-mail.
 - `PODGLAD=True` w `buduj.py` ukrywa stronę przed Google. Przed wgraniem na docelową domenę ustaw `False` i popraw adres `DOM`.
 - Formularze wymagają serwera z PHP (`wyslij.php`). Na GitHubie nie wysyłają i pokazują telefon oraz gotowy e-mail.
+
+## Stan na 23.12.2026
+Strona jest skończona i po audycie. Projekt przeniesiony z komputera w firmie na laptop, folder `C:\AluArt`. Następny etap to wrzucenie na serwer: formularze (`wyslij.php`), nowa domena, polityka prywatności (zdanie o wersji roboczej na GitHubie), wyłączenie noindex. Do tego czasu noindex zostaje.
 
 ## Ustalone 23.12.2026
 - Szkło w zestawie do montażu: VSG 44.2 (ok. 21 kg/m²).
