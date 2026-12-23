@@ -63,8 +63,12 @@ button {
 .negatyw .pytanie{color:#fff}
 *{box-sizing:border-box;margin:0}
 html,body{height:100%}
-#scena{position:fixed;inset:0;width:100%;height:100%;height:100lvh;touch-action:none;cursor:grab;outline:0}
+#scena{position:fixed;inset:0;width:100%;height:100%;height:100lvh;touch-action:none;cursor:default;outline:0}
+#scena.nad{cursor:pointer}
 #scena.trzyma{cursor:grabbing}
+.duch{position:fixed;left:0;top:0;z-index:5;pointer-events:none;opacity:0;transform-origin:0 0;will-change:transform}
+.duch svg{display:block}
+.duch.palec{width:46px;height:46px;margin:-23px 0 0 -23px;border:2px solid #fff;border-radius:50%;background:rgba(255,255,255,.25);mix-blend-mode:difference;transform-origin:50% 50%}
 #kod{position:fixed;inset:0;width:100%;height:100%;pointer-events:none}
 main{opacity:1;transition:opacity .6s}
 .wejscie main{opacity:0;visibility:hidden}
