@@ -28,6 +28,7 @@ Odpowiadaj po polsku, prostym językiem.
 - Formularze wymagają serwera z PHP (`wyslij.php`). Na GitHubie nie wysyłają i pokazują telefon oraz gotowy e-mail.
 
 ## Ustalone 23.12.2026
+- Szkło w zestawie do montażu: VSG 44.2 (ok. 21 kg/m²).
 - Klej montażowy nie jest w cenie zestawu i nie informujemy o tym na stronie.
 - Transport ustalany indywidualnie (w `ustawienia.js`: `transport: null`).
 - Szyba może mieć 1,2 m szerokości, więc 12 m całości jest w porządku.
