@@ -28,8 +28,4 @@ for n,f,b in [('p-103','Refleksol103-1',(330,70,722,660)),('p-120zip','Refleksol
     im=Image.open(F+f+'.webp').convert('RGB');im=im.crop(b) if b else im
     if n=='p-slide': im.paste((255,255,255),(0,0,95,40))
     im.save(O+n+'.webp',quality=86)
-S=Image.new('RGB',(1500,900),'#999')
-for i,n in enumerate(['p-103','p-120zip','p-125','p-veranda','p-gs','p-slide','p-zadaszenie','r/zadaszenia-02','r/zadaszenia-05','r/przesuwne-05','r/przesuwne-09','r/przesuwne-12']):
-    im=Image.open(O+n+'.webp');im.thumbnail((290,440));S.paste(im,(i%5*300,i//5*450))
-S.save('_aluart-zrodla/wz/ciecia.jpg')
 print(sum(os.path.getsize(O+'r/'+f) for f in os.listdir(O+'r'))//1024,'KB')
