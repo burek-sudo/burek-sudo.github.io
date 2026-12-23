@@ -8,7 +8,7 @@ Odpowiadaj po polsku, prostym językiem.
 - `aluart/js/ustawienia.js` – cena za m², VAT, transport, telefon i e-mail konfiguratora.
 - `aluart/css/styl.css` – wygląd. `aluart/js/konfigurator.js` i `model.js` – konfigurator i model 3D.
 - `_aluart-zrodla/tresci.py` – teksty wszystkich podstron. `_aluart-zrodla/buduj.py` – szkielet strony, menu, stopka, telefon.
-- Oryginały zdjęć i logo: `_aluart-zrodla/foto/` i `_aluart-zrodla/logo4x.png`. Są tylko na komputerze i na prywatnym Dysku Google (`AluArt-synchro`). `.gitignore` nie wpuszcza ich na GitHub, bo repozytorium jest publiczne, a na oryginałach widać tablice rejestracyjne. Nie dodawaj ich do gita. Potrzebują ich tylko `zdjecia.py` i `trasuj.py`; do zwykłych zmian nie są potrzebne.
+- Oryginały zdjęć i logo: `_aluart-zrodla/foto/` i `_aluart-zrodla/logo4x.png`. Są tylko na laptopie, w tym folderze (kopii na Dysku Google już nie ma). `.gitignore` nie wpuszcza ich na GitHub, bo repozytorium jest publiczne, a na oryginałach widać tablice rejestracyjne. Nie dodawaj ich do gita. Potrzebują ich tylko `zdjecia.py` i `trasuj.py`; do zwykłych zmian nie są potrzebne.
 - `kadry.py` i `zdjecia.py` wymagają biblioteki Pillow (`pip install pillow`).
 
 ## Jak pracować
