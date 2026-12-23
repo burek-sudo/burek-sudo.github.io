@@ -24,5 +24,15 @@ Odpowiadaj po polsku, prostym językiem.
 - `PODGLAD=True` w `buduj.py` ukrywa stronę przed Google. Przed wgraniem na docelową domenę ustaw `False` i popraw adres `DOM`.
 - Formularze wymagają serwera z PHP (`wyslij.php`). Na GitHubie nie wysyłają i pokazują telefon oraz gotowy e-mail.
 
+## Ustalone 23.12.2026
+- Klej montażowy nie jest w cenie zestawu i nie informujemy o tym na stronie.
+- Transport ustalany indywidualnie (w `ustawienia.js`: `transport: null`).
+- Szyba może mieć 1,2 m szerokości, więc 12 m całości jest w porządku.
+- Będzie nowa domena, bez pośpiechu.
+
 ## Do zrobienia / potwierdzenia
-Nowy e-mail i domena, lista części zestawu (klej montażowy?), dopłaty za kolor i szkło, koszt transportu, przejrzenie polityki prywatności (pełna nazwa firmy, okres 12 miesięcy), szerokość skrzydła przy 12 m (1,2 m, a karta systemu podaje 1,1 m), film z montażu pochodzi z Salgat (logo podmienione).
+- Aktualny adres i e-mail: strona ma ul. Młyńska 10/6 i aluvetra@interia.pl, a Facebook Bandurskiego 3/105 i wycenyaluvetra@interia.pl.
+- Pełna nazwa firmy i przejrzenie polityki prywatności (okres 12 miesięcy to propozycja).
+- Czy lista części zestawu się zgadza, czy są dopłaty za kolor lub szkło.
+- Po wyborze domeny: `PODGLAD=False` i `DOM` w `buduj.py`, test wysyłki formularzy na serwerze z PHP.
+- Film z montażu pochodzi z Salgat (logo podmienione), zostaje.
