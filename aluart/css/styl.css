@@ -243,3 +243,5 @@ input[type=range]{width:100%;height:28px;accent-color:var(--blue);cursor:pointer
 @media(min-width:1700px) and (min-height:900px){.nral:not([hidden]){top:11px}}
 /* zdjęcia obok pytań: duże i dwa małe jedno pod drugim, na wysokość zamkniętej listy pytań */
 @media(min-width:961px){.infoz .trojka{grid-template-columns:2fr 1fr;grid-template-rows:1fr 1fr;height:290px}.infoz .trojka button:first-child{grid-column:1;grid-row:1/3}.infoz .trojka button{min-height:0}.infoz .trojka img{height:100%;aspect-ratio:auto}}
+/* etapy montażu na telefonie: jasne tło, bo napisy wypadają na ciemnym dachu */
+@media(max-width:960px){#m-etap{top:88px;left:12px;right:12px;padding:8px 10px;background:rgba(255,255,255,.93);line-height:1.3}#m-etap li{padding-top:6px}}
